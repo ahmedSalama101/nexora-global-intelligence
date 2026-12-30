@@ -154,12 +154,16 @@ export const INTELLIGENCE_SOURCE_CATALOG: IntelligenceSource[] = [
 export function getSourceCatalog(filters: {
   domain?: IntelligenceDomain;
   accessState?: SourceAccessState;
+  integrationStatus?: SourceIntegrationStatus;
+  healthState?: SourceHealthState;
   query?: string;
 } = {}): IntelligenceSource[] {
   const query = filters.query?.trim().toLowerCase();
   return INTELLIGENCE_SOURCE_CATALOG.filter(item => {
     if (filters.domain && !item.domains.includes(filters.domain)) return false;
     if (filters.accessState && item.accessState !== filters.accessState) return false;
+    if (filters.integrationStatus && item.integrationStatus !== filters.integrationStatus) return false;
+    if (filters.healthState && item.healthState !== filters.healthState) return false;
     if (query && ![item.name, item.id, ...item.dataTypes, ...item.domains].join(" ").toLowerCase().includes(query)) return false;
     return true;
   });
@@ -170,6 +174,14 @@ export function getSourceCatalogSummary() {
     [...new Set(INTELLIGENCE_SOURCE_CATALOG.map(item => item.accessState))]
       .map(state => [state, INTELLIGENCE_SOURCE_CATALOG.filter(item => item.accessState === state).length])
   ) as Partial<Record<SourceAccessState, number>>;
+  const byIntegrationStatus = Object.fromEntries(
+    [...new Set(INTELLIGENCE_SOURCE_CATALOG.map(item => item.integrationStatus))]
+      .map(status => [status, INTELLIGENCE_SOURCE_CATALOG.filter(item => item.integrationStatus === status).length])
+  ) as Partial<Record<SourceIntegrationStatus, number>>;
+  const byHealthState = Object.fromEntries(
+    [...new Set(INTELLIGENCE_SOURCE_CATALOG.map(item => item.healthState))]
+      .map(state => [state, INTELLIGENCE_SOURCE_CATALOG.filter(item => item.healthState === state).length])
+  ) as Partial<Record<SourceHealthState, number>>;
   const byDomain = Object.fromEntries(
     [...new Set(INTELLIGENCE_SOURCE_CATALOG.flatMap(item => item.domains))]
       .map(domain => [domain, INTELLIGENCE_SOURCE_CATALOG.filter(item => item.domains.includes(domain)).length])
@@ -180,6 +192,8 @@ export function getSourceCatalogSummary() {
     adaptersImplemented: INTELLIGENCE_SOURCE_CATALOG.filter(item => item.integrationStatus === "ADAPTER_EXISTS").length,
     integratedAdapters: [...new Set(INTELLIGENCE_SOURCE_CATALOG.flatMap(item => item.adapterId ? [item.adapterId] : []))],
     byAccessState,
+    byIntegrationStatus,
+    byHealthState,
     byDomain
   };
 }
