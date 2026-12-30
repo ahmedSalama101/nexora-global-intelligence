@@ -188,7 +188,7 @@ export function getSourceCatalogSummary() {
   ) as Partial<Record<IntelligenceDomain, number>>;
   return {
     total: INTELLIGENCE_SOURCE_CATALOG.length,
-    connected: INTELLIGENCE_SOURCE_CATALOG.filter(item => item.healthState === "HEALTHY").length,
+    healthy: INTELLIGENCE_SOURCE_CATALOG.filter(item => item.healthState === "HEALTHY").length,
     adaptersImplemented: INTELLIGENCE_SOURCE_CATALOG.filter(item => item.integrationStatus === "ADAPTER_EXISTS").length,
     integratedAdapters: [...new Set(INTELLIGENCE_SOURCE_CATALOG.flatMap(item => item.adapterId ? [item.adapterId] : []))],
     byAccessState,
