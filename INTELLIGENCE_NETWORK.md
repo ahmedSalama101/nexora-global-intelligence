@@ -363,3 +363,19 @@ NEXORA may use public endpoints, official APIs, user-authorized integrations, an
 - redistribute provider data contrary to license terms.
 
 This is a capability and compliance boundary, not a reduction in intelligence ambition. The system should catalogue inaccessible intelligence requirements, identify the exact blocker, and tell the user what legitimate access would unlock.
+
+
+## 13. Implemented source inventory (2026-12-30)
+
+The application now includes a structured, typed catalogue in `app/lib/intelligence/source-catalog.ts` and a read-only inventory endpoint at `GET /api/sources`.
+
+- Current curated inventory: **75 source records** spanning the 16 canonical intelligence domains.
+- The catalogue records canonical URL, documentation URL where identified, data types, source kind, source-family key, access state, access requirements, commercial-use review state, attribution notes, geographic restrictions, adapter identifier where one exists, and integration notes.
+- Filters: `domain`, `accessState`, and free-text `q`.
+- Summary response: total records, access-state counts, domain coverage counts, and adapter identifiers present in code.
+- Invalid domain/access filters and overlong search terms return explicit 400 errors.
+- The endpoint is read-only and does not probe third-party services.
+
+**Important status boundary:** this is a curated source catalogue, not yet a persistent PostgreSQL source registry or automated discovery/health-monitoring service. Only the CoinGecko adapter currently exists in application code, and it still requires a server-side key and a successful runtime health check. The inventory must not mark any provider `CONNECTED` merely because its API documentation or public website exists. No additional provider is claimed as integrated by this catalogue.
+
+Before commercial activation, each provider's current API documentation, endpoint availability, pricing, attribution, retention, and redistribution terms must be checked for the exact product tier and intended use. Access labels are discovery metadata and may need revalidation as provider terms change.
