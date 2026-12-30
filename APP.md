@@ -98,3 +98,14 @@ Trading, custody, transaction signing, order placement, and state-changing block
 The endpoint uses a short shared-cache window to reduce upstream request pressure. It is public and does not yet have user authentication or distributed per-tenant rate limiting; do not treat it as production-hardened against abuse. Coinbase and Kraken's public ticker/stat endpoints do not expose a reliable event timestamp in the selected response, so NEXORA records retrieval time and leaves provider update time null rather than fabricating one. Binance's ticker close time is preserved as provider update time.
 
 This endpoint is limited to spot-market observations. It does not claim to fetch derivatives, liquidation streams, order-book depth, or trade-by-trade data. USDT and USD are retained as distinct quote currencies and are not silently treated as identical.
+
+
+## AI orchestration and shared intelligence fabric
+
+NEXORA's system-wide AI architecture and delivery contract are documented in [`AI_ORCHESTRATION.md`](./AI_ORCHESTRATION.md). The intent is to make AI the coordinated analysis layer across the whole platform, not a standalone chat panel.
+
+The target system connects source ingestion, immutable evidence, normalization, entity resolution, a canonical intelligence graph, specialist agents, independent verification, red-team counter-analysis, deterministic adjudication, and shared read models. Discover, Research, Market, Risk Center, Watchlists, Reports, AI Workspace, and Editorial Studio must consume the same versioned intelligence objects and provenance.
+
+AI may extract, correlate, discover relationships, propose hypotheses, detect contradictions, plan research, and explain findings. Deterministic code must govern arithmetic, timestamps, source-family independence, evidence eligibility, and scoring gates. Every material conclusion must link to evidence IDs and preserve counter-evidence, uncertainty, and coverage gaps.
+
+**Implementation status:** this is the approved architecture contract. A production model gateway, persistent intelligence graph, durable multi-agent orchestrator, and autonomous agent runtime are not yet implemented. No live AI analysis or model-provider connection should be claimed until credentials, code, tests, and runtime verification are complete.
