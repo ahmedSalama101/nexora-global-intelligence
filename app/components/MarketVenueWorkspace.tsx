@@ -63,7 +63,9 @@ export default function MarketVenueWorkspace() {
 
   const observations = snapshot?.venues.filter(item => item.observation) ?? [];
   const prices = observations.map(item => item.observation!.lastPrice);
-  const spread = prices.length > 1 ? Math.max(...prices) - Math.min(...prices) : null;
+  const quoteCurrencies = new Set(observations.map(item => item.observation!.quoteCurrency));
+  const comparableQuotes = quoteCurrencies.size === 1;
+  const spread = comparableQuotes && prices.length > 1 ? Math.max(...prices) - Math.min(...prices) : null;
   const spreadPct = spread !== null && Math.min(...prices) > 0 ? spread / Math.min(...prices) * 100 : null;
 
   return <section className="market-workspace">
@@ -84,8 +86,8 @@ export default function MarketVenueWorkspace() {
     {snapshot && <>
       <div className="market-summary-grid">
         <article className="panel market-summary-card"><small>VENUE COVERAGE</small><b>{snapshot.successfulSources} <span>/ {snapshot.totalSources}</span></b><p>Successful venue responses</p></article>
-        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{spread === null ? "—" : money(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>Absolute spread across returned venues</p></article>
-        <article className="panel market-summary-card"><small>RELATIVE PRICE SPREAD</small><b>{spreadPct === null ? "—" : `${spreadPct.toFixed(4)}%`}</b><p>Lowest to highest observed quote</p></article>
+        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{!comparableQuotes ? "Mixed quotes" : spread === null ? "—" : money(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>{comparableQuotes ? "Absolute spread across returned venues" : "USD and USDT quotes are kept separate"}</p></article>
+        <article className="panel market-summary-card"><small>RELATIVE PRICE SPREAD</small><b>{!comparableQuotes ? "Not comparable" : spreadPct === null ? "—" : `${spreadPct.toFixed(4)}%`}</b><p>{comparableQuotes ? "Lowest to highest observed quote" : "Requires a common quote currency"}</p></article>
       </div>
 
       <div className="panel venue-panel">
