@@ -982,3 +982,215 @@ The first implementation should establish:
 Then implement the remaining product pages using the same system. Do not create page-specific visual styles that drift from this document.
 
 **Final design standard:** premium dark intelligence workspace, restrained lavender identity, disciplined information density, transparent evidence, and consistent behavior across every NEXORA surface.
+
+
+---
+
+## 18. Motion Design System
+
+Motion is a core part of NEXORA's premium experience. It must communicate state, hierarchy, and continuity—not decorate the screen or imitate live activity.
+
+### Principles
+- Purposeful, restrained, immediate, consistent, and accessible.
+- Prefer opacity and transform animations; avoid layout-shifting motion.
+- Keep controls responsive before any decorative transition begins.
+- Respect `prefers-reduced-motion`; reduced-motion mode renders final states immediately.
+- Never animate market values, candles, or signal indicators unless a real new observation has arrived.
+
+### Canonical motion tokens
+
+| Token | Duration | Use |
+|---|---:|---|
+| Instant | 100ms | Press feedback |
+| Fast | 160ms | Hover, focus, toggles |
+| Standard | 220ms | Cards, tabs, menus |
+| Emphasis | 320ms | Featured panels and dialogs |
+| Chart reveal | 400–700ms | Initial plot reveal only |
+| Layout | 260ms | Navigation and responsive rearrangement |
+
+Use a consistent ease-out curve such as `cubic-bezier(0.2, 0.8, 0.2, 1)`; reserve `cubic-bezier(0.16, 1, 0.3, 1)` for emphasized entrances.
+
+### Interaction choreography
+
+- **Navigation:** selected surface fades in; icon brightens; page content changes without a full-screen flash.
+- **Cards:** subtle border/surface lift and at most 1–2px elevation on hover.
+- **Buttons:** immediate tonal or 1–2% scale feedback on press.
+- **Tabs:** active indicator glides; content transition stays short.
+- **Menus/popovers:** fade plus 4–6px vertical movement.
+- **Dialogs:** soft backdrop fade and 8–12px rise; preserve focus management.
+- **Search suggestions:** short fade/slide with clear keyboard focus.
+- **Evidence expansion:** smooth height/opacity reveal without unnecessary movement elsewhere.
+- **Watchlist actions:** concise icon-state confirmation, never celebratory effects.
+- **Research runs:** progress reflects actual workflow events only; no invented percentages.
+- **Toasts:** brief entrance; critical errors remain visible in the page itself.
+
+### Dashboard and ambient motion
+Reveal the application shell immediately. Stagger primary dashboard content by no more than 30–50ms, with the overall entrance under approximately 500ms. Use skeletons that match final geometry. Do not replay theatrical entrances on every navigation.
+
+A faint ambient lavender light may move slowly behind the featured Intelligence panel. A signal pulse may appear only while a real run is active. Skeleton shimmer and chart reveal must stop or simplify under reduced-motion settings. No infinite floating cards, spinning icons, cursor-following 3D, parallax dashboards, animated gradients everywhere, fake scanning lines, auto-scrolling charts, or constantly changing values.
+
+### Motion implementation baseline
+
+```css
+:root {
+  --nx-motion-instant: 100ms;
+  --nx-motion-fast: 160ms;
+  --nx-motion-standard: 220ms;
+  --nx-motion-emphasis: 320ms;
+  --nx-motion-chart: 600ms;
+  --nx-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nx-ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+---
+
+## 19. Three-Dimensional Iconography
+
+NEXORA uses a bespoke, coherent 3D icon family as a recognizable brand signature. The style is precision-machined and architectural—not playful, cartoonish, or game-like.
+
+### Art direction
+- Geometry: clear geometric silhouettes, controlled bevels, precise proportions.
+- Materials: matte graphite, dark anodized metal, restrained frosted surfaces.
+- Lighting: consistent soft upper-left key light with subtle rim lighting.
+- Accent: selective lavender illumination; graphite remains the dominant material.
+- Camera: one consistent perspective and scale across the icon family.
+- Shadows: soft contact shadow and restrained ambient occlusion.
+- Background: transparent or integrated into the exact parent surface.
+- Small-size legibility is mandatory; icons must remain recognizable at 20–24px.
+
+### Product icon family
+
+| Concept | 3D visual metaphor |
+|---|---|
+| NEXORA Intelligence | Layered geometric prism / signal core |
+| Discover | Faceted radar lens / scanning aperture |
+| Research | Stacked evidence layers with central focus |
+| Market | Precision chart plane with highlighted data point |
+| Risk Center | Recessed shield with signal mark |
+| Security | Faceted shield / secure lock |
+| On-chain | Connected node cluster |
+| Tokenomics | Balanced modular blocks / segmented ring |
+| Watchlists | Dimensional bookmark tab |
+| Reports | Layered document slab with data lines |
+| AI Workspace | Interlocking nodes around a central core |
+| Editorial Studio | Refined nib / composed document mark |
+| Settings | Precision gear / adjustment sliders |
+
+### Usage hierarchy
+1. **Hero objects:** NEXORA brand symbol and a small number of signature 3D objects for onboarding, empty states, and featured intelligence.
+2. **Module icons:** consistent 3D icons for major destinations, typically 28–40px.
+3. **Functional icons:** crisp 2D line icons for dense navigation, tables, sorting, close/edit controls, and frequent utilities.
+
+Do not attach a 3D object to every label. Research tables and evidence-heavy screens must prioritize scan speed.
+
+### Implementation and interaction
+- Prefer layered SVG for small icons; use CSS 3D or WebGL/Three.js only for a few large hero objects where justified.
+- Do not load a 3D engine solely to render tiny navigation icons.
+- Provide static SVG/raster fallbacks if WebGL is unavailable.
+- Decorative 3D assets are hidden from assistive technology; controls retain accessible names.
+- Lazy-load non-critical assets and optimize file size.
+- Hover tilt is capped at 2–3 degrees; press feedback may deepen shadow or shift by 1px.
+- No continuous rotation, mobile pointer tracking, or 3D motion that obscures labels.
+- Reduced-motion mode uses static geometry.
+- Never communicate verification, severity, or status through 3D color alone.
+
+---
+
+## 20. Signature Chart Language
+
+Charts are a defining part of NEXORA's visual identity. They must look deliberate and premium while remaining analytically faithful. Avoid default chart-library styling and avoid decorative data visualizations.
+
+### Shared visual grammar
+- Near-black plot canvas that blends with the parent panel.
+- Fine, low-contrast grid lines and compact axis labels.
+- Lavender for the primary series, selection, and focus state.
+- Restrained teal/green and muted red only for genuine directional semantics.
+- Precise strokes, sparse markers, low-opacity area fills, and subtle selected-point halos.
+- Compact chart chrome; the plot remains the focus.
+- Crosshair tooltips show exact timestamp, value, unit, and relevant comparison.
+- Every chart states title, metric definition, units, timeframe, source, and last update.
+- Provide keyboard interaction and an accessible textual/table alternative.
+
+### Approved chart types
+
+| Chart | Appropriate use | Signature treatment |
+|---|---|---|
+| Candlestick / OHLC | Verified asset price history | Thin wicks, precise bodies, muted directional colors, optional volume pane |
+| Line | Trends and indexed metrics | Lavender stroke, restrained under-fill, sparse points |
+| Area | Cumulative activity / magnitude | Subtle gradient beneath a clearly defined line |
+| Multi-series line | Compare assets, chains, or protocols | Distinct accessible series and direct legend toggles |
+| Donut / radial | Sector, chain, or category composition | Clean ring, direct legend, center total only when valid |
+| Horizontal bar | Rankings, risk factors, source coverage | Direct labels, rounded ends, clear baseline |
+| Stacked bar | Composition over time | Stable segment order and legend |
+| Heatmap | Multi-entity / multi-period comparison | Ordered scale, visible legend, explicit unknown cells |
+| Scatter / bubble | Relationships between measured variables | Labeled axes, scale disclosure, bubble-size legend |
+| Event timeline | Upgrades, incidents, unlocks, governance | Timestamped markers with category and verification state |
+| Network graph | Supported on-chain relationships | Typed nodes, directional edges only when verified, focus and tabular alternative |
+| Radar | Limited multi-dimension profile comparison | Few axes, explicit normalized scale, separate profiles |
+| Sparkline | Compact card/table preview | Minimal chrome; exact value and range available on focus |
+
+### NEXORA signature visualizations
+
+**A. Intelligence Pulse**  
+A lavender line/area view of verified event activity or a clearly defined signal index over time. Evidence-backed events may be annotated. Never label a heuristic index as price or probability.
+
+**B. Ecosystem Composition Ring**  
+A donut/radial view of sector, chain, or category distribution. Show exact values and percentages in a direct legend. Disclose excluded or unknown categories.
+
+**C. Risk Surface Heatmap**  
+Compare risk dimensions across entities or time. Unknown data uses a neutral hatch/empty state, never the lowest-risk color. Selecting a cell reveals definition, evidence, timestamp, and coverage.
+
+**D. Catalyst Timeline**  
+Show confirmed, reported, and scheduled milestones, incidents, unlocks, and governance events as distinct states. Use icon and label as well as color. Selecting an event opens its evidence.
+
+**E. On-chain Relationship Map**  
+Show wallets, contracts, protocols, and flows only where source data supports the relationship. Node shapes identify entity types. Directional arrows are used only for verified flow direction. Provide zoom, pan, focus, and a tabular relationship view.
+
+**F. Opportunity and Risk Profile**  
+Use two independent score panels or dimension bars. If radar charts are used, Opportunity and Risk are separate charts. Never net, average, subtract, or combine the two assessments.
+
+### Candlestick integrity
+- OHLC and volume must come from a real identified source.
+- Candle bodies and wicks must map exactly to open, high, low, and close.
+- State quote currency, interval, timezone, and volume unit.
+- Indicators use documented parameters and are calculated from the displayed series.
+- Disclose gaps, exchange differences, and provider limitations.
+- Never synthesize candles to fill missing intervals.
+- Do not animate incoming ticks unless the provider actually streams them.
+
+### Chart interaction and motion
+- Initial line/area reveal: 400–700ms; do not animate every historical candle.
+- Timeframe changes use a restrained transition that does not imply nonexistent intermediate observations.
+- Hover reveals a precise crosshair and compact tooltip; selected points receive a subtle halo.
+- Live updates occur only on real incoming observations and are distinguishable from historical context.
+- Loading uses a plot-shaped skeleton, never a fabricated preview.
+- Reduced-motion mode renders the final chart immediately.
+- Tooltips remain within the viewport and are keyboard accessible.
+
+### Chart anti-patterns
+No 3D quantitative charts, perspective distortion, unlabeled dual axes, truncated axes without disclosure, smoothing that changes the apparent trend, too many tiny donut slices, decorative edges in network maps, or missing-data cells colored as safe/zero. Color-blind-aware palettes and non-color cues are required.
+
+---
+
+## 21. Visual Performance and Acceptance Budget
+
+- Prefer CSS transform/opacity for frequent UI motion.
+- Lazy-load heavy charts and non-critical 3D assets.
+- Render complex visualizations when visible where practical.
+- Use canvas/WebGL for large datasets only when profiling justifies it.
+- Limit simultaneous animated series and ambient effects.
+- Avoid expensive blur/backdrop filters on large surfaces.
+- Provide static fallbacks for WebGL failure and reduced-motion mode.
+- Test on mid-range Android devices as well as desktop.
+- Measure interaction responsiveness, layout stability, and chart rendering before release.
+
+**Acceptance standard:** NEXORA feels alive through immediate feedback, dimensional visual craft, and meaningful data transitions—not through constant motion or decorative effects.
