@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import DiscoverWorkspace from "@/app/components/DiscoverWorkspace";
+import MarketVenueWorkspace from "@/app/components/MarketVenueWorkspace";
 import {
   Activity, ArrowRight, Bell, Bookmark,
   ChevronDown, ChevronRight, CircleHelp, Command, Compass, Download,
@@ -86,7 +87,8 @@ export default function Home() {
   function selectSection(section: Section) {
     setActive(section);
     setMobileOpen(false);
-    if (section !== "Overview") setNotice(`${section} workspace foundation is queued for the next implementation slice.`);
+    if (section === "Market" || section === "Discover" || section === "Research") setNotice("");
+    else if (section !== "Overview") setNotice(`${section} workspace foundation is queued for the next implementation slice.`);
     else setNotice("");
   }
 
@@ -130,9 +132,9 @@ export default function Home() {
 
         {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
 
-        <div className="system-banner"><div className="banner-icon"><LockKeyhole size={17}/></div><div><b>Preview environment · No live providers connected</b><span>Market figures and intelligence signals are intentionally withheld until verified data sources are configured.</span></div><span className="banner-state">DATA SAFE MODE</span></div>
+        <div className="system-banner"><div className="banner-icon"><LockKeyhole size={17}/></div><div><b>Preview environment · Read-only market feeds available</b><span>Cross-venue spot snapshots are available; broader research, on-chain verification, and risk assessments remain in development.</span></div><span className="banner-state">DATA SAFE MODE</span></div>
 
-        {active === "Discover" || active === "Research" ? <DiscoverWorkspace mode={active} /> : <>
+        {active === "Discover" || active === "Research" ? <DiscoverWorkspace mode={active} /> : active === "Market" ? <MarketVenueWorkspace /> : <>
         <section className="hero-grid">
           <article className="panel pulse-panel">
             <div className="panel-header"><div><div className="panel-kicker"><span className="live-indicator muted"/> NEXORA INTELLIGENCE</div><h2>Intelligence Pulse</h2><p>Cross-ecosystem signal activity</p></div><button className="icon-button" aria-label="More intelligence pulse options"><MoreHorizontal size={19}/></button></div>
