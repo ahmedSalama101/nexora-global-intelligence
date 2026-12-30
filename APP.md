@@ -10,7 +10,7 @@ This directory contains the commercial web application layer. The original Markd
 - Dashboard composition: Intelligence Pulse, independent Opportunity/Risk assessment panels, source coverage, market watch, activity feed, discovery queue, and trust controls.
 - Interaction foundations: navigation state, search filtering, watchlist save state, notifications/feedback, and research CTA.
 - CoinGecko Demo API adapter with server-side credential handling, entity search, and a timestamped market/metadata snapshot endpoint.
-- Structured intelligence source catalogue covering market venues, derivatives, DEXs, DeFi fundamentals, on-chain explorers/RPC/indexers, tokenomics, governance, development, security, news/social, regulation, funding/company intelligence, infrastructure, and macro data.
+- Maintained source registry with 182 distinct source records across 16 intelligence domains, documented in `SOURCE_CATALOG.md` and exposed through `GET /api/sources`. Catalogue entries do not imply active integrations.
 - Read-only source inventory API at `GET /api/sources`, with domain/access-state/search filters, coverage counts, access requirements, source-family identifiers, commercial-use review flags, and explicit integration notes.
 - Evidence ledger entries preserve provider, source URL, provider update time, and retrieval time; provider-reported observations remain explicitly unverified.
 - Discover and Research workspaces let a user search, disambiguate an asset, and retrieve a source-attributed snapshot.
@@ -55,7 +55,7 @@ GitHub Actions runs the same checks for changes to the application foundation.
 
 ## Multi-source intelligence direction
 
-The target product is an evidence-first, multi-source intelligence network, not a single-provider dashboard. The architecture, source catalogue, canonical evidence model, adapter contract, corroboration rules, freshness policy, conflict handling, and phased rollout are defined in [`INTELLIGENCE_NETWORK.md`](./INTELLIGENCE_NETWORK.md).
+The target product is an evidence-first, multi-source intelligence network, not a single-provider dashboard. The architecture, maintained source registry, canonical evidence model, adapter contract, corroboration rules, freshness policy, conflict handling, and phased rollout are defined in [`INTELLIGENCE_NETWORK.md`](./INTELLIGENCE_NETWORK.md) and [`SOURCE_CATALOG.md`](./SOURCE_CATALOG.md).
 
 Key requirements:
 
@@ -76,7 +76,7 @@ Key requirements:
 - `healthState`: filter by `NOT_CHECKED`, `HEALTHY`, `DEGRADED`, or `UNAVAILABLE`.
 - `q`: search source names, IDs, domains, and data types.
 
-The inventory is a discovery and governance layer, not a live health monitor. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
+The inventory currently contains 182 distinct source records and is a discovery/governance layer, not a live health monitor. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
 
 ## Next implementation slices
 
