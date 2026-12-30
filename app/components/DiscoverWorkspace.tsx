@@ -1,0 +1,127 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, ExternalLink, LoaderCircle, Search, ShieldAlert, Database, Clock3, RotateCw } from "lucide-react";
+import type { EntitySearchResult, ResearchSnapshot } from "@/app/lib/intelligence/types";
+
+type ApiFailure = { error?: { message?: string; code?: string } };
+
+function formatNumber(value: number | null, currency = false): string {
+  if (value === null) return "Not reported";
+  return new Intl.NumberFormat("en-US", currency
+    ? { style: "currency", currency: "USD", maximumFractionDigits: value < 1 ? 8 : 2 }
+    : { maximumFractionDigits: 2, notation: Math.abs(value) >= 1_000_000 ? "compact" : "standard" }
+  ).format(value);
+}
+
+function formatDate(value: string | null): string {
+  if (!value) return "Timestamp not supplied by provider";
+  return new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" }).format(new Date(value)) + " UTC";
+}
+
+export default function DiscoverWorkspace({ mode = "Discover" }: { mode?: "Discover" | "Research" }) {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<EntitySearchResult[]>([]);
+  const [selected, setSelected] = useState<EntitySearchResult | null>(null);
+  const [snapshot, setSnapshot] = useState<ResearchSnapshot | null>(null);
+  const [busy, setBusy] = useState<"search" | "research" | null>(null);
+  const [error, setError] = useState("");
+  const [retrievedAt, setRetrievedAt] = useState<string | null>(null);
+
+  async function search(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (query.trim().length < 2) {
+      setError("Enter at least two characters to search.");
+      return;
+    }
+    setBusy("search");
+    setError("");
+    setSnapshot(null);
+    setSelected(null);
+    setResults([]);
+    try {
+      const response = await fetch(`/api/entities/search?q=${encodeURIComponent(query.trim())}`, { cache: "no-store" });
+      const payload = await response.json() as { results?: EntitySearchResult[]; retrievedAt?: string } & ApiFailure;
+      if (!response.ok) throw new Error(payload.error?.message ?? "Search failed.");
+      setResults(Array.isArray(payload.results) ? payload.results : []);
+      setRetrievedAt(payload.retrievedAt ?? null);
+      if (!payload.results?.length) setError("No matching assets were returned by the provider.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Search failed. Retry.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function runResearch() {
+    if (!selected) return;
+    setBusy("research");
+    setError("");
+    setSnapshot(null);
+    try {
+      const response = await fetch("/api/research", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ coinId: selected.id })
+      });
+      const payload = await response.json() as ResearchSnapshot & ApiFailure;
+      if (!response.ok) throw new Error(payload.error?.message ?? "Snapshot request failed.");
+      setSnapshot(payload);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Snapshot request failed. Retry.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return <section className="discover-workspace">
+    <div className="discover-intro panel">
+      <div className="panel-kicker"><span className="live-indicator muted"/> PROVIDER-POWERED DISCOVERY</div>
+      <h2>{mode === "Research" ? "Start a sourced research snapshot" : "Find a digital asset"}</h2>
+      <p>Search CoinGecko's asset directory, select the exact asset, then retrieve a timestamped provider snapshot. This does not run the full NEXORA multi-agent investigation.</p>
+      <form className="discover-search" onSubmit={search}>
+        <Search size={17}/>
+        <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by project name or ticker (e.g. Bitcoin)" aria-label="Search crypto asset" minLength={2} maxLength={80}/>
+        <button className="button-primary" type="submit" disabled={busy !== null}>{busy === "search" ? <LoaderCircle size={15} className="spin"/> : <Search size={15}/>} Search assets</button>
+      </form>
+      <div className="provider-footnote"><Database size={13}/> Provider: CoinGecko Demo API <span>·</span> Read-only <span>·</span> No trading or wallet access</div>
+    </div>
+
+    {error && <div className="discover-error" role="alert"><ShieldAlert size={16}/><span>{error}</span><button onClick={() => setError("")} aria-label="Dismiss error">Dismiss</button></div>}
+
+    {results.length > 0 && <div className="panel discover-results">
+      <div className="panel-header"><div><div className="panel-kicker">SEARCH RESULTS</div><h2>Choose the matching asset</h2><p>{results.length} matches returned by CoinGecko</p></div><span className="status-pill neutral">Provider response</span></div>
+      <div className="entity-results">{results.map(item => <button key={item.id} className={selected?.id === item.id ? "entity-result selected" : "entity-result"} onClick={() => { setSelected(item); setSnapshot(null); }}>
+        <span className="entity-token">{item.symbol.slice(0,1)}</span>
+        <span className="entity-main"><b>{item.name}</b><small>{item.symbol} · ID: {item.id}</small></span>
+        <span className="entity-rank">{item.marketCapRank ? `Rank #${item.marketCapRank}` : "Rank unavailable"}</span>
+        <ArrowRight size={15}/>
+      </button>)}</div>
+      {retrievedAt && <div className="panel-footer"><span>Retrieved {formatDate(retrievedAt)}</span><span>Source: CoinGecko Search</span></div>}
+      {selected && <div className="selected-entity"><div><b>{selected.name} ({selected.symbol})</b><small>Selected provider ID: {selected.id}. Verify the identity before continuing.</small></div><button className="button-primary" onClick={runResearch} disabled={busy !== null}>{busy === "research" ? <LoaderCircle size={15} className="spin"/> : <RotateCw size={15}/>} Retrieve snapshot</button></div>}
+    </div>}
+
+    {snapshot && <div className="panel snapshot-panel">
+      <div className="snapshot-heading"><div><div className="panel-kicker">PROVIDER SNAPSHOT · {snapshot.runId.slice(0,8).toUpperCase()}</div><h2>{snapshot.entity.name} <span>({snapshot.entity.symbol})</span></h2><p>Retrieved {formatDate(snapshot.generatedAt)}</p></div><span className="status-pill warning">Provider data · Unverified</span></div>
+      <div className="snapshot-metrics">
+        <div><small>PRICE · USD</small><b>{formatNumber(snapshot.market.priceUsd, true)}</b></div>
+        <div><small>MARKET CAP · USD</small><b>{formatNumber(snapshot.market.marketCapUsd, true)}</b></div>
+        <div><small>24H VOLUME · USD</small><b>{formatNumber(snapshot.market.volume24hUsd, true)}</b></div>
+        <div><small>24H CHANGE</small><b>{snapshot.market.priceChange24hPct === null ? "Not reported" : `${snapshot.market.priceChange24hPct.toFixed(2)}%`}</b></div>
+      </div>
+      <div className="snapshot-meta"><span><Clock3 size={13}/> Provider last updated: {formatDate(snapshot.market.providerUpdatedAt)}</span>{snapshot.entity.homepage && <a href={snapshot.entity.homepage} target="_blank" rel="noreferrer">Official website <ExternalLink size={12}/></a>}</div>
+      <div className="snapshot-section"><div className="panel-kicker">EVIDENCE LEDGER · {snapshot.evidence.length} PROVIDER-REPORTED OBSERVATIONS</div>
+        {snapshot.evidence.length ? <div className="evidence-list">{snapshot.evidence.map(item => <div className="evidence-row" key={item.id}><div><b>{item.claim}</b><small>Event/update: {formatDate(item.eventAt)} · Observed: {formatDate(item.observedAt)}</small></div><strong>{item.value}</strong><a href={item.sourceUrl} target="_blank" rel="noreferrer">Source <ExternalLink size={11}/></a></div>)}</div> : <p className="empty-evidence">The provider returned no numeric market observations for this asset.</p>}
+      </div>
+      <div className="assessment-hold"><ShieldAlert size={17}/><div><b>Opportunity and Risk: Not assessed</b><p>A single aggregator snapshot is insufficient for either score. Independent evidence, security and tokenomics checks, and a counter-thesis are still required.</p></div></div>
+      <div className="limitations"><b>Scope and limitations</b><ul>{snapshot.limitations.map(item => <li key={item}>{item}</li>)}</ul></div>
+      <div className="snapshot-actions"><span>Run status: provider snapshot only</span><button className="button-secondary" onClick={() => { setSnapshot(null); setSelected(null); setResults([]); }}>New search <ArrowRight size={14}/></button></div>
+    </div>}
+
+    {!results.length && !snapshot && !busy && !error && <div className="discover-empty"><ThreeDPlaceholder/><b>No search has been run</b><span>Search an asset to begin. Search requires a server-side CoinGecko Demo API key.</span></div>}
+  </section>;
+}
+
+function ThreeDPlaceholder() {
+  return <div className="discover-empty-icon" aria-hidden="true"><Database size={22}/></div>;
+}
