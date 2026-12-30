@@ -407,3 +407,16 @@ The registry is intentionally not a claim that 182 integrations are live. At thi
 ### 13.2 Source admission gates
 
 Every new source must pass identity and official-documentation verification, data-capability mapping, access/plan review, commercial-use and retention review, source-family/upstream mapping, and endpoint/schema probing before integration. Until then, keep it `NOT_INTEGRATED` and `NOT_CHECKED`, or `ENDPOINT_UNKNOWN` when no supported endpoint is confirmed. Paid, private, and permissioned sources may be catalogued but cannot be queried without the required lawful subscription or authorization.
+
+
+## 14. First independent exchange market adapters
+
+The application now implements three exchange-native spot-market adapters alongside CoinGecko's asset metadata/search adapter:
+
+- Binance Spot 24-hour ticker (BASE/USDT)
+- Coinbase Exchange product 24-hour stats (BASE-USD)
+- Kraken public ticker (BASE/USD; BTC maps to XBT)
+
+They are exposed through `GET /api/market/venues?symbol=BTC`. Each result preserves source ID, source family, venue pair, quote currency, retrieval time, and provider timestamp when supplied. Partial failure is represented per venue rather than collapsing the entire request. The implementation does not treat USD and USDT as interchangeable. Missing provider event times remain null. These are spot market snapshots only, not derivatives or depth feeds.
+
+The adapters are now registered as implemented in the source catalogue. Catalogue health remains `NOT_CHECKED` until a dedicated health monitor persists successful probes; a successful request response is not a permanent health guarantee.
