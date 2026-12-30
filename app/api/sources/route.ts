@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
     limitations: [
       "Catalogue presence does not mean the source is connected or queried.",
       "Access, pricing, endpoint availability and commercial-use terms can change; verify with the provider before enabling an adapter.",
-      "Only a successful runtime health check may mark an adapter CONNECTED.",
+      "Only a successful runtime health check may mark an adapter HEALTHY.",
       "Aggregators and downstream datasets are not independent corroboration when they share upstream origins."
     ]
   }, {
