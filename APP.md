@@ -51,13 +51,27 @@ npm run build
 
 GitHub Actions runs the same checks for changes to the application foundation.
 
+## Multi-source intelligence direction
+
+The target product is an evidence-first, multi-source intelligence network, not a single-provider dashboard. The architecture, source catalogue, canonical evidence model, adapter contract, corroboration rules, freshness policy, conflict handling, and phased rollout are defined in [`INTELLIGENCE_NETWORK.md`](./INTELLIGENCE_NETWORK.md).
+
+Key requirements:
+
+- Every claim must identify the exact source, URL/reference, event/update time, and NEXORA retrieval time.
+- Independent sources must be distinguished from aggregators that repeat the same upstream feed.
+- Conflicting observations remain visible; they must not be silently averaged or overwritten.
+- Verification and confidence are claim-specific. A market-data source cannot verify unrelated security, governance, or tokenomics claims.
+- Opportunity and Risk remain independently assessed and withheld when evidence coverage is insufficient.
+- The source catalogue is a target plan; integrations must not be described as connected until implemented and tested.
+
 ## Next implementation slices
 
-1. Establish typed domain contracts and persistence boundaries.
-2. Add authentication and tenant isolation.
-3. Implement project/entity search and research-run lifecycle.
-4. Add provider adapters with source provenance and freshness.
-5. Build the evidence ledger, verification states, counter-thesis, and independent score panels.
-6. Persist watchlists and reports, then add export and usage metering.
+1. Replace the single-provider evidence shape with canonical source, observation, and claim contracts.
+2. Add persistence boundaries for research runs, source observations, source health, and provenance.
+3. Add provider registry and independent adapters: exchange-native market feeds, DeFiLlama, official GitHub/governance sources, and explorer/RPC-backed on-chain data.
+4. Implement normalization, source-family deduplication, corroboration, conflict detection, and domain-specific freshness.
+5. Add authentication, tenant isolation, distributed rate limiting, and provider quotas before public exposure.
+6. Build claim-level evidence views, transparent confidence rationale, independent Opportunity/Risk scoring, and counter-thesis.
+7. Persist watchlists and reports, then add export and usage metering.
 
 Trading, custody, transaction signing, order placement, and state-changing blockchain interactions are out of scope.
