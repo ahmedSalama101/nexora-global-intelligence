@@ -27,6 +27,7 @@ The initial UI is intentionally in **Preview / No live providers connected** mod
 - A CoinGecko snapshot is not a full research run. It does not establish on-chain, security, tokenomics, governance, team, or counter-thesis findings.
 - Opportunity and Risk remain null until their independent evidence requirements are met.
 - Snapshot requests are currently stateless and are not persisted to a user account.
+- The provider API routes do not yet have user authentication or distributed rate limiting. Do not expose this preview build publicly with a paid provider key until those controls are implemented.
 
 Do not remove these safeguards when connecting providers. Every displayed observation must include provenance, event time, retrieval time, freshness, and a clear verification label.
 
