@@ -17,7 +17,7 @@ export interface ResearchSynthesis {
 export type SynthesisResult =
   | { status: "GENERATED"; provider: "OPENAI_COMPATIBLE"; model: string; synthesis: ResearchSynthesis }
   | { status: "NOT_CONFIGURED"; reason: string }
-  | { status: "FAILED"; reason: "UPSTREAM_ERROR" | "INVALID_MODEL_OUTPUT" | "TIMEOUT" };
+  | { status: "FAILED"; reason: "UPSTREAM_ERROR" | "INVALID_MODEL_OUTPUT" | "TIMEOUT" | "NO_EVIDENCE" };
 
 const PROMPT_VERSION = "research-synthesis-v1";
 const REQUEST_TIMEOUT_MS = 20_000;
@@ -79,7 +79,7 @@ function parseSynthesis(value: unknown, allowedEvidenceIds: ReadonlySet<string>)
     if (typeof item !== "object" || item === null) return null;
     const counter = item as Record<string, unknown>;
     if (typeof counter.statement !== "string" || !Array.isArray(counter.evidenceIds) ||
-        !counter.evidenceIds.every((id) => typeof id === "string" && allowedEvidenceIds.has(id))) return null;
+        counter.evidenceIds.length === 0 || !counter.evidenceIds.every((id) => typeof id === "string" && allowedEvidenceIds.has(id))) return null;
     counterThesis.push({
       statement: counter.statement,
       evidenceIds: counter.evidenceIds as string[],
@@ -109,7 +109,7 @@ export async function synthesizeResearch(input: {
 
   const allowedEvidenceIds = new Set(input.evidence.map((item) => item.id));
   if (allowedEvidenceIds.size === 0) {
-    return { status: "FAILED", reason: "INVALID_MODEL_OUTPUT" };
+    return { status: "FAILED", reason: "NO_EVIDENCE" };
   }
 
   const controller = new AbortController();
