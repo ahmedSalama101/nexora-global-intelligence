@@ -59,6 +59,24 @@ export interface ResearchSnapshot {
     risk: null;
     reason: "INSUFFICIENT_INDEPENDENT_EVIDENCE";
   };
+  aiSynthesis:
+    | {
+        status: "GENERATED";
+        provider: "OPENAI_COMPATIBLE";
+        model: string;
+        synthesis: {
+          executiveSummary: string;
+          findings: Array<{
+            statement: string;
+            evidenceIds: string[];
+            kind: "OBSERVATION" | "INTERPRETATION";
+          }>;
+          counterThesis: Array<{ statement: string; evidenceIds: string[] }>;
+          unknowns: string[];
+        };
+      }
+    | { status: "NOT_CONFIGURED"; reason: string }
+    | { status: "FAILED"; reason: "UPSTREAM_ERROR" | "INVALID_MODEL_OUTPUT" | "TIMEOUT" | "NO_EVIDENCE" };
   limitations: string[];
 }
 
