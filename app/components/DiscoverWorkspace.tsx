@@ -78,7 +78,7 @@ export default function DiscoverWorkspace({ mode = "Discover" }: { mode?: "Disco
     <div className="discover-intro panel">
       <div className="panel-kicker"><span className="live-indicator muted"/> PROVIDER-POWERED DISCOVERY</div>
       <h2>{mode === "Research" ? "Start a sourced research snapshot" : "Find a digital asset"}</h2>
-      <p>Search CoinGecko's asset directory, select the exact asset, then retrieve a timestamped provider snapshot. This does not run the full NEXORA multi-agent investigation.</p>
+      <p>Search CoinGecko&apos;s asset directory, select the exact asset, then retrieve a timestamped provider snapshot. This does not run the full NEXORA multi-agent investigation.</p>
       <form className="discover-search" onSubmit={search}>
         <Search size={17}/>
         <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by project name or ticker (e.g. Bitcoin)" aria-label="Search crypto asset" minLength={2} maxLength={80}/>
