@@ -213,3 +213,153 @@ The product must never show a generic "Sources: 12" count without allowing users
 At the time this specification is added, the application has a CoinGecko Demo adapter and a single-provider snapshot route only. The multi-provider network, source-family analysis, durable evidence store, corroboration engine, and production security controls are target work, not completed functionality.
 
 The current CoinGecko observations must remain labelled provider-reported and unverified until corroborated. Do not present the architecture in this document as already operational.
+
+
+## 12. Comprehensive source inventory and access states
+
+NEXORA must maintain a source registry that includes both currently usable and currently inaccessible sources. "All sources" means all sources discovered, catalogued, and relevant to the defined crypto-intelligence scope—not a claim that every website, private database, or undocumented feed on the internet has been discovered.
+
+### 12.1 Access-state model
+
+Every source record must have one explicit access state:
+
+- `PUBLIC_NO_AUTH`: public endpoint or document accessible without credentials.
+- `PUBLIC_KEY_REQUIRED`: public API requiring a developer key.
+- `PAID_PLAN_REQUIRED`: endpoint/data tier requires a paid subscription or commercial agreement.
+- `USER_AUTH_REQUIRED`: requires a user-authorized OAuth/session or account permission.
+- `PRIVATE_PERMISSION_REQUIRED`: private workspace, private repository, private group, or organization-controlled data; only connect with explicit authorization.
+- `NETWORK_RESTRICTED`: blocked by geography, IP allowlist, firewall, or network policy.
+- `RATE_LIMITED`: source exists but current quota/rate limit prevents collection.
+- `TEMPORARILY_UNAVAILABLE`: outage, timeout, DNS, or upstream failure.
+- `ENDPOINT_UNKNOWN`: source is identified but no reliable supported endpoint has been confirmed.
+- `NOT_INTEGRATED`: source is catalogued but no adapter has been implemented.
+- `LICENSE_REVIEW_REQUIRED`: access may exist, but commercial use, retention, redistribution, or attribution terms are unresolved.
+- `DISCONTINUED`: source or endpoint is retired.
+- `CONNECTED`: adapter is configured and a recent health check succeeded.
+
+Do not collapse these states into a generic "offline" label. Show the reason, last checked time, required action, and whether the blocker is technical, commercial, legal, or permission-based.
+
+### 12.2 Expanded source families to catalogue
+
+The registry should discover and track sources across these families:
+
+**Market and venue data**
+- Aggregators: CoinGecko, CoinMarketCap, CryptoCompare, CoinPaprika, Kaiko, CCData, Coin Metrics, Amberdata, Blockworks Data.
+- Centralized venues: Binance, Coinbase Exchange, Kraken, OKX, Bybit, Bitstamp, KuCoin, Gate, Crypto.com Exchange, Deribit, Hyperliquid.
+- Decentralized venues and market data: GeckoTerminal, DEX Screener, DexTools, DefiLlama DEX, protocol subgraphs and official pool contracts.
+- Derivatives: exchange-native futures/options feeds, funding, open interest, liquidations, basis, options volatility/skew, where endpoints and licensing permit.
+
+**Blockchain and on-chain infrastructure**
+- Public RPCs and node providers: Ethereum, Bitcoin, Solana, BNB Chain, Arbitrum, Optimism, Base, Polygon, Avalanche, Cosmos ecosystems and other supported networks.
+- Explorers/indexers: Etherscan family, Blockscout instances, Solscan, Tronscan, OKLink, Blockchair and chain-specific explorers.
+- Data/indexing platforms: Dune, Flipside, Bitquery, Covalent/GoldRush, The Graph, Subsquid, Bitquery, Allium and provider-specific indexed datasets.
+- Direct evidence: transaction receipts, logs/events, verified contract source, token contract state, multisig/treasury addresses and governance execution transactions.
+
+**DeFi, protocol fundamentals and capital flows**
+- DeFiLlama, Token Terminal, Artemis, Blockworks Data, protocol dashboards, official subgraphs, lending/DEX/perpetual protocol APIs, bridge analytics, stablecoin dashboards and RWA issuer disclosures.
+- Track TVL, fees, revenue, volumes, borrow/lend rates, collateral, utilization, bridge flows, stablecoin supply, staking, liquidations and protocol-specific KPIs with metric definitions.
+
+**Token identity, allocation and unlocks**
+- Official token contracts and vesting contracts, project tokenomics documents, governance proposals, foundation/treasury disclosures, Tokenomist and other licensed unlock datasets.
+- Distinguish contract-enforced vesting from estimated or manually modelled schedules. Preserve allocation assumptions and recipient labels as attributed claims.
+
+**Security, audits and threat intelligence**
+- Official incident reports and status pages, audit firms' published reports, Immunefi disclosures, public bug-bounty programs, exploit postmortems, blockchain security research, vulnerability databases and public security advisories.
+- Candidate providers include CertiK, SlowMist, PeckShield, BlockSec, Chainalysis, TRM Labs and other commercial intelligence vendors. Record commercial/API restrictions; do not imply access to proprietary threat feeds.
+- Capture audit scope, audited commit/version, date, unresolved findings, remediation evidence, incident impact as reported by the source, and whether a claim is independently reproduced.
+
+**Governance, development and ecosystem**
+- Snapshot, Tally, on-chain governance contracts, official forums, Discourse instances, GitHub/GitLab repositories, release feeds, developer docs, grants portals, hackathon results, ecosystem foundations and official status pages.
+- Compare proposal text, vote results, quorum, execution transaction, code changes and deployed version; a forum post is not proof of execution.
+
+**News, research, social and narrative**
+- Project/exchange announcements, regulator publications, reputable media, research firms, RSS feeds, public social posts, Reddit communities, public Discord/Telegram channels where access and platform terms allow.
+- Social posts are leads and sentiment observations, not proof. Preserve author/account identity as displayed, post URL, publication time, collection time, and engagement snapshot; label deleted/unavailable posts as such.
+- Paid news terminals, private research, closed groups and private chat feeds remain unavailable until the user supplies a lawful subscription or explicit access authorization.
+
+**Regulation, legal entities and institutional adoption**
+- Primary regulator and court sources, government gazettes, official company filings, public company reports, ETF issuer disclosures, custody/bank/exchange announcements, sanctions lists where relevant, and licensed legal/compliance datasets.
+- Jurisdiction and effective date are mandatory. Never generalize a single regulator's action to all jurisdictions.
+
+**Funding, investors and company intelligence**
+- Official fundraising announcements, investor portfolio pages, corporate registries, public filings, accelerator/grant disclosures, and licensed datasets such as Crunchbase, PitchBook, Messari or other commercial databases.
+- Unconfirmed reports remain attributed, unverified claims. Private investor databases require valid subscriptions.
+
+**People, teams and organizational links**
+- Official team pages, public professional profiles, GitHub identities, corporate filings, conference bios and attributable public statements.
+- Entity resolution must handle aliases and impersonation risk. Do not infer private personal details or treat matching names as proof of identity.
+
+**Infrastructure, ecosystem and operational risk**
+- Cloud/service status pages, RPC/provider status, bridge status, chain sequencer status, validator dashboards, incident feeds, domain/certificate transparency records and public repository release/security advisories.
+- Track dependency concentration: a source may fail because the upstream chain, RPC, indexer, CDN, or data vendor failed.
+
+**Macro and cross-market context**
+- Central bank and government releases, economic calendars, public market indices, rates, FX, commodities and official statistical agencies, plus licensed market data providers.
+- Store the macro source and observation time; do not blend delayed public data with live crypto quotes without marking the time mismatch.
+
+### 12.3 Discovery of new sources
+
+The source registry should support a recurring discovery process:
+1. Search official documentation, developer portals, public datasets, research publications, ecosystem directories, and vendor catalogues for new relevant sources.
+2. Record candidate source, domains covered, data types, official documentation URL, access method, pricing/plan notes, license status, geographic restrictions, and discovery timestamp.
+3. Verify the source identity and endpoint against official documentation before enabling it.
+4. Run a controlled connectivity/schema probe where legally and technically permitted.
+5. Add it as `NOT_INTEGRATED` or `ENDPOINT_UNKNOWN` until adapter implementation and tests are complete.
+6. Recheck source health and plan requirements on a schedule; do not assume a previously working endpoint remains available.
+
+Automated discovery must not bypass authentication, paywalls, CAPTCHAs, access controls, robots restrictions, rate limits, or platform terms. It may catalogue the existence of a blocked source and request the correct authorization.
+
+### 12.4 Source registry minimum fields
+
+```ts
+type SourceAccessState =
+  | "PUBLIC_NO_AUTH" | "PUBLIC_KEY_REQUIRED" | "PAID_PLAN_REQUIRED"
+  | "USER_AUTH_REQUIRED" | "PRIVATE_PERMISSION_REQUIRED"
+  | "NETWORK_RESTRICTED" | "RATE_LIMITED" | "TEMPORARILY_UNAVAILABLE"
+  | "ENDPOINT_UNKNOWN" | "NOT_INTEGRATED" | "LICENSE_REVIEW_REQUIRED"
+  | "DISCONTINUED" | "CONNECTED";
+
+interface IntelligenceSource {
+  id: string;
+  name: string;
+  canonicalUrl: string;
+  documentationUrl?: string;
+  domains: string[];
+  dataTypes: string[];
+  sourceType: "PRIMARY" | "EXCHANGE" | "AGGREGATOR" | "INDEXER" | "MEDIA" | "SOCIAL" | "COMMERCIAL_DATA";
+  sourceFamily: string;
+  accessState: SourceAccessState;
+  accessRequirements: string[];
+  commercialUse: "ALLOWED" | "RESTRICTED" | "UNKNOWN" | "PROHIBITED";
+  attributionRequirements: string[];
+  geographicRestrictions: string[];
+  lastDiscoveredAt: string;
+  lastCheckedAt?: string;
+  lastSuccessfulAt?: string;
+  healthReason?: string;
+  adapterId?: string;
+}
+```
+
+### 12.5 User-facing inaccessible-source reporting
+
+For each research run, show:
+- sources queried successfully;
+- sources queried but returning partial data;
+- sources not queried because no adapter exists;
+- sources blocked by missing API key, paid plan, user permission, or license review;
+- sources temporarily unavailable or rate-limited;
+- source families absent from the investigation.
+
+A report must say, for example, "Exchange-native derivatives feeds were not checked: no credentials configured" rather than imply derivatives risk was clear. Missing coverage must lower evidence sufficiency and may block scoring.
+
+### 12.6 Operational boundaries
+
+NEXORA may use public endpoints, official APIs, user-authorized integrations, and properly licensed commercial feeds. It must not:
+- bypass paywalls, authentication, CAPTCHAs, IP controls, or private-group membership;
+- use stolen, leaked, purchased-from-unknown-origin, or otherwise unauthorized credentials;
+- scrape private accounts or private communications without explicit authorization;
+- misrepresent access to proprietary datasets;
+- redistribute provider data contrary to license terms.
+
+This is a capability and compliance boundary, not a reduction in intelligence ambition. The system should catalogue inaccessible intelligence requirements, identify the exact blocker, and tell the user what legitimate access would unlock.
