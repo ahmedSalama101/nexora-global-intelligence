@@ -26,10 +26,10 @@ const navigation: { label: Section; icon: typeof Activity; group: string }[] = [
 ];
 
 const market = [
-  { symbol: "BTC", name: "Bitcoin", price: "$—", change: "—", direction: "flat", cap: "Not connected", spark: [24,28,25,34,31,38,35,43,40,47,44,51] },
-  { symbol: "ETH", name: "Ethereum", price: "$—", change: "—", direction: "flat", cap: "Not connected", spark: [42,38,44,40,49,45,53,50,57,54,62,58] },
-  { symbol: "SOL", name: "Solana", price: "$—", change: "—", direction: "flat", cap: "Not connected", spark: [28,34,31,39,36,43,40,47,44,52,49,56] },
-  { symbol: "LINK", name: "Chainlink", price: "$—", change: "—", direction: "flat", cap: "Not connected", spark: [48,43,46,40,45,42,50,47,54,50,58,55] }
+  { symbol: "BTC", name: "Bitcoin", price: "$—", change: "—", cap: "Not connected" },
+  { symbol: "ETH", name: "Ethereum", price: "$—", change: "—", cap: "Not connected" },
+  { symbol: "SOL", name: "Solana", price: "$—", change: "—", cap: "Not connected" },
+  { symbol: "LINK", name: "Chainlink", price: "$—", change: "—", cap: "Not connected" }
 ];
 
 const events = [
@@ -48,13 +48,6 @@ function ThreeDIcon({ kind }: { kind: "radar" | "shield" | "nodes" }) {
     {kind === "shield" && <><i /><b /></>}
     {kind === "nodes" && <><i /><b /><em /><span /></>}
   </div>;
-}
-
-function Sparkline({ values, positive = true }: { values: number[]; positive?: boolean }) {
-  const points = values.map((v, i) => `${(i / (values.length - 1)) * 100},${60 - v}`).join(" ");
-  return <svg className="sparkline" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-    <polyline points={points} fill="none" stroke={positive ? "var(--nx-accent)" : "var(--nx-negative)"} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>;
 }
 
 function PulseChart() {
@@ -166,7 +159,7 @@ export default function Home() {
         <section className="content-grid">
           <article className="panel market-panel">
             <div className="panel-header"><div><div className="panel-kicker">MARKET CONTEXT</div><h2>Market watch</h2><p>Reference assets · provider connection required</p></div><button className="text-action" onClick={() => setActive("Market")}>Open market <ArrowRight size={14}/></button></div>
-            <div className="table-wrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H</th><th>MARKET CAP</th><th>TREND</th><th/></tr></thead><tbody>{market.map(asset => <tr key={asset.symbol}><td><div className="asset-cell"><div className="asset-symbol">{asset.symbol.slice(0,1)}</div><div><b>{asset.name}</b><small>{asset.symbol}</small></div></div></td><td className="number-cell">{asset.price}</td><td className="number-cell muted-cell">{asset.change}</td><td className="muted-cell">{asset.cap}</td><td><div className="spark-wrap"><Sparkline values={asset.spark}/></div></td><td><button className={`row-save ${saved.includes(asset.symbol) ? "saved" : ""}`} aria-label={`Save ${asset.symbol} to watchlist`} onClick={() => setSaved(s => s.includes(asset.symbol) ? s.filter(x => x !== asset.symbol) : [...s, asset.symbol])}><Bookmark size={15} fill={saved.includes(asset.symbol) ? "currentColor" : "none"}/></button></td></tr>)}</tbody></table></div>
+            <div className="table-wrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H</th><th>MARKET CAP</th><th>CHART</th><th/></tr></thead><tbody>{market.map(asset => <tr key={asset.symbol}><td><div className="asset-cell"><div className="asset-symbol">{asset.symbol.slice(0,1)}</div><div><b>{asset.name}</b><small>{asset.symbol}</small></div></div></td><td className="number-cell">{asset.price}</td><td className="number-cell muted-cell">{asset.change}</td><td className="muted-cell">{asset.cap}</td><td><span className="muted-cell">Unavailable</span></td><td><button className={`row-save ${saved.includes(asset.symbol) ? "saved" : ""}`} aria-label={`Save ${asset.symbol} to watchlist`} onClick={() => setSaved(s => s.includes(asset.symbol) ? s.filter(x => x !== asset.symbol) : [...s, asset.symbol])}><Bookmark size={15} fill={saved.includes(asset.symbol) ? "currentColor" : "none"}/></button></td></tr>)}</tbody></table></div>
             <div className="panel-footer"><span>Prices hidden until a verified provider is connected.</span><button onClick={() => setActive("Watchlists")}>View watchlists <ArrowRight size={13}/></button></div>
           </article>
           <article className="panel activity-panel">
