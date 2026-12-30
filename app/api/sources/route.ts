@@ -3,7 +3,9 @@ import {
   getSourceCatalog,
   getSourceCatalogSummary,
   type IntelligenceDomain,
-  type SourceAccessState
+  type SourceAccessState,
+  type SourceIntegrationStatus,
+  type SourceHealthState
 } from "@/app/lib/intelligence/source-catalog";
 
 const DOMAINS: IntelligenceDomain[] = [
@@ -12,6 +14,8 @@ const DOMAINS: IntelligenceDomain[] = [
   "DEVELOPMENT", "NEWS_RESEARCH", "SOCIAL", "REGULATION",
   "FUNDING_COMPANIES", "IDENTITY_TEAMS", "INFRASTRUCTURE", "MACRO"
 ];
+const INTEGRATION_STATUSES: SourceIntegrationStatus[] = ["ADAPTER_EXISTS", "NOT_INTEGRATED", "PLANNED", "DEPRECATED"];
+const HEALTH_STATES: SourceHealthState[] = ["NOT_CHECKED", "HEALTHY", "DEGRADED", "UNAVAILABLE"];
 const ACCESS_STATES: SourceAccessState[] = [
   "PUBLIC_NO_AUTH", "PUBLIC_KEY_REQUIRED", "PAID_PLAN_REQUIRED",
   "USER_AUTH_REQUIRED", "PRIVATE_PERMISSION_REQUIRED", "NETWORK_RESTRICTED",
@@ -23,6 +27,8 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const domainValue = params.get("domain") ?? undefined;
   const accessValue = params.get("accessState") ?? undefined;
+  const integrationValue = params.get("integrationStatus") ?? undefined;
+  const healthValue = params.get("healthState") ?? undefined;
   const query = params.get("q") ?? undefined;
 
   if (domainValue && !DOMAINS.includes(domainValue as IntelligenceDomain)) {
@@ -30,6 +36,12 @@ export async function GET(request: NextRequest) {
   }
   if (accessValue && !ACCESS_STATES.includes(accessValue as SourceAccessState)) {
     return NextResponse.json({ error: { code: "INVALID_ACCESS_STATE", message: "Unknown source access state." } }, { status: 400 });
+  }
+  if (integrationValue && !INTEGRATION_STATUSES.includes(integrationValue as SourceIntegrationStatus)) {
+    return NextResponse.json({ error: { code: "INVALID_INTEGRATION_STATUS", message: "Unknown integration status." } }, { status: 400 });
+  }
+  if (healthValue && !HEALTH_STATES.includes(healthValue as SourceHealthState)) {
+    return NextResponse.json({ error: { code: "INVALID_HEALTH_STATE", message: "Unknown source health state." } }, { status: 400 });
   }
   if (query && query.length > 100) {
     return NextResponse.json({ error: { code: "QUERY_TOO_LONG", message: "Search query must be 100 characters or fewer." } }, { status: 400 });
@@ -42,6 +54,8 @@ export async function GET(request: NextRequest) {
     sources: getSourceCatalog({
       domain: domainValue as IntelligenceDomain | undefined,
       accessState: accessValue as SourceAccessState | undefined,
+      integrationStatus: integrationValue as SourceIntegrationStatus | undefined,
+      healthState: healthValue as SourceHealthState | undefined,
       query
     }),
     limitations: [
