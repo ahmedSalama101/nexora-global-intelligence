@@ -118,7 +118,7 @@ async function binance(symbol: string, observedAt: string): Promise<MarketVenueR
     }>(`https://api.binance.com/api/v3/ticker/24hr?symbol=${encodeURIComponent(pair)}`);
     const lastPrice = requiredNumber(data.lastPrice, "last price");
     return result(
-      "binance-spot", "Binance Spot", "https://www.binance.com/en/trade/BTC_USDT",
+      "binance-spot", "Binance Spot", "https://www.binance.com/",
       "exchange-binance", symbol, pair, "USDT",
       {
         lastPrice,
@@ -146,7 +146,7 @@ async function coinbase(symbol: string, observedAt: string): Promise<MarketVenue
     const volume24hBase = numberValue(data.volume);
     const open = numberValue(data.open);
     return result(
-      "coinbase-exchange", "Coinbase Exchange", "https://www.coinbase.com/advanced-trade",
+      "coinbase-exchange", "Coinbase Exchange", "https://www.coinbase.com/",
       "exchange-coinbase", symbol, pair, "USD",
       {
         lastPrice,
