@@ -109,7 +109,7 @@ function task(
   requiredDomains: IntelligenceDomain[] = [],
 ): IntelligenceTask {
   return {
-    id: `${runId}:${role.toLowerCase().replaceAll("_", "-")}`,
+    id: `${runId}:${role.toLowerCase().replace(/_/g, "-")}`,
     runId,
     role,
     status: dependsOn.length === 0 ? "READY" : "PENDING",
