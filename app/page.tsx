@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import DiscoverWorkspace from "@/app/components/DiscoverWorkspace";
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark,
   ChevronDown, ChevronRight, CircleHelp, Command, Compass, Download,
@@ -132,13 +133,14 @@ export default function Home() {
       <div className="page-content">
         <div className="page-heading">
           <div><div className="eyebrow"><span className="eyebrow-line"/>{active === "Overview" ? "INTELLIGENCE OVERVIEW" : active.toUpperCase()}</div><h1>{active === "Overview" ? "Good evening, Researcher" : active}</h1><p>{active === "Overview" ? "A clear view of what matters across the digital asset ecosystem." : "Your NEXORA workspace, built around evidence, context, and independent assessment."}</p></div>
-          <div className="heading-actions"><button className="button-secondary" onClick={() => setNotice("Export becomes available when a sourced research report exists.")}><Download size={15}/> Export</button><button className="button-primary" onClick={() => setActive("Research")}><Plus size={16}/> New research <ArrowRight size={15}/></button></div>
+          <div className="heading-actions"><button className="button-secondary" onClick={() => setNotice("Export becomes available when a sourced research report exists.")}><Download size={15}/> Export</button><button className="button-primary" onClick={() => selectSection("Research")}><Plus size={16}/> New research <ArrowRight size={15}/></button></div>
         </div>
 
         {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
 
         <div className="system-banner"><div className="banner-icon"><LockKeyhole size={17}/></div><div><b>Preview environment · No live providers connected</b><span>Market figures and intelligence signals are intentionally withheld until verified data sources are configured.</span></div><span className="banner-state">DATA SAFE MODE</span></div>
 
+        {active === "Discover" || active === "Research" ? <DiscoverWorkspace mode={active} /> : <>
         <section className="hero-grid">
           <article className="panel pulse-panel">
             <div className="panel-header"><div><div className="panel-kicker"><span className="live-indicator muted"/> NEXORA INTELLIGENCE</div><h2>Intelligence Pulse</h2><p>Cross-ecosystem signal activity</p></div><button className="icon-button" aria-label="More intelligence pulse options"><MoreHorizontal size={19}/></button></div>
@@ -152,7 +154,7 @@ export default function Home() {
             <div className="featured-object"><ThreeDIcon kind="nodes"/></div>
             <div className="featured-copy"><h3>Discover what others miss.</h3><p>NEXORA is ready to investigate material changes, verify the evidence, and challenge every thesis.</p></div>
             <div className="featured-meta"><span><i className="meta-dot"/> Discovery engine <b>Ready for setup</b></span><span><i className="meta-dot"/> Verification <b>Not connected</b></span></div>
-            <button className="featured-action" onClick={() => setActive("Discover")}>Explore discovery workspace <ArrowRight size={15}/></button>
+            <button className="featured-action" onClick={() => selectSection("Discover")}>Explore discovery workspace <ArrowRight size={15}/></button>
           </article>
         </section>
 
@@ -180,6 +182,7 @@ export default function Home() {
           <article className="panel trust-panel"><div className="panel-header"><div><div className="panel-kicker">RESEARCH INTEGRITY</div><h2>Trust controls</h2><p>Evidence quality is part of every result</p></div><LockKeyhole size={17} className="trust-lock"/></div><div className="trust-list"><div><span><i className="check-dot"/> Source provenance</span><b>Required</b></div><div><span><i className="check-dot"/> Event & retrieval time</span><b>Required</b></div><div><span><i className="check-dot"/> Counter-thesis review</span><b>Required</b></div><div><span><i className="check-dot"/> Independent scores</span><b>Enforced</b></div></div><div className="trust-note"><ShieldAlert size={15}/> Missing evidence is shown as unknown, never as zero risk.</div></article>
         </section>
 
+        </>}
         <footer className="page-footer"><span>© 2026 NEXORA Global Intelligence</span><span>Research infrastructure · Read-only by design</span><a href="https://github.com/ahmedSalama101/nexora-global-intelligence" target="_blank" rel="noreferrer">Repository <ExternalLink size={12}/></a></footer>
       </div>
     </section>
