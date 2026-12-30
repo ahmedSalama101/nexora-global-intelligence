@@ -390,3 +390,20 @@ The runtime catalogue deliberately models three independent dimensions:
 - **Runtime health:** whether a recent probe has not been run, succeeded, degraded, or failed.
 
 This prevents a public API from appearing connected merely because it is public, and prevents an adapter in source control from being represented as healthy without a successful probe. Current catalogue records default to `NOT_CHECKED`; CoinGecko is marked `ADAPTER_EXISTS`, not `HEALTHY`.
+
+
+## 13. Maintained source registry — 182 records
+
+The application registry has been expanded to **182 distinct source records** across the 16 canonical intelligence domains. The full, generated inventory is maintained in [`SOURCE_CATALOG.md`](./SOURCE_CATALOG.md); the executable registry is `app/lib/intelligence/source-catalog.ts`, exposed through `GET /api/sources`.
+
+The expanded set includes institutional market-data vendors; additional centralized venues; derivatives and prediction markets; protocol-native DEX sources; chain RPCs and chain-specific explorers; wallet/on-chain analytics; security scanners and audit firms; NFT data; governance platforms; research publishers and media; decentralized social publishing; corporate intelligence; regulators; central banks and macro datasets; stablecoin issuer disclosures; and token launch/fundraising discovery.
+
+The registry is intentionally not a claim that 182 integrations are live. At this revision, CoinGecko remains the only implemented application adapter. All other entries remain catalogue candidates until an adapter is implemented and tested. Their health remains `NOT_CHECKED`; the source API must never translate catalogue presence into connection status.
+
+### 13.1 Completeness and ongoing discovery
+
+“Comprehensive” means a broad, maintained register of discovered sources relevant to the defined product scope, not a mathematically exhaustive list of every internet endpoint, private dataset, project-specific API, chain deployment, or future provider. Discovery should be continuous. Register distinct chain-specific explorers, RPC endpoints, protocol subgraphs, official project feeds, and governance forums separately when they have a distinct operator, endpoint, terms, or failure domain. Avoid duplicate aliases and duplicate downstream aggregators that would inflate corroboration counts.
+
+### 13.2 Source admission gates
+
+Every new source must pass identity and official-documentation verification, data-capability mapping, access/plan review, commercial-use and retention review, source-family/upstream mapping, and endpoint/schema probing before integration. Until then, keep it `NOT_INTEGRATED` and `NOT_CHECKED`, or `ENDPOINT_UNKNOWN` when no supported endpoint is confirmed. Paid, private, and permissioned sources may be catalogued but cannot be queried without the required lawful subscription or authorization.
