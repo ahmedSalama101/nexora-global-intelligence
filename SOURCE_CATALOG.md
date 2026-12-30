@@ -11,7 +11,7 @@ This is the maintained source registry for NEXORA's crypto and cross-market inte
 ## Registry snapshot
 
 - Registered source records: **182**
-- Implemented adapters represented in this registry: CoinGecko only (configuration and health still required).
+- Implemented adapter IDs: `coingecko`, `binance-spot`, `coinbase-exchange`, and `kraken`. CoinGecko requires its server-side API key; the three exchange market endpoints are public. Runtime health is request-specific and is not automatically persisted into the catalogue.
 - Duplicate IDs detected: **0** (none)
 - Every record has a canonical URL, source family, domain coverage, access state, integration state, health state, and commercial-use/attribution metadata.
 
@@ -517,3 +517,12 @@ The API returns the catalogue, aggregate counts, and explicit limitations. It is
 ## Expansion policy
 
 The registry should grow by **verified source identity and unique data capability**, not by padding the count with duplicate brand aliases or every individual project feed. Chain-specific explorers, RPC instances, protocol subgraphs, project announcements, and governance forums should be registered as separate records when they have a distinct endpoint, operator, terms, or failure domain. A source-discovery job should propose additions for review; it must not silently promote unverified candidates to connected sources.
+
+
+## Implemented exchange market adapters
+
+- [Binance Spot API](https://developers.binance.com/docs/binance-spot-api-docs): 24-hour ticker for the requested BASE/USDT pair. Provider close time is retained.
+- [Coinbase Exchange API](https://docs.cdp.coinbase.com/exchange/docs): product 24-hour statistics for BASE-USD. The provider endpoint does not expose an event timestamp in this response; NEXORA leaves provider update time null.
+- [Kraken API](https://docs.kraken.com/api/): public ticker for BASE/USD (BTC is mapped to XBT). The selected ticker response does not expose a reliable event timestamp; NEXORA leaves provider update time null.
+
+The unified endpoint is `GET /api/market/venues?symbol=BTC`. Each venue is queried independently and returns an explicit OK/ERROR state. A failed venue does not erase successful observations from other venues. Quote currency, source family, provider timestamp, and retrieval timestamp remain explicit. These integrations are market-data adapters only; they do not provide a full venue history, order-book feed, derivatives feed, or a persisted health-monitoring service.
