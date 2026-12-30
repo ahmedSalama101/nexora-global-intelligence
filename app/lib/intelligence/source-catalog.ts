@@ -58,8 +58,9 @@ const source = (
 });
 
 /**
- * Curated source inventory. Catalogue presence is not a claim of connectivity.
- * Only entries with a tested adapter and successful health probe may become CONNECTED.
+ * Maintained source registry. Catalogue presence is not a claim of connectivity.
+ * Set ADAPTER_EXISTS only after adapter implementation and contract tests; set HEALTHY
+ * only after a successful runtime probe. Access, integration lifecycle and health are separate.
  */
 export const INTELLIGENCE_SOURCE_CATALOG: IntelligenceSource[] = [
   // Aggregated market data
