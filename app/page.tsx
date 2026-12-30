@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react";
 import DiscoverWorkspace from "@/app/components/DiscoverWorkspace";
 import {
-  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, Bookmark,
+  Activity, ArrowRight, Bell, Bookmark,
   ChevronDown, ChevronRight, CircleHelp, Command, Compass, Download,
-  ExternalLink, Eye, FileText, Filter, Globe2, Layers3, LockKeyhole,
+  ExternalLink, FileText, Globe2, Layers3, LockKeyhole,
   Menu, MoreHorizontal, Plus, Search, Settings2, ShieldAlert, Sparkles,
-  Target, TrendingUp, WalletCards, X, Zap
+  Target, TrendingUp, WalletCards, X
 } from "lucide-react";
 
 type Section = "Overview" | "Discover" | "Research" | "Market" | "Risk Center" | "Watchlists" | "Reports" | "AI Workspace" | "Editorial Studio" | "Settings";
@@ -89,7 +89,6 @@ export default function Home() {
   const [saved, setSaved] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const filteredNav = useMemo(() => navigation.filter(n => n.label.toLowerCase().includes(query.toLowerCase())), [query]);
-  const activeMeta = navigation.find(n => n.label === active);
 
   function selectSection(section: Section) {
     setActive(section);
