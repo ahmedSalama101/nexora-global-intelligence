@@ -267,3 +267,14 @@ The first optional model-backed capability is attached to the existing CoinGecko
 - No provider credentials are committed. The integration remains optional until the operator configures a supported endpoint and secret.
 
 The model gateway is a first vertical slice, not yet the full multi-agent runtime, persistent graph, or cross-module event system.
+
+
+## 14. Persistent intelligence graph schema baseline
+
+A PostgreSQL schema baseline is now available in `db/migrations/0001_intelligence_graph.sql`, with operating assumptions in `db/README.md`.
+
+It defines workspace-scoped entities, aliases, source observations, claims, claim-evidence links, provisional entity relationships, research runs, agent tasks/dependencies/evidence, model execution telemetry, assessments, watchlists, alerts, artifacts, and audit events. Composite foreign keys prevent cross-workspace references. Indexes support entity timelines, source-family correlation, claim lookup, and task/alert queues.
+
+Row-level security is enabled across workspace-scoped tables. The trusted server must set `app.user_id` transaction-locally only after authenticating the user. The database credential and session context must never be client-controlled. Workspace bootstrap requires a trusted provisioning path.
+
+This is a schema baseline only. No database host, connection string, migration runner, auth provider, or live database is configured; the migration has not yet been applied or integration-tested against PostgreSQL. The application must not claim persistent history or production tenant isolation until those steps pass.
