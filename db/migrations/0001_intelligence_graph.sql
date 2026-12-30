@@ -87,6 +87,11 @@ CREATE TABLE source_observations (
   UNIQUE (id, workspace_id)
 );
 
+ALTER TABLE entity_aliases
+  ADD CONSTRAINT entity_aliases_source_observation_fk
+  FOREIGN KEY (source_observation_id, workspace_id)
+  REFERENCES source_observations(id, workspace_id);
+
 CREATE TABLE intelligence_claims (
   id uuid PRIMARY KEY,
   workspace_id uuid NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
