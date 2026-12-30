@@ -109,3 +109,12 @@ The target system connects source ingestion, immutable evidence, normalization, 
 AI may extract, correlate, discover relationships, propose hypotheses, detect contradictions, plan research, and explain findings. Deterministic code must govern arithmetic, timestamps, source-family independence, evidence eligibility, and scoring gates. Every material conclusion must link to evidence IDs and preserve counter-evidence, uncertainty, and coverage gaps.
 
 **Implementation status:** this is the approved architecture contract. A production model gateway, persistent intelligence graph, durable multi-agent orchestrator, and autonomous agent runtime are not yet implemented. No live AI analysis or model-provider connection should be claimed until credentials, code, tests, and runtime verification are complete.
+
+
+## Optional AI synthesis
+
+The research snapshot endpoint now attempts an optional evidence-constrained AI synthesis after retrieving the server-side CoinGecko snapshot. Configure `NEXORA_AI_BASE_URL`, `NEXORA_AI_API_KEY`, and `NEXORA_AI_MODEL` to enable an OpenAI-compatible Chat Completions provider. The API key is server-side only.
+
+The model receives the server-built entity, market snapshot, and evidence records. Every finding and counter-thesis item must cite evidence IDs from that exact request; unknown references and malformed output are rejected. Raw provider observations remain unchanged. This synthesis is not independent corroboration and does not unlock Opportunity/Risk scoring.
+
+Without credentials, the API returns `aiSynthesis.status = NOT_CONFIGURED` and continues returning the provider snapshot. Provider failures, timeouts, invalid model output, and empty evidence are represented explicitly. No AI provider is configured by default.
