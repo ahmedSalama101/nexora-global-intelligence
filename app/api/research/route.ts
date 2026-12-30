@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getCoinSnapshot, ProviderError } from "@/app/lib/intelligence/coingecko";
 import type { ResearchSnapshot } from "@/app/lib/intelligence/types";
+import { synthesizeResearch } from "@/app/lib/intelligence/model-gateway";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,6 +47,12 @@ export async function POST(request: NextRequest) {
       observedAt
     }]);
 
+    const aiSynthesis = await synthesizeResearch({
+      entity: { id: coin.id, name: coin.name, symbol: coin.symbol },
+      market: coin.market,
+      evidence,
+    });
+
     const result: ResearchSnapshot = {
       runId: randomUUID(),
       status: "PROVIDER_SNAPSHOT_ONLY",
@@ -60,6 +67,7 @@ export async function POST(request: NextRequest) {
       },
       market: coin.market,
       evidence,
+      aiSynthesis,
       assessments: {
         opportunity: null,
         risk: null,
@@ -67,6 +75,7 @@ export async function POST(request: NextRequest) {
       },
       limitations: [
         "This is a single-provider market and metadata snapshot, not a full NEXORA research run.",
+        "AI synthesis, when available, is constrained to this response evidence and is not independent verification.",
         "CoinGecko is an aggregator; these observations are provider-reported and remain unverified until independently corroborated.",
         "No on-chain, security, tokenomics, governance, team, or counter-thesis investigation has been performed.",
         "Opportunity and Risk scores are intentionally withheld; the two dimensions must be assessed independently.",
