@@ -1,436 +1,820 @@
-# NEXORA — Product Design System
-**File:** `DESIGN.md`  
+# NEXORA — Final Product Design System
+
 **Product:** NEXORA Global Intelligence System  
 **Tagline:** Discover What Others Miss.  
-**Status:** Approved visual direction — implementation reference  
-**Scope:** Commercial web application UI, responsive behavior, interaction patterns, and visual tokens.
+**Document status:** FINAL — approved visual and interaction specification  
+**Applies to:** Commercial web application, responsive layouts, component library, and product UI  
+**Design authority:** Product owner-approved reference images supplied for NEXORA
+
+> This document is the canonical design contract for the NEXORA application. It is not a mood board or a loose set of suggestions. Implementation should follow these specifications consistently. Any material deviation to the visual identity, layout language, or interaction model requires explicit product-owner approval.
 
 ---
 
-## 1. Design intent
+## 0. Executive design direction
 
-NEXORA should feel like a premium crypto intelligence terminal: dense enough for serious research, calm enough to scan for long sessions, and polished enough to be a commercial SaaS product.
+NEXORA is a premium, evidence-first crypto intelligence workspace. Its interface must combine the information density of a professional market terminal with the clarity and refinement of a modern financial operating system.
 
-The approved visual direction combines two references supplied by the product owner:
+The approved visual direction is based on two complementary references:
 
-- **Reference A — Intelligence dashboard:** near-black application canvas, narrow icon rail, top search/navigation bar, trending project cards, market table, exchange/project cards, and security insights.
-- **Reference B — Financial operating system dashboard:** structured panel grid, strong information hierarchy, purple AI signal panel, portfolio-style breakdown visualization, compact asset cards, activity feed, and refined dark surfaces framed by a restrained purple accent.
+- **Reference A — Crypto intelligence dashboard:** dark near-black shell, slim icon navigation, global search, trending project cards, market table, exchange/project summaries, and security intelligence.
+- **Reference B — Financial operating system dashboard:** disciplined panel grid, strong hierarchy, refined spacing, featured AI signal panel, portfolio-style visualizations, compact metric cards, and a premium purple accent.
 
-Use Reference A for the product's information architecture and crypto-market density. Use Reference B for panel composition, spacing, hierarchy, chart treatment, and premium finish. The result must be an original NEXORA interface, not a copy of either reference's brand, labels, sample data, or logo.
+These references have distinct roles:
 
-### Design principles
+| Reference | Design responsibility |
+|---|---|
+| A | NEXORA's crypto-intelligence information architecture, market density, project discovery, and navigation language |
+| B | Panel composition, hierarchy, chart presentation, spacing discipline, AI feature emphasis, and finish quality |
 
-1. **Evidence before excitement:** prioritize sources, freshness, confidence, and uncertainty over decorative market numbers.
-2. **Information density with order:** show useful data at a glance; use alignment, grouping, and whitespace to avoid visual noise.
-3. **One primary action per context:** make the next meaningful research action obvious.
-4. **Opportunity and risk stay independent:** never visually combine the two scores into a net score or a single bullish/bearish gauge.
-5. **Consistent visual language:** cards, tables, charts, statuses, and navigation should behave consistently across modules.
-6. **Responsive by design:** desktop is the primary research workspace, but core flows must remain usable on tablet and mobile.
-7. **Honest data presentation:** never style placeholders, demo values, or stale data as verified live intelligence.
+The final product must feel like one coherent NEXORA system. Do not reproduce the reference brands, logos, names, sample figures, or exact proprietary compositions.
+
+### Non-negotiable outcomes
+
+1. The product is unmistakably dark, precise, premium, and intelligence-led.
+2. Lavender/violet is the signature accent, used with restraint.
+3. Data density is high but structured and readable.
+4. Research evidence and data freshness are visible parts of the interface.
+5. Opportunity and Risk remain independent assessments.
+6. Every page shares one component language and one spacing/type system.
+7. Desktop is optimized for serious research; tablet and mobile remain fully usable.
+8. No fabricated market figures, fake live states, unsupported confidence values, or misleading visual signals.
+9. The interface must never resemble a gambling app, exchange trading terminal, generic admin template, or AI-chat wrapper.
+10. The approved visual direction is stable: do not redesign it during implementation.
 
 ---
 
-## 2. Brand and visual identity
+## 1. Product and user experience principles
 
-### Brand personality
+### 1.1 Product promise
 
-- Analytical, precise, modern, discreet, trustworthy.
-- Premium technology product, not a trading casino.
-- Confident without hype; futuristic without neon overload.
-- Designed for researchers, analysts, and crypto content professionals.
+NEXORA helps users discover material developments, inspect evidence, challenge a thesis, assess opportunity and risk independently, and monitor what changes.
 
-### Logo and wordmark
+The interface should consistently answer four questions:
 
-- Use the NEXORA wordmark with a compact geometric symbol.
-- Keep the symbol simple and legible at sidebar/icon sizes.
-- Do not reuse the logos or names visible in the reference images.
-- Logo treatment should work in monochrome and in the primary lavender accent.
+1. **What changed?**
+2. **What evidence supports it?**
+3. **Why does it matter, and what could invalidate the interpretation?**
+4. **What should the researcher inspect or monitor next?**
 
-### Core palette
+### 1.2 Experience principles
 
-Use CSS variables/tokens so the palette can be tuned centrally. The values below are the implementation baseline.
+- **Evidence before excitement:** evidence, source quality, freshness, and uncertainty take priority over visual drama.
+- **Clarity before decoration:** every visual element must improve comprehension, orientation, or action.
+- **Density with hierarchy:** show meaningful information at a glance without compressing text into illegibility.
+- **Progressive disclosure:** summaries first; details, source ledgers, methodology, and caveats one level deeper.
+- **Independent assessments:** never visually net Opportunity against Risk.
+- **Consistent behavior:** similar controls and data types behave identically across modules.
+- **Honest system states:** loading, stale, degraded, missing, and disputed data are explicit.
+- **Human control:** research and editorial output can be reviewed; external publication is never implied to be automatic.
+- **Low-friction research:** search, inspect, compare, save, and return to previous work should be predictable.
+- **Accessible by default:** contrast, keyboard use, RTL, and reduced motion are foundational requirements.
 
-| Token | Value | Usage |
+### 1.3 Brand personality
+
+NEXORA should feel:
+
+- Analytical, composed, precise, and dependable.
+- Technologically advanced without visual gimmicks.
+- Premium without unnecessary ornament.
+- Confident without hype or promises.
+- Built for researchers and professionals, not casual speculation.
+
+Avoid:
+- Neon overload, excessive glow, glassmorphism, noisy gradients, and oversized decorative graphics.
+- Cartoonish crypto imagery, coin-rain motifs, rockets, casino-like green/red effects, or meme styling.
+- Generic SaaS dashboard patterns that ignore NEXORA's evidence-led purpose.
+
+---
+
+## 2. Visual identity
+
+### 2.1 Logo and wordmark
+
+- Use the NEXORA name and a compact geometric symbol designed for the product.
+- The symbol must remain recognizable at 20–24px and in a square app icon.
+- Use the lavender accent for selected/featured treatments; support monochrome use.
+- Do not reuse the logos or wordmarks visible in the reference images.
+- Maintain clear space around the mark; never stretch, skew, or add glow effects to the logo.
+- The sidebar may use the symbol alone when space is constrained; the expanded brand lockup uses symbol plus wordmark.
+
+### 2.2 Canonical color tokens
+
+The following values are the canonical baseline for implementation. Define them centrally as design tokens. Do not create one-off colors inside components without a documented semantic reason.
+
+| Token | Hex | Semantic role |
 |---|---|---|
-| `--nx-bg` | `#090A12` | Main application background |
-| `--nx-bg-elevated` | `#0D1020` | Main shell and elevated regions |
-| `--nx-sidebar` | `#080A13` | Navigation rail/sidebar |
-| `--nx-surface` | `#111626` | Primary cards and panels |
-| `--nx-surface-raised` | `#171D30` | Hover/raised cards and inputs |
-| `--nx-surface-soft` | `#1C2236` | Secondary grouping surfaces |
-| `--nx-border` | `#252C40` | Default panel borders |
-| `--nx-border-strong` | `#343B55` | Emphasized separators |
+| `--nx-bg` | `#090A12` | Application canvas |
+| `--nx-bg-elevated` | `#0D1020` | Main shell / elevated background |
+| `--nx-sidebar` | `#080A13` | Navigation surface |
+| `--nx-surface` | `#111626` | Standard card and panel |
+| `--nx-surface-raised` | `#171D30` | Raised card, menu, input |
+| `--nx-surface-soft` | `#1C2236` | Secondary grouping surface |
+| `--nx-border` | `#252C40` | Standard border and separator |
+| `--nx-border-strong` | `#343B55` | Emphasized border |
 | `--nx-text` | `#F3F4FA` | Primary text |
 | `--nx-text-secondary` | `#A4ABC0` | Secondary text |
-| `--nx-text-muted` | `#737C95` | Metadata, labels, hints |
-| `--nx-accent` | `#A78BFA` | Primary lavender action/accent |
-| `--nx-accent-strong` | `#8B5CF6` | Active/pressed accent |
-| `--nx-accent-soft` | `#292044` | Accent-tinted surface |
-| `--nx-positive` | `#36C99A` | Positive movement/status |
-| `--nx-negative` | `#F06B78` | Negative movement/status |
-| `--nx-warning` | `#E9B765` | Warning / stale / needs attention |
-| `--nx-info` | `#69A7F8` | Informational status |
+| `--nx-text-muted` | `#737C95` | Metadata and supporting labels |
+| `--nx-accent` | `#A78BFA` | Primary lavender accent |
+| `--nx-accent-strong` | `#8B5CF6` | Pressed / strong accent |
+| `--nx-accent-soft` | `#292044` | Selected and accent-tinted surface |
+| `--nx-positive` | `#36C99A` | Positive directional/status meaning |
+| `--nx-negative` | `#F06B78` | Negative directional/status meaning |
+| `--nx-warning` | `#E9B765` | Warning, stale, or attention state |
+| `--nx-info` | `#69A7F8` | Informational state |
 
-Color must not be the only status cue. Pair semantic colors with text, icons, or labels. Red/green should be reserved for actual directional or status meaning, not general decoration.
+#### Color usage rules
 
-### Gradients and glow
+- The canvas and shell remain near-black; cards are only subtly lighter.
+- Borders should separate surfaces without creating a grid-heavy appearance.
+- Lavender is the primary brand accent and should identify active navigation, primary actions, selected controls, and featured intelligence.
+- Green and red are reserved for meaningful directional or status information. They are not brand colors.
+- Amber indicates caution, stale data, or attention required; it does not mean failure by itself.
+- Blue is informational, not a substitute for the primary accent.
+- Color must never be the only way to communicate status. Add text, iconography, or shape cues.
+- Do not apply positive/negative colors to Opportunity/Risk scores in a way that implies an investment instruction.
 
-- Use a restrained lavender-to-violet gradient for the main AI signal panel or a selected primary CTA.
-- Soft purple ambient glow may sit behind a featured AI panel, but must remain subtle and never reduce text contrast.
-- Avoid full-page gradients, neon outlines, glassmorphism, and excessive glow.
+### 2.3 Gradients, glow, and elevation
 
----
-
-## 3. Typography
-
-Use a clean UI sans-serif family with strong legibility at compact dashboard sizes.
-
-- **English:** Inter or a metrically similar sans-serif.
-- **Arabic:** IBM Plex Sans Arabic or Noto Sans Arabic.
-- **Numeric data:** tabular numerals enabled for prices, percentages, counts, and timestamps.
-- Use a consistent font scale; do not use oversized display typography inside dense data cards.
-
-Suggested scale:
-
-| Role | Size | Weight |
-|---|---:|---:|
-| Page title | 24–28px | 600 |
-| Section title | 18–20px | 600 |
-| Card title | 14–16px | 600 |
-| Body | 13–14px | 400 |
-| Table body | 12–13px | 450 |
-| Metadata / labels | 10–11px | 500 |
-| KPI value | 24–30px | 600 |
-
-Line height should be comfortable and consistent. Use muted text for metadata, not for important evidence or warnings.
+- A restrained lavender-to-violet gradient may be used for a featured AI panel or primary CTA.
+- A soft ambient purple glow may sit behind a featured panel, with low opacity and no impact on text contrast.
+- Do not use full-page gradients, neon borders, glowing text, or gradient fills on every card.
+- Elevation should come primarily from surface contrast and border treatment, not heavy shadows.
+- Use shadows sparingly for overlays, popovers, and floating menus.
 
 ---
 
-## 4. Application shell and navigation
+## 3. Typography and content hierarchy
 
-### Desktop layout
+### 3.1 Font families
 
-The desktop application uses a fixed-feeling but responsive shell:
+- **English UI:** Inter, or a metrically similar modern sans-serif.
+- **Arabic UI:** IBM Plex Sans Arabic or Noto Sans Arabic.
+- **Numeric data:** enable tabular numerals for prices, percentages, counts, and timestamps.
+- Use the correct font fallback stack; never allow Arabic text to fall back to a decorative font.
 
-1. **Left navigation rail:** compact vertical icon navigation, approximately 64–76px wide.
-2. **Top application bar:** global search, quick actions, notifications, help/settings, and account menu.
-3. **Main workspace:** scrollable content area with a max-width appropriate to wide analytical layouts.
-4. **Optional contextual panel:** right-side insight or onboarding card where it supports the current page.
+### 3.2 Type scale
 
-The sidebar should resemble the narrow icon-led navigation in Reference A. Active navigation uses a filled lavender surface with a clear icon contrast. Inactive items use subdued outlines/text and a visible hover state. Provide accessible tooltips and text labels for icon-only navigation.
+| Role | Size | Weight | Typical use |
+|---|---:|---:|---|
+| Page title | 24–28px | 600 | Main page heading |
+| Section heading | 18–20px | 600 | Dashboard sections |
+| Panel/card title | 14–16px | 600 | Panel header |
+| Body | 13–14px | 400–500 | Explanations and normal content |
+| Table body | 12–13px | 450–500 | Dense data rows |
+| Metadata | 10–11px | 500 | Source tier, time, helper labels |
+| KPI value | 24–30px | 600 | Main numeric value |
+| Micro-label | 9–10px | 500 | Compact chart labels only |
 
-### Navigation map
+Use the scale consistently. Do not enlarge every number or title to create emphasis. Establish hierarchy through size, weight, spacing, and alignment together.
 
-Use these product destinations as the primary navigation structure:
+### 3.3 Content rules
 
-- Overview
-- Discover
-- Research
-- Market
-- Risk Center
-- Watchlists
-- Reports
-- AI Workspace
-- Editorial Studio
-- Settings
-
-Group secondary destinations where necessary, but do not remove any of the named product areas from the information architecture.
-
-### Top bar
-
-- Global search is the dominant top-bar control.
-- Search placeholder should communicate supported entities: project, token, protocol, chain, or contract.
-- Include keyboard shortcut hint where supported.
-- Place notifications and account controls at the right.
-- Keep the bar visually quiet; avoid a second row of competing actions.
-
-### Main content width
-
-- Desktop: fluid layout with a comfortable max width; use the available viewport rather than leaving large unused gutters.
-- Wide screens: use multi-column grids while preserving readable card widths.
-- Tablet: collapse secondary panels below primary content.
-- Mobile: replace the desktop rail with a compact top bar and drawer/bottom navigation; prioritize search, current research, and watchlists.
+- Prefer concise, factual headings.
+- Use sentence case for labels and actions.
+- Avoid excessive all-caps text; reserve it for compact technical labels when necessary.
+- Keep explanatory text short in summary panels; put full methodology in the detail view.
+- Never hide a material caveat in a tooltip alone.
+- Display currency, unit, timeframe, and timezone wherever ambiguity is possible.
+- Use consistent decimal precision within a given table or metric group.
 
 ---
 
-## 5. Dashboard composition
+## 4. Layout system and application shell
 
-The Overview page should use the visual rhythm of the supplied references.
+### 4.1 Desktop shell
 
-### Recommended desktop hierarchy
+The desktop layout is the primary reference experience.
 
-1. Page heading and brief status/context line.
-2. Featured intelligence/AI signal panel beside a high-level market or ecosystem summary.
-3. Compact KPI cards for key ecosystem indicators.
-4. Trending projects / discovery candidates.
+| Region | Specification |
+|---|---|
+| Navigation rail | 68–76px wide, icon-led, fixed on desktop |
+| Top bar | 60–68px high |
+| Main content | Fluid width with consistent page gutters |
+| Main page gutter | 24–32px on wide desktop |
+| Standard panel gap | 16–20px |
+| Compact panel gap | 12–16px |
+| Contextual panel | Optional right-side panel where it adds task-specific value |
+
+The shell should feel close to the first supplied reference: a narrow left rail and a top bar framing a broad analytical workspace.
+
+### 4.2 Navigation architecture
+
+Primary destinations:
+
+1. Overview
+2. Discover
+3. Research
+4. Market
+5. Risk Center
+6. Watchlists
+7. Reports
+8. AI Workspace
+9. Editorial Studio
+10. Settings
+
+Do not silently remove, rename, or merge these destinations. The visual grouping may evolve as the product grows, but the information architecture remains intact.
+
+#### Navigation behavior
+
+- Active destination: filled lavender or accent-soft background with a clearly visible icon.
+- Inactive destination: muted icon/text with a subtle hover surface.
+- Icon-only rail: provide accessible labels and hover/focus tooltips.
+- Expanded navigation, if implemented: show icon, label, and optional section grouping.
+- Keep the brand symbol at the top and account/help utilities near the bottom where appropriate.
+- Avoid excessive nested navigation.
+
+### 4.3 Top application bar
+
+Required elements:
+- Global search as the primary control.
+- Search supports projects, tokens, protocols, chains, and contract addresses.
+- Keyboard shortcut hint only if the shortcut actually works.
+- Notifications and account/settings controls at the right.
+- Optional contextual quick action based on the current page.
+
+The top bar must remain visually quiet. Do not create multiple competing rows of navigation or actions.
+
+### 4.4 Grid and spacing
+
+Use a 12-column desktop grid.
+
+- Standard panel gap: 16–20px.
+- Compact card gap: 12–16px.
+- Page section spacing: 24–32px.
+- Standard card padding: 16–20px.
+- Compact card padding: 12–16px.
+- Main panel radius: 12–16px.
+- Compact card radius: 10–12px.
+
+Featured panels may span 5–7 columns; supporting panels use the remaining columns. Full-width tables and activity feeds may span all columns. Do not force every content group into a card; use surface containers only when they improve grouping.
+
+### 4.5 Alignment rules
+
+- Align panel headers, titles, and action controls consistently.
+- Align numeric values by their decimal edge or right edge.
+- Keep repeated cards equal-height within a row when content allows.
+- Keep chart baselines and KPI values aligned across comparable cards.
+- Do not let labels wrap unpredictably when a compact alternative is available.
+- Avoid uneven internal padding across components of the same type.
+
+---
+
+## 5. Overview dashboard — canonical composition
+
+The Overview page is the main visual expression of NEXORA and should combine the two approved references.
+
+### 5.1 Recommended hierarchy
+
+1. Page title, short context, and last-sync/data-health state.
+2. Featured Intelligence Signal panel beside a compact ecosystem/market overview.
+3. KPI/sector cards.
+4. Trending projects or discovery candidates.
 5. Market overview table with compact sparklines.
 6. Security insights and material ecosystem events.
 7. Recent research activity and watchlist changes.
 
-The exact ordering may adapt to available data, but the hierarchy must preserve the primary job: understand what changed, why it matters, and what to inspect next.
+The order may adapt to available data, but the primary question must remain: what matters now, and what evidence should be inspected?
 
-### Grid behavior
+### 5.2 Featured Intelligence panel
 
-- Use a 12-column desktop grid.
-- Featured panel may span 5–7 columns; supporting panel spans the remainder.
-- KPI cards should be equal-height within a row.
-- Tables and feeds may span the full width.
-- Use consistent gaps (16–20px desktop; 12–16px tablet; 10–12px mobile).
-- Do not force every module into a card. Use cards for meaningful content groups, not as decoration.
+This is a signature NEXORA component, inspired by the right-side AI panel in Reference B.
 
----
+It should contain:
+- Small NEXORA Intelligence label and operational state.
+- A concise signal headline.
+- One short paragraph explaining why the item surfaced.
+- Domain tags such as DeFi, AI, Infrastructure, RWA, Security, or Regulation.
+- Confidence only when a defined and computed confidence value exists.
+- A primary action: **Open Research**, **Review Evidence**, or equivalent.
+- Optional secondary action to add to a watchlist.
 
-## 6. Component specifications
+The panel must distinguish observation, interpretation, and hypothesis. Do not present a model-generated hypothesis as a confirmed event. Do not display a percentage confidence value unless the underlying system defines and calculates it.
 
-### 6.1 Cards and panels
+### 5.3 KPI and ecosystem cards
 
-- Dark surface with a subtle 1px border.
-- Radius: 12–16px for main panels; 10–12px for compact cards.
-- Internal padding: 16–20px for standard panels; 12–16px for compact cards.
-- Hover: slight surface lift or border emphasis; avoid large movement or scale effects.
-- Selected/active: lavender border or soft accent background, with a visible non-color cue.
-- Keep card headers aligned: title left, optional action right.
+Cards may summarize:
+- Ecosystem activity.
+- Research runs.
+- Verified material changes.
+- Security events by severity.
+- Coverage or source health.
+- Sector-level activity.
 
-### 6.2 Featured AI Intelligence panel
+Each KPI must include a clear definition, timeframe, and source context where applicable. Avoid vanity metrics. A count of discovered items must not be presented as a count of verified opportunities.
 
-This is a signature NEXORA component inspired by Reference B's AI signal panel.
+### 5.4 Trending projects
 
-It should display:
-- Small AI/Intelligence label and status indicator.
-- Clear, concise headline describing the detected signal.
-- Short explanation of why it surfaced.
-- Relevant domain tags (for example: DeFi, Infrastructure, AI, RWA, Security).
-- Confidence label only when a defensible confidence value exists.
-- Primary action such as **Open Research** or **Review Evidence**.
-
-Do not show a confidence percentage unless the backend defines and computes it. Do not call a hypothesis a confirmed fact. Distinguish observation, interpretation, and hypothesis in the panel.
-
-### 6.3 Project / asset cards
-
-Each card may include:
-- Project or asset identity (name, ticker, chain/category).
-- Verified current price or relevant metric, if available.
-- Change over a clearly stated time window.
-- Small sparkline or mini chart.
-- Last updated / data freshness indicator.
+Each project card may include:
+- Project name and identity.
+- Ticker/chain/category when relevant.
+- One primary verified metric.
+- Metric change and explicit time window.
+- Mini trend visualization only when sufficient time-series data exists.
+- Data freshness.
 - Action to open research or add to watchlist.
 
-Do not use hardcoded sample figures from the design references. If data is unavailable, show an explicit unavailable/Not Assessed state rather than a fabricated zero.
+Do not use the names, prices, tickers, or figures from either design reference as product data.
 
-### 6.4 Market table
+### 5.5 Market table
 
-Use a dense, highly legible table inspired by Reference A.
-
-Possible columns:
-- Asset / project
-- Price or primary metric
-- 1h / 24h / 7d change (only where supported)
-- Market cap
-- Volume
-- Last updated / sparkline
+Recommended columns, depending on actual provider coverage:
+- Asset/project.
+- Price or primary metric.
+- 1h / 24h / 7d change.
+- Market cap.
+- Volume.
+- Last update / sparkline.
 
 Requirements:
-- Sticky header when the table scrolls independently.
-- Right-align numeric values and use tabular numerals.
-- Keep row heights compact but touch-accessible where relevant.
-- Use subtle row separators.
-- Support sorting with a visible active sort indicator.
-- Do not imply market coverage is complete if only a subset of assets is available.
-- Display currency and time window explicitly.
+- Semantic column headers.
+- Visible sorting state.
+- Right-aligned numeric data.
+- Tabular numerals.
+- Subtle row separators and restrained hover.
+- Sticky header for independently scrolling tables.
+- Explicit currency and timeframe.
+- Clear indication of partial coverage.
+- Horizontal scrolling on small screens; do not compress text into illegibility.
 
-### 6.5 Charts
+### 5.6 Security insights
 
-- Use dark chart surfaces that blend with the panel, not a bright white plotting area.
-- Grid lines should be faint.
-- Use lavender/blue for neutral or selected series; green/red only for meaningful directional data.
-- Include axes, units, time range, and source/freshness context where material.
-- Sparklines are contextual hints, not substitutes for full chart analysis.
-- Candlestick charts are reserved for detailed market/research views where OHLC data is available and verified.
-- Never fabricate chart points, timestamps, volume, or indicator values.
+Display:
+- Project/protocol affected.
+- Event summary.
+- Severity.
+- Verification state.
+- Event time and latest update.
+- Source links.
+- Action to inspect the incident.
 
-### 6.6 Opportunity and Risk assessment
+Security content must be precise and non-sensational. A reported incident is not necessarily confirmed. Verification and severity are separate dimensions.
 
-Show two separate assessment panels or clearly separated sections:
+### 5.7 Recent activity
 
-**Opportunity**
-- Score from 0–100, or Not Assessed.
-- Confidence, evidence coverage, positive drivers, missing inputs.
+Use a compact chronological feed for:
+- Research completed.
+- Evidence added or updated.
+- Source retrieval failed.
+- Contradiction detected.
+- Lifecycle state changed.
+- Watchlist item added/removed.
+- Report exported.
 
-**Risk**
-- Score from 0–100, or Not Assessed.
-- Confidence, evidence coverage, risk drivers, missing inputs.
+Each activity item should have a timestamp and a clear action target where relevant.
 
-Rules:
-- Never subtract one score from the other.
-- Never average them into a combined score.
+---
+
+## 6. Page-level design requirements
+
+All pages share the same shell, type system, surfaces, spacing, and interaction patterns. Their content hierarchy is specific to their task.
+
+### 6.1 Discover
+
+Purpose: identify emerging projects and material ecosystem developments.
+
+Required visual elements:
+- Search and discovery filters.
+- Category/sector and chain filters.
+- Sort controls with explicit sort criteria.
+- Candidate list or card grid.
+- Discovery timestamp and source coverage.
+- Clear state labels such as Discovered, Triage, Researching, Watchlist, Candidate, or Archived.
+- Quick action to open a research workspace.
+
+Do not label every discovered entity as an opportunity. Discovery is a candidate-finding stage, not a conclusion.
+
+### 6.2 Research
+
+Purpose: provide a structured, source-linked investigation.
+
+Required sections:
+- Entity identity and research scope.
+- Research status and last-updated time.
+- Executive summary.
+- Key findings.
+- Evidence ledger.
+- Opportunity assessment.
+- Risk assessment.
+- Counter-thesis and invalidation conditions.
+- Missing information and coverage gaps.
+- Related sources and next-check recommendation.
+
+Use progressive disclosure for long source lists and technical detail. The most important evidence must remain easy to inspect.
+
+### 6.3 Market
+
+Purpose: inspect verified market context and time-series information.
+
+Required elements:
+- Asset/project selector.
+- Market metric summary.
+- Timeframe controls.
+- Chart with explicit units and axes.
+- Volume and OHLC context where available.
+- Source/freshness display.
+- Related events or catalysts.
+
+Candlestick charts are used only when verified OHLC data is available. Do not draw inferred candles from sparse or incomplete points.
+
+### 6.4 Risk Center
+
+Purpose: inspect risks, security events, contradictions, and unresolved uncertainty.
+
+Required elements:
+- Risk event list and filters.
+- Severity and verification shown separately.
+- Affected entities.
+- Event and retrieval timestamps.
+- Evidence and counter-evidence.
+- Status of investigation.
+- Clear unresolved/unknown states.
+
+Do not use an alarmist red-only interface. Keep the visual language calm and analytical.
+
+### 6.5 Watchlists
+
+Purpose: monitor selected projects and material changes.
+
+Required elements:
+- Watchlist groups or a simple default list.
+- Entity identity.
+- Lifecycle state.
+- Last checked and next check.
+- Latest material change.
+- Source/data health.
+- Quick access to the latest research.
+
+Empty state should explain how to add an entity and what monitoring provides.
+
+### 6.6 Reports
+
+Purpose: revisit and export completed research.
+
+Required elements:
+- Report title and entity.
+- Created/updated time.
+- Research status.
+- Language.
+- Evidence/source count where available.
+- Separate assessment summaries.
+- Export action and report detail view.
+
+Exports must preserve source links, timestamps, labels, and caveats. Do not strip uncertainty labels from exported reports.
+
+### 6.7 AI Workspace
+
+Purpose: let users initiate and inspect multi-step intelligence work.
+
+Required elements:
+- Research request/input.
+- Selected scope or agent workflow where relevant.
+- Run status: Queued, Running, Needs Review, Completed, Failed.
+- Step-level progress when available.
+- Evidence and result preview.
+- Failure/degraded reason.
+- Review action before any external use.
+
+Do not simulate agent activity with decorative progress bars. Progress must reflect actual workflow events.
+
+### 6.8 Editorial Studio
+
+Purpose: turn verified research into Arabic and English drafts.
+
+Required elements:
+- Source research/report selection.
+- Language and format controls.
+- Draft editor/preview.
+- Source references and claim checks.
+- Clear Draft / Needs Review / Approved states.
+- Explicit user-controlled export or publication handoff.
+
+Never imply that a draft has been published. External publication requires explicit user action and any required approval.
+
+### 6.9 Settings
+
+Purpose: account, preferences, locale, security, and usage controls.
+
+Use clear grouped settings with:
+- Profile and locale/timezone.
+- Notification preferences.
+- Security/session management.
+- Data export and account deletion path.
+- Usage limits and plan information when implemented.
+- Connected provider status where applicable.
+
+Sensitive actions require confirmation and clear consequences.
+
+---
+
+## 7. Core component specifications
+
+### 7.1 Cards and panels
+
+- Background: `--nx-surface`.
+- Border: 1px solid `--nx-border`.
+- Radius: 12–16px main panels; 10–12px compact cards.
+- Padding: 16–20px standard; 12–16px compact.
+- Hover: subtle border/surface change; no dramatic scaling.
+- Selected: accent border or accent-soft background plus a non-color cue.
+- Header: title aligned left, contextual action aligned right.
+- Avoid nested cards within cards unless the information hierarchy genuinely requires it.
+
+### 7.2 Buttons
+
+Three standard hierarchy levels:
+
+| Type | Treatment | Use |
+|---|---|---|
+| Primary | Lavender fill, high-contrast text | Main action in a context |
+| Secondary | Dark raised surface, border | Supporting action |
+| Tertiary | Ghost/text | Low-emphasis action |
+
+Additional rules:
+- Destructive actions use a clear warning treatment and explicit wording.
+- Disabled controls remain readable and explain why they are unavailable when useful.
+- Keep button heights and radii consistent.
+- Do not make every button pill-shaped.
+- Loading state must prevent duplicate submissions and communicate the action in progress.
+
+### 7.3 Inputs and filters
+
+- Dark raised input surface with subtle border.
+- Persistent visible label; placeholder is not a label.
+- Lavender focus ring with sufficient contrast.
+- Validation message adjacent to the relevant field.
+- Filters are compact, removable, and keyboard accessible.
+- Search results show entity type and chain/context to disambiguate.
+- Destructive or irreversible actions require confirmation.
+
+### 7.4 Tables
+
+- Use semantic table structure and real column headers.
+- Numeric values align right; entity names align consistently.
+- Header text uses muted but readable contrast.
+- Row separators are subtle.
+- Sorting has a visible direction/state.
+- Use pagination or virtualization only when justified by data volume.
+- Loading, empty, error, stale, and partial-result states must be designed.
+- On mobile, preserve the entity column and allow horizontal scrolling.
+
+### 7.5 Charts and data visualization
+
+- Dark chart surface integrated with the parent panel.
+- Faint grid lines; avoid heavy axis decoration.
+- Lavender/blue for neutral or selected series.
+- Green/red only for meaningful directional information.
+- Axes, units, time range, and source/freshness context must be visible.
+- Sparklines are contextual summaries, not substitutes for analytical charts.
+- Candlestick charts require verified OHLC data.
+- Indicator overlays require real inputs and defined calculations.
+- Never fabricate chart points, volume, timestamps, indicator values, or historical prices.
+- Every chart must have a text summary or accessible data alternative.
+- Empty or insufficient time-series data should produce an honest empty state, not a decorative placeholder chart.
+
+### 7.6 Opportunity and Risk assessments
+
+These are two separate product assessments and must have separate visual containers or unmistakably separated sections.
+
+**Opportunity assessment**
+- Score 0–100 or Not Assessed.
+- Confidence only if defined and available.
+- Positive drivers.
+- Evidence coverage.
+- Missing inputs.
+- Assessment timestamp and methodology access.
+
+**Risk assessment**
+- Score 0–100 or Not Assessed.
+- Confidence only if defined and available.
+- Risk drivers.
+- Evidence coverage.
+- Missing inputs.
+- Assessment timestamp and methodology access.
+
+Mandatory rules:
+- Never subtract, average, net, or combine the scores.
 - Never use a single gauge that implies one score cancels the other.
-- Make the score methodology and assessment timestamp discoverable.
-- Use neutral colors for score values by default; semantic colors should communicate specific evidence, not imply a buy/sell instruction.
+- Do not use color alone to imply a buy/sell recommendation.
+- Missing data is not zero risk and must not be silently scored as zero.
+- Make the methodology discoverable.
 
-### 6.7 Evidence ledger
+### 7.7 Evidence ledger
 
-Evidence is a first-class product component, not a footnote.
+Evidence is a core interface element, not a footnote.
 
-Each claim row/card should expose:
+Each material claim exposes:
 - Claim text.
-- Claim label: Fact, Estimate, Interpretation, Rumor, or Unknown.
-- Source name and clickable source URL.
+- Claim type: Fact, Estimate, Interpretation, Rumor, or Unknown.
+- Source name and clickable URL.
 - Source tier/quality.
-- Event time and retrieval time.
-- Corroboration / contradiction state.
-- Freshness or stale warning.
-- Confidence where available.
+- Event time.
+- Retrieval time.
+- Corroboration/contradiction state.
+- Freshness/staleness.
+- Confidence when supported by the underlying method.
 
-Use clear status chips and expandable source details. A material claim without sufficient support must remain visibly uncertain.
+Use compact source rows with expandable detail. Material uncertainty must be visible without requiring the user to open every source.
 
-### 6.8 Security insights
+### 7.8 Status chips and badges
 
-Security events should have clear severity and verification states:
-- Severity: Critical, High, Medium, Low, Informational.
-- Verification: Confirmed, Corroborated, Unverified, Disputed, Unknown.
-- Show affected protocol/project, event time, latest update, and source links.
-- Avoid sensational imagery or alarmist language.
-- Do not imply a risk is confirmed when evidence is incomplete.
+Use a shared status vocabulary and consistent visual mapping.
 
-### 6.9 Watchlist and activity feed
+| Status family | Example labels | Visual treatment |
+|---|---|---|
+| Success/verified | Verified, Corroborated, Completed | Restrained positive/neutral |
+| In progress | Queued, Running, Researching | Accent/info |
+| Attention | Needs Review, Stale, Partial | Amber |
+| Error | Failed, Source Unavailable | Red with explanatory text |
+| Uncertain | Unknown, Unverified, Disputed, Not Assessed | Neutral/amber depending on context |
 
-- Show entity name, lifecycle state, last checked, next check, and latest material change.
-- Use compact status markers with text labels.
-- Recent activity should distinguish research completed, evidence updated, source failure, lifecycle change, and user action.
-- Make empty states useful and actionable.
+Never rely on color alone. Include the label and, where useful, an icon.
 
-### 6.10 Forms, search, and filters
+### 7.9 Popovers, dialogs, and notifications
 
-- Inputs use dark raised surfaces with subtle borders.
-- Focus state uses a clear lavender outline/ring.
-- Labels remain visible; do not rely only on placeholders.
-- Filters should be compact, discoverable, and removable.
-- Search results should identify entity type and chain to reduce ambiguity.
-- Destructive actions require confirmation.
-
-### 6.11 Buttons
-
-- Primary: lavender fill, high-contrast text.
-- Secondary: dark surface with border.
-- Tertiary: text/ghost button.
-- Destructive: semantic red treatment and explicit wording.
-- Disabled: reduced emphasis while retaining readable contrast.
-- Use consistent heights and radius; avoid pill styling for every control.
-
-### 6.12 Status and data freshness
-
-Provide a shared status vocabulary:
-- Live / Recently updated — only if the source actually supports it.
-- Delayed
-- Stale
-- Source unavailable
-- Degraded
-- Needs review
-- Not assessed
-- Verified / Corroborated / Disputed / Unverified
-
-Always show the timestamp or age when freshness matters. Never present a cached value as live.
+- Popovers should be compact and anchored to the invoking control.
+- Dialogs must have clear titles, actions, and consequences.
+- Escape closes dismissible overlays.
+- Focus is trapped in modal dialogs and restored to the invoking control.
+- Toasts are brief and non-blocking; critical errors must remain available in context.
+- Avoid stacking multiple transient notifications.
 
 ---
 
-## 7. Arabic, English, and RTL behavior
+## 8. Data freshness, trust, and integrity in the UI
 
-NEXORA supports Arabic and English as first-class locales.
+The interface is a presentation layer for an evidence-driven system. It must preserve the system's truthfulness.
 
-- Arabic pages must use true RTL layout, not merely right-aligned text.
-- Navigation order, breadcrumbs, table alignment, icons with directional meaning, and panel flow must be mirrored appropriately.
-- Numeric values, tickers, contract addresses, URLs, and code remain LTR inside RTL layouts.
-- Use locale-aware number/date formatting while preserving the underlying source timestamp.
-- Keep the factual meaning, evidence, score definitions, and disclosures equivalent across Arabic and English.
-- Do not translate token tickers, chain identifiers, contract addresses, or source URLs.
-- Test mixed Arabic/English text in tables, badges, buttons, and long source titles.
+### 8.1 Freshness states
+
+Use explicit states:
+- Live — only when the upstream source genuinely provides live data.
+- Recently updated.
+- Delayed.
+- Stale.
+- Source unavailable.
+- Degraded.
+- Partial coverage.
+- Not assessed.
+
+Show the relevant timestamp or age whenever freshness affects interpretation.
+
+### 8.2 Data labeling
+
+- Every material metric has a source/provenance path, retrieval timestamp, and freshness state.
+- Demo/mock data is visibly marked as **Demo Data** in the view where it appears.
+- Missing values are Unknown, Unavailable, or Not Assessed — never fabricated zeroes.
+- Rumor and interpretation must not look like confirmed fact.
+- Contradictions, stale sources, and failed retrievals remain visible.
+- Confidence values must come from a documented method.
+- A cached value must never be presented as live.
+
+### 8.3 Product safety boundaries
+
+The UI must not introduce:
+- Trade execution.
+- Transaction signing.
+- Wallet custody or private-key collection.
+- Fund movement.
+- State-changing blockchain interactions.
+- Guaranteed profit, predictive accuracy, or guaranteed discovery claims.
+
+Wallet connection is not required for the core research experience. Never ask for seed phrases or private keys.
 
 ---
 
-## 8. Responsive breakpoints
+## 9. Arabic, English, and bidirectional layout
 
-Use project-wide breakpoints consistently; adjust only with documented reason.
+Arabic and English are first-class product locales, not an afterthought.
 
-| Range | Layout behavior |
+### 9.1 RTL requirements
+
+- Arabic uses true RTL layout and reading order.
+- Navigation order, breadcrumbs, panel flow, table alignment, and directional icons mirror correctly.
+- Keep the same information hierarchy and interaction semantics in both locales.
+- Do not simply right-align an LTR page and call it RTL.
+
+### 9.2 Mixed-direction content
+
+The following remain LTR inside Arabic interfaces:
+- Token tickers.
+- Contract addresses.
+- URLs.
+- Code snippets.
+- Technical identifiers.
+- Numeric strings where required for unambiguous reading.
+
+Use direction isolation for mixed content. Avoid punctuation and bracket reversal in Arabic/English mixed strings.
+
+### 9.3 Localization parity
+
+- Arabic and English must carry equivalent facts, caveats, source labels, scores, and disclosures.
+- Do not translate tickers, chain identifiers, contract addresses, or URLs.
+- Dates and numbers may use locale-aware formatting, but the underlying timestamp remains unchanged.
+- Test long Arabic labels, narrow cards, tables, badges, and source titles.
+- Ensure the selected Arabic font renders numerals and punctuation consistently.
+
+---
+
+## 10. Responsive behavior
+
+Use the following breakpoints as the shared baseline:
+
+| Viewport | Layout |
 |---|---|
-| ≥ 1440px | Full desktop rail, multi-column dashboard, optional right contextual panel |
-| 1024–1439px | Desktop rail, reduced grid columns, secondary panels may move below |
-| 768–1023px | Compact navigation, 2-column cards, tables may scroll horizontally |
-|  < 768px | Mobile navigation, single-column content, stacked panels, compact chart controls |
+| ≥ 1440px | Full desktop rail, 12-column grid, optional contextual panel |
+| 1024–1439px | Desktop rail, reduced grid, secondary panels may move below |
+| 768–1023px | Compact navigation, 2-column cards, scrollable dense tables |
+| < 768px | Mobile navigation, single-column layout, stacked panels |
 
-Mobile priorities:
+### 10.1 Desktop
+
+- Preserve the icon rail and top bar.
+- Use multi-column cards and paired panels.
+- Tables can use full width.
+- Maintain readable max widths for long-form research.
+
+### 10.2 Tablet
+
+- Reduce columns rather than shrinking cards below usable widths.
+- Move optional right-side panels beneath primary content.
+- Keep primary navigation accessible.
+- Allow horizontal table scrolling.
+
+### 10.3 Mobile
+
+Prioritize:
 1. Search and entity resolution.
-2. Active research status and report.
-3. Evidence and risk/opportunity summaries.
-4. Watchlist.
-5. Secondary analytics and dense market tables.
+2. Current research state and summary.
+3. Evidence and separate assessments.
+4. Watchlist and latest changes.
+5. Secondary analytics and dense tables.
 
-Tables may scroll horizontally on small screens, but the asset/entity identity column should remain easy to locate. Do not shrink text until it becomes unreadable.
+Use a compact top bar and a mobile navigation pattern (drawer or bottom navigation) consistently. Avoid squeezing the desktop rail into a tiny strip. Cards stack vertically. Chart controls remain touch-accessible. Tables may scroll horizontally while preserving the entity identifier.
 
 ---
 
-## 9. Interaction and motion
+## 11. Motion and interaction behavior
 
-- Use short, restrained transitions (roughly 140–220ms) for hover, focus, and panel changes.
-- Avoid parallax, excessive animated gradients, bouncing cards, and decorative motion.
-- Loading states should communicate the current operation (queued, researching, verifying, needs review).
-- Use skeletons only when the layout is known; otherwise use a compact progress state.
-- Preserve visible focus rings and keyboard navigation.
-- Tooltips should clarify icon-only actions and technical terms.
+- Standard transitions: approximately 140–220ms.
+- Use motion to communicate state changes, not to decorate.
+- Avoid parallax, bouncing cards, animated gradients, and excessive scale effects.
 - Respect reduced-motion preferences.
-- A research run must expose its state and failure/degraded reason; never leave the user with an indefinite spinner.
+- Focus, hover, active, disabled, loading, and error states must be designed for every interactive component.
+- Loading state should describe the real operation: Queued, Researching, Verifying, Needs Review, Completed, or Failed.
+- Never show a fake progress percentage unless the workflow can calculate meaningful progress.
+- A research run must expose failure/degraded reasons and must not remain in an indefinite spinner state.
+- Keyboard navigation must follow a predictable order.
 
 ---
 
-## 10. Accessibility and quality requirements
+## 12. Accessibility standard
 
-- Meet WCAG AA contrast targets for normal text and interactive controls.
-- All controls must be keyboard reachable and have accessible names.
-- Do not encode meaning through color alone.
-- Tables require semantic headers and predictable reading order.
-- Charts require a textual summary or accessible data alternative.
-- Dialogs must manage focus and return focus to the invoking control.
-- Support zoom and text resizing without clipping core content.
-- Validate Arabic RTL with screen readers and keyboard navigation.
-- Keep status text readable at compact sizes.
+Target WCAG 2.2 AA as the product baseline.
 
----
+Requirements:
+- Text and interactive controls meet AA contrast targets.
+- All controls are keyboard reachable and have accessible names.
+- Focus indicators are visible against dark surfaces.
+- Color is never the only status cue.
+- Tables use semantic headers and logical reading order.
+- Charts provide text summaries or accessible data alternatives.
+- Dialogs manage focus and return focus on close.
+- Zoom and text resizing do not hide essential information.
+- Touch targets are comfortably usable on mobile.
+- Reduced-motion preferences are respected.
+- Arabic RTL is tested with keyboard navigation and screen readers.
+- Errors identify the issue and explain the next useful action.
 
-## 11. Content and data integrity rules
-
-These rules are mandatory because the UI represents a research and decision-support system.
-
-1. Every material metric must have a source, retrieval timestamp, and freshness state.
-2. Demo/mock data must be explicitly labeled as demo data in every relevant view.
-3. Missing data must display Unknown, Unavailable, or Not Assessed — never a fabricated zero.
-4. Rumors and interpretations must never be styled or labeled as verified facts.
-5. Contradictions, stale sources, and failed retrievals must be visible.
-6. Opportunity and Risk remain independent 0–100 assessments.
-7. Confidence must reflect the actual assessment method and evidence coverage; do not invent confidence percentages.
-8. No interface copy may promise profits, predictive accuracy, guaranteed discovery, or airdrop eligibility.
-9. No trading, transaction signing, fund movement, wallet custody, or state-changing blockchain action is permitted.
-10. Editorial content remains a draft until the user explicitly approves external publication.
+Accessibility is part of acceptance, not a later polish task.
 
 ---
 
-## 12. Design implementation tokens
+## 13. Design tokens — implementation reference
 
-Suggested CSS variable layer:
+The following CSS is the canonical token layer. Components should consume these variables rather than hardcoding colors and spacing.
 
 ```css
 :root {
   color-scheme: dark;
+
+  /* Surfaces */
   --nx-bg: #090A12;
   --nx-bg-elevated: #0D1020;
   --nx-sidebar: #080A13;
   --nx-surface: #111626;
   --nx-surface-raised: #171D30;
   --nx-surface-soft: #1C2236;
+
+  /* Borders */
   --nx-border: #252C40;
   --nx-border-strong: #343B55;
+
+  /* Typography */
   --nx-text: #F3F4FA;
   --nx-text-secondary: #A4ABC0;
   --nx-text-muted: #737C95;
+
+  /* Brand and semantic colors */
   --nx-accent: #A78BFA;
   --nx-accent-strong: #8B5CF6;
   --nx-accent-soft: #292044;
@@ -438,50 +822,163 @@ Suggested CSS variable layer:
   --nx-negative: #F06B78;
   --nx-warning: #E9B765;
   --nx-info: #69A7F8;
+
+  /* Radius */
   --nx-radius-sm: 8px;
   --nx-radius-md: 12px;
   --nx-radius-lg: 16px;
-  --nx-shadow-panel: 0 12px 32px rgb(0 0 0 / 18%);
+
+  /* Spacing */
   --nx-space-1: 4px;
   --nx-space-2: 8px;
   --nx-space-3: 12px;
   --nx-space-4: 16px;
   --nx-space-5: 20px;
   --nx-space-6: 24px;
+  --nx-space-8: 32px;
+
+  /* Elevation */
+  --nx-shadow-panel: 0 12px 32px rgb(0 0 0 / 18%);
+  --nx-shadow-overlay: 0 18px 48px rgb(0 0 0 / 32%);
 }
 ```
 
-These tokens are the canonical starting point. Component-specific overrides should be rare and documented.
+### Token governance
+
+- Use semantic tokens in components, not raw hex values.
+- New tokens require a clear semantic purpose.
+- Keep dark surfaces within the approved tonal range.
+- Do not add a second accent palette without product-owner approval.
+- Keep spacing and radius values consistent across the component library.
 
 ---
 
-## 13. Acceptance checklist
+## 14. Empty, loading, error, and edge states
 
-A UI implementation is aligned with this design only when:
+Every major page and data component must define these states before it is considered complete.
 
-- [ ] The overall shell, density, dark surfaces, and lavender accent match the approved references.
-- [ ] The interface is recognizably NEXORA and does not reuse reference brands or sample identities.
-- [ ] Navigation includes all agreed product areas.
-- [ ] Overview has a clear intelligence-first hierarchy and meaningful dashboard grid.
-- [ ] Cards, tables, charts, filters, and status states use consistent components.
-- [ ] Opportunity and Risk are displayed separately without a combined score.
-- [ ] Evidence, source links, timestamps, freshness, contradictions, and uncertainty are visible.
-- [ ] Mock data is unmistakably labeled; unavailable data is never fabricated.
-- [ ] Arabic RTL and English LTR layouts both work correctly.
-- [ ] Desktop, tablet, and mobile layouts remain usable.
-- [ ] Keyboard navigation, focus states, contrast, and reduced motion are supported.
-- [ ] Loading, empty, error, stale, degraded, and needs-review states are designed.
-- [ ] No trading or state-changing wallet/blockchain controls are introduced.
+### Empty state
+
+- Explain what is absent.
+- Explain why it may be absent, if known.
+- Offer one relevant next action.
+- Do not use decorative illustrations that compete with the task.
+
+### Loading state
+
+- Preserve layout when possible to avoid visual jumps.
+- Use skeletons only when the expected content structure is known.
+- Otherwise show a concise operation label.
+- Do not invent percentage completion.
+
+### Error state
+
+- State what failed in plain language.
+- Preserve any successfully retrieved evidence.
+- Distinguish user input errors from provider/network failures.
+- Offer retry only when retry is meaningful.
+- Never silently replace failed live data with demo data.
+
+### Partial/degraded state
+
+- Show which source or data category is unavailable.
+- Show what remains available.
+- Explain how partial coverage affects interpretation.
+- Keep assessments Not Assessed when inputs are insufficient.
+
+### Stale state
+
+- Display last successful retrieval time.
+- Avoid the word Live.
+- Explain whether the value is retained for context only.
 
 ---
 
-## 14. Source of truth and change control
+## 15. Design QA and release acceptance
 
-This document records the approved visual direction from the two reference images supplied by the product owner. It is the design implementation reference for the commercial application.
+A page is not complete because it looks correct in one screenshot. It must pass visual, behavioral, responsive, accessibility, and data-integrity checks.
 
-- Product scope and P0/P1 prioritization: `product/PRD.md`.
-- Technical boundaries and application architecture: `product/ARCHITECTURE.md`.
-- Canonical research behavior and safety requirements: existing NEXORA skill files, including `SKILL.md`, `core/`, `evaluation/`, and `security/`.
-- Visual system and UI behavior: this `DESIGN.md`.
+### 15.1 Visual QA
 
-If a design choice conflicts with research integrity, privacy, security, or safety requirements, the latter take precedence. Changes to this visual direction require explicit product-owner approval.
+- [ ] Uses the canonical NEXORA palette and type scale.
+- [ ] Matches the approved dark, lavender-accented visual direction.
+- [ ] Uses consistent panel borders, radii, spacing, and alignment.
+- [ ] Maintains clear hierarchy at normal desktop viewing size.
+- [ ] Does not contain unnecessary glow, gradients, or decorative clutter.
+- [ ] Does not reuse reference brands, sample figures, or logos.
+
+### 15.2 Functional QA
+
+- [ ] Every visible button and interactive element performs its stated action.
+- [ ] Search, filters, sorting, tabs, and navigation work.
+- [ ] Loading, empty, error, stale, and partial states are implemented.
+- [ ] Keyboard navigation and focus states work.
+- [ ] Dialogs and menus behave accessibly.
+- [ ] No fake progress or simulated system activity is presented as real.
+
+### 15.3 Data-integrity QA
+
+- [ ] Metrics have provenance and retrieval time.
+- [ ] Demo data is unmistakably labeled.
+- [ ] Missing values are not converted to zero.
+- [ ] Stale and failed sources are visible.
+- [ ] Claims are labeled correctly.
+- [ ] Opportunity and Risk remain separate.
+- [ ] Confidence values are method-backed.
+- [ ] No unsupported prediction or performance claim is shown.
+
+### 15.4 Responsive and localization QA
+
+- [ ] Desktop, tablet, and mobile layouts are usable.
+- [ ] Dense tables remain navigable on narrow screens.
+- [ ] Arabic RTL mirrors layout correctly.
+- [ ] Mixed Arabic/English strings render correctly.
+- [ ] Text does not clip or overflow at supported zoom levels.
+- [ ] Touch targets are usable.
+- [ ] Screen-reader labels and semantic structures are present.
+
+### 15.5 Release gate
+
+A feature must not be marked design-complete until all relevant checks above pass. Any exception must be documented with the reason, impact, and follow-up owner.
+
+---
+
+## 16. Design governance and source of truth
+
+This document is the final approved design specification for NEXORA. It should guide all UI implementation, design reviews, and future refinements.
+
+Related sources of truth:
+
+| Concern | Authority |
+|---|---|
+| Product scope, user journeys, and priorities | `product/PRD.md` |
+| Application boundaries and technical architecture | `product/ARCHITECTURE.md` |
+| Research methodology, evidence, and scoring | Existing NEXORA skill files under `core/`, `engines/`, `agents/`, and `evaluation/` |
+| Safety and security boundaries | Existing NEXORA security and policy files |
+| Visual identity, layout, components, and interaction | **This `DESIGN.md`** |
+
+### Change control
+
+- Treat the visual direction in this document as locked.
+- Do not independently replace the palette, typography, navigation model, shell, or dashboard composition.
+- Improvements may refine spacing, accessibility, responsive behavior, and component consistency without changing the approved identity.
+- Any material visual redesign requires explicit approval from the product owner.
+- If a visual requirement conflicts with evidence integrity, privacy, security, or product safety, the latter takes precedence.
+
+---
+
+## 17. Final implementation directive
+
+Build NEXORA as a coherent product system, not a collection of unrelated screens.
+
+The first implementation should establish:
+1. The canonical application shell and navigation.
+2. The reusable design tokens and component primitives.
+3. The Overview dashboard composition.
+4. The shared evidence, status, chart, table, and assessment components.
+5. Responsive and RTL foundations.
+6. Consistent empty/loading/error/stale states.
+
+Then implement the remaining product pages using the same system. Do not create page-specific visual styles that drift from this document.
+
+**Final design standard:** premium dark intelligence workspace, restrained lavender identity, disciplined information density, transparent evidence, and consistent behavior across every NEXORA surface.
