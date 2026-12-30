@@ -76,16 +76,25 @@ Key requirements:
 - `healthState`: filter by `NOT_CHECKED`, `HEALTHY`, `DEGRADED`, or `UNAVAILABLE`.
 - `q`: search source names, IDs, domains, and data types.
 
-The inventory currently contains 182 distinct source records and is a discovery/governance layer, not a live health monitor. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
+The inventory currently contains 182 distinct source records and is a discovery/governance layer, not a live health monitor. Four adapters are implemented: CoinGecko asset search/detail plus independent Binance Spot, Coinbase Exchange, and Kraken market snapshots. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
 
 ## Next implementation slices
 
 1. Replace the single-provider evidence shape with canonical source, observation, and claim contracts.
 2. Add persistence boundaries for research runs, source observations, source health, and provenance.
-3. Add provider registry and independent adapters: exchange-native market feeds, DeFiLlama, official GitHub/governance sources, and explorer/RPC-backed on-chain data.
+3. Expand the provider registry beyond the initial exchange-native market adapters: DeFiLlama, official GitHub/governance sources, and explorer/RPC-backed on-chain data.
 4. Implement normalization, source-family deduplication, corroboration, conflict detection, and domain-specific freshness.
 5. Add authentication, tenant isolation, distributed rate limiting, and provider quotas before public exposure.
 6. Build claim-level evidence views, transparent confidence rationale, independent Opportunity/Risk scoring, and counter-thesis.
 7. Persist watchlists and reports, then add export and usage metering.
 
 Trading, custody, transaction signing, order placement, and state-changing blockchain interactions are out of scope.
+
+
+## Independent exchange market API
+
+`GET /api/market/venues?symbol=BTC` requests public 24-hour spot-market statistics independently from Binance Spot (BTC/USDT), Coinbase Exchange (BTC-USD), and Kraken (XBT/USD). The response preserves each venue's source ID, source family, trading pair, quote currency, observation timestamp, provider timestamp when available, and venue-specific error state. Partial success is returned when one or more venues are unavailable; the endpoint returns an error only when all venues fail.
+
+The endpoint uses a short shared-cache window to reduce upstream request pressure. It is public and does not yet have user authentication or distributed per-tenant rate limiting; do not treat it as production-hardened against abuse. Coinbase and Kraken's public ticker/stat endpoints do not expose a reliable event timestamp in the selected response, so NEXORA records retrieval time and leaves provider update time null rather than fabricating one. Binance's ticker close time is preserved as provider update time.
+
+This endpoint is limited to spot-market observations. It does not claim to fetch derivatives, liquidation streams, order-book depth, or trade-by-trade data. USDT and USD are retained as distinct quote currencies and are not silently treated as identical.
