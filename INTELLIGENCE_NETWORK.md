@@ -232,12 +232,10 @@ Every source record must have one explicit access state:
 - `RATE_LIMITED`: source exists but current quota/rate limit prevents collection.
 - `TEMPORARILY_UNAVAILABLE`: outage, timeout, DNS, or upstream failure.
 - `ENDPOINT_UNKNOWN`: source is identified but no reliable supported endpoint has been confirmed.
-- `NOT_INTEGRATED`: source is catalogued but no adapter has been implemented.
 - `LICENSE_REVIEW_REQUIRED`: access may exist, but commercial use, retention, redistribution, or attribution terms are unresolved.
 - `DISCONTINUED`: source or endpoint is retired.
-- `CONNECTED`: adapter is configured and a recent health check succeeded.
 
-Do not collapse these states into a generic "offline" label. Show the reason, last checked time, required action, and whether the blocker is technical, commercial, legal, or permission-based.
+Do not collapse these states into a generic "offline" label. Show the reason, last checked time, required action, and whether the blocker is technical, commercial, legal, or permission-based. Track integration lifecycle separately (`ADAPTER_EXISTS`, `NOT_INTEGRATED`, `PLANNED`, `DEPRECATED`) and runtime health separately (`NOT_CHECKED`, `HEALTHY`, `DEGRADED`, `UNAVAILABLE`). A public endpoint can therefore be accessible but not integrated, and an implemented adapter can exist without being configured or healthy.
 
 ### 12.2 Expanded source families to catalogue
 
@@ -316,8 +314,8 @@ type SourceAccessState =
   | "PUBLIC_NO_AUTH" | "PUBLIC_KEY_REQUIRED" | "PAID_PLAN_REQUIRED"
   | "USER_AUTH_REQUIRED" | "PRIVATE_PERMISSION_REQUIRED"
   | "NETWORK_RESTRICTED" | "RATE_LIMITED" | "TEMPORARILY_UNAVAILABLE"
-  | "ENDPOINT_UNKNOWN" | "NOT_INTEGRATED" | "LICENSE_REVIEW_REQUIRED"
-  | "DISCONTINUED" | "CONNECTED";
+  | "ENDPOINT_UNKNOWN" | "LICENSE_REVIEW_REQUIRED"
+  | "DISCONTINUED";
 
 interface IntelligenceSource {
   id: string;
@@ -329,6 +327,8 @@ interface IntelligenceSource {
   sourceType: "PRIMARY" | "EXCHANGE" | "AGGREGATOR" | "INDEXER" | "MEDIA" | "SOCIAL" | "COMMERCIAL_DATA";
   sourceFamily: string;
   accessState: SourceAccessState;
+  integrationStatus: "ADAPTER_EXISTS" | "NOT_INTEGRATED" | "PLANNED" | "DEPRECATED";
+  healthState: "NOT_CHECKED" | "HEALTHY" | "DEGRADED" | "UNAVAILABLE";
   accessRequirements: string[];
   commercialUse: "ALLOWED" | "RESTRICTED" | "UNKNOWN" | "PROHIBITED";
   attributionRequirements: string[];
@@ -379,3 +379,14 @@ The application now includes a structured, typed catalogue in `app/lib/intellige
 **Important status boundary:** this is a curated source catalogue, not yet a persistent PostgreSQL source registry or automated discovery/health-monitoring service. Only the CoinGecko adapter currently exists in application code, and it still requires a server-side key and a successful runtime health check. The inventory must not mark any provider `CONNECTED` merely because its API documentation or public website exists. No additional provider is claimed as integrated by this catalogue.
 
 Before commercial activation, each provider's current API documentation, endpoint availability, pricing, attribution, retention, and redistribution terms must be checked for the exact product tier and intended use. Access labels are discovery metadata and may need revalidation as provider terms change.
+
+
+### 13.1 Separate access, integration, and health
+
+The runtime catalogue deliberately models three independent dimensions:
+
+- **Access:** whether a source requires no credentials, a key, a paid plan, user authorization, private permission, or has a licensing/network/availability blocker.
+- **Integration lifecycle:** whether an adapter exists in code, is not integrated, is planned, or is deprecated.
+- **Runtime health:** whether a recent probe has not been run, succeeded, degraded, or failed.
+
+This prevents a public API from appearing connected merely because it is public, and prevents an adapter in source control from being represented as healthy without a successful probe. Current catalogue records default to `NOT_CHECKED`; CoinGecko is marked `ADAPTER_EXISTS`, not `HEALTHY`.
