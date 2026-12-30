@@ -1,0 +1,56 @@
+# NEXORA Web Application
+
+This directory contains the commercial web application layer. The original Markdown skill remains the canonical research-behavior specification; the web application is a separate product surface that must preserve its evidence, scoring, lifecycle, and safety contracts.
+
+## Current implementation slice
+
+- Next.js App Router application shell.
+- Responsive dark NEXORA dashboard aligned to `DESIGN.md`.
+- Navigation across the ten approved product destinations.
+- Dashboard composition: Intelligence Pulse, independent Opportunity/Risk assessment panels, source coverage, market watch, activity feed, discovery queue, and trust controls.
+- Interaction foundations: navigation state, search filtering, watchlist save state, notifications/feedback, and research CTA.
+- Reduced-motion support and CSS-built dimensional icon objects.
+- Signature chart styling and chart geometry.
+
+## Data integrity and preview mode
+
+The initial UI is intentionally in **Preview / No live providers connected** mode.
+
+- Market prices and percentage changes are not invented or displayed.
+- Opportunity and Risk are shown as **Not assessed** until their independent inputs and scoring pipeline exist.
+- Source coverage remains unavailable until provider adapters return attributable observations.
+- The Intelligence Pulse is a visual scaffold only; its chart geometry is explicitly marked illustrative and must not be interpreted as historical or live activity.
+- The activity feed reports system setup state, not external ecosystem events.
+
+Do not remove these safeguards when connecting providers. Every displayed observation must include provenance, event time, retrieval time, freshness, and a clear verification label.
+
+## Local development
+
+Requirements: Node.js 22+ and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Validation
+
+```bash
+npm run lint
+npm run build
+```
+
+GitHub Actions runs the same checks for changes to the application foundation.
+
+## Next implementation slices
+
+1. Establish typed domain contracts and persistence boundaries.
+2. Add authentication and tenant isolation.
+3. Implement project/entity search and research-run lifecycle.
+4. Add provider adapters with source provenance and freshness.
+5. Build the evidence ledger, verification states, counter-thesis, and independent score panels.
+6. Persist watchlists and reports, then add export and usage metering.
+
+Trading, custody, transaction signing, order placement, and state-changing blockchain interactions are out of scope.
