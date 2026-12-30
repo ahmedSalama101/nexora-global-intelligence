@@ -44,3 +44,7 @@ The RLS helper is `nexora_workspace_access(uuid)`. It checks membership in the d
 ## Current status and limitations
 
 This is a schema baseline, not an active database connection. No database vendor, connection string, migration runner, authentication provider, or production database has been configured. The migration has been reviewed structurally but has not yet been applied to a live PostgreSQL instance or tested against a real authenticated application session. Do not claim persistent research history or production tenant isolation is live until those steps and integration tests are complete.
+
+## Automated schema checks
+
+The GitHub Actions workflow starts a disposable PostgreSQL 16 service, applies the migration with `ON_ERROR_STOP=1`, and runs `db/tests/0001_rls_smoke.sql`. The smoke test verifies that a workspace member can only read its own workspace and that a cross-workspace insert is rejected by row-level security. This validates schema syntax and a basic isolation path; it is not a substitute for full application-level authorization, concurrency, backup, restore, or production migration testing.
