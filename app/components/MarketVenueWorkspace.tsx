@@ -1,0 +1,115 @@
+"use client";
+
+import { useState } from "react";
+import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Clock3, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
+import type { MarketVenueResult } from "@/app/lib/intelligence/exchange-markets";
+
+interface MarketResponse {
+  symbol: string;
+  generatedAt: string;
+  successfulSources: number;
+  totalSources: number;
+  venues: MarketVenueResult[];
+  error?: { message?: string; code?: string };
+}
+
+function money(value: number | null, currency: string): string {
+  if (value === null) return "Not reported";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: value < 1 ? 8 : value < 100 ? 4 : 2
+  }).format(value);
+}
+
+function compact(value: number | null): string {
+  if (value === null) return "Not reported";
+  return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(value);
+}
+
+function timestamp(value: string | null): string {
+  if (!value) return "Provider timestamp unavailable";
+  return `${new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" }).format(new Date(value))} UTC`;
+}
+
+export default function MarketVenueWorkspace() {
+  const [symbol, setSymbol] = useState("BTC");
+  const [snapshot, setSnapshot] = useState<MarketResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function loadMarket(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const normalized = symbol.trim().toUpperCase();
+    if (!/^[A-Z0-9]{2,15}$/.test(normalized)) {
+      setError("Enter a valid asset ticker using 2–15 letters or numbers.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/market/venues?symbol=${encodeURIComponent(normalized)}`, { cache: "no-store" });
+      const payload = await response.json() as MarketResponse;
+      if (!response.ok && !payload.venues) throw new Error(payload.error?.message ?? "Market snapshot failed.");
+      setSnapshot(payload);
+      if (payload.successfulSources === 0) setError("All selected venues are currently unavailable for this pair.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Market snapshot failed. Retry.");
+      setSnapshot(null);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const observations = snapshot?.venues.filter(item => item.observation) ?? [];
+  const prices = observations.map(item => item.observation!.lastPrice);
+  const spread = prices.length > 1 ? Math.max(...prices) - Math.min(...prices) : null;
+  const spreadPct = spread !== null && Math.min(...prices) > 0 ? spread / Math.min(...prices) * 100 : null;
+
+  return <section className="market-workspace">
+    <div className="panel market-intro">
+      <div className="panel-kicker"><Activity size={13}/> INDEPENDENT EXCHANGE DATA</div>
+      <h2>Cross-venue market snapshot</h2>
+      <p>Compare exchange-native 24-hour spot statistics. Each venue is queried independently, and its quote currency and timestamps remain explicit.</p>
+      <form className="market-query" onSubmit={loadMarket}>
+        <label htmlFor="market-symbol">ASSET TICKER</label>
+        <input id="market-symbol" value={symbol} onChange={event => setSymbol(event.target.value.toUpperCase())} minLength={2} maxLength={15} aria-label="Asset ticker" />
+        <button className="button-primary" type="submit" disabled={loading}>{loading ? <LoaderCircle size={15} className="spin"/> : <RefreshCw size={15}/>} {loading ? "Fetching venues" : "Refresh market"}</button>
+      </form>
+      <div className="market-source-note"><ShieldCheck size={14}/> Read-only public endpoints <span>·</span> No trading or wallet access <span>·</span> Partial venue failures are preserved</div>
+    </div>
+
+    {error && <div className="discover-error" role="alert"><AlertTriangle size={16}/><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
+
+    {snapshot && <>
+      <div className="market-summary-grid">
+        <article className="panel market-summary-card"><small>VENUE COVERAGE</small><b>{snapshot.successfulSources} <span>/ {snapshot.totalSources}</span></b><p>Successful venue responses</p></article>
+        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{spread === null ? "—" : money(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>Absolute spread across returned venues</p></article>
+        <article className="panel market-summary-card"><small>RELATIVE PRICE SPREAD</small><b>{spreadPct === null ? "—" : `${spreadPct.toFixed(4)}%`}</b><p>Lowest to highest observed quote</p></article>
+      </div>
+
+      <div className="panel venue-panel">
+        <div className="panel-header"><div><div className="panel-kicker">SOURCE-BY-SOURCE OBSERVATIONS</div><h2>{snapshot.symbol} venue comparison</h2><p>Retrieved {timestamp(snapshot.generatedAt)}</p></div><span className="status-pill neutral">Spot markets</span></div>
+        <div className="venue-list">
+          {snapshot.venues.map(venue => {
+            const item = venue.observation;
+            const positive = (item?.priceChange24hPct ?? 0) >= 0;
+            return <article className="venue-row" key={venue.sourceId}>
+              <div className="venue-identity"><span className="venue-mark">{venue.sourceName.slice(0,1)}</span><div><b>{venue.sourceName}</b><small>{item?.pair ?? snapshot.symbol} · {item?.sourceId ?? venue.sourceId}</small></div></div>
+              {item ? <>
+                <div className="venue-price"><b>{money(item.lastPrice, item.quoteCurrency)}</b><small>{item.quoteCurrency} quote</small></div>
+                <div className={item.priceChange24hPct === null ? "venue-change neutral-change" : positive ? "venue-change positive-change" : "venue-change negative-change"}>{item.priceChange24hPct === null ? "—" : <>{positive ? <ArrowUpRight size={13}/> : <ArrowDownRight size={13}/>} {item.priceChange24hPct.toFixed(2)}%</>}</div>
+                <div className="venue-volume"><small>24H QUOTE VOLUME</small><b>{compact(item.volume24hQuote)} {item.quoteCurrency}</b></div>
+                <div className="venue-range"><small>24H RANGE</small><b>{money(item.low24h, item.quoteCurrency)} – {money(item.high24h, item.quoteCurrency)}</b></div>
+                <div className="venue-time"><Clock3 size={12}/><span>Observed {timestamp(item.observedAt)}<br/>{timestamp(item.providerUpdatedAt)}</span></div>
+              </> : <div className="venue-error"><AlertTriangle size={14}/><span>{venue.error ?? "No observation returned."}</span></div>}
+            </article>;
+          })}
+        </div>
+        <div className="market-integrity-note"><ShieldCheck size={15}/><span>Venue observations are provider-reported, not independently verified. USD and USDT are shown as separate quote currencies; a spread across different quote currencies is indicative only.</span></div>
+      </div>
+    </>}
+
+    {!snapshot && !loading && !error && <div className="discover-empty"><div className="discover-empty-icon"><Activity size={22}/></div><b>No market request yet</b><span>Enter a ticker and refresh to retrieve independent public spot-market observations from Binance, Coinbase, and Kraken.</span></div>}
+  </section>;
+}
