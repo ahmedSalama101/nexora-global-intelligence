@@ -420,3 +420,20 @@ The application now implements three exchange-native spot-market adapters alongs
 They are exposed through `GET /api/market/venues?symbol=BTC`. Each result preserves source ID, source family, venue pair, quote currency, retrieval time, and provider timestamp when supplied. Partial failure is represented per venue rather than collapsing the entire request. The implementation does not treat USD and USDT as interchangeable. Missing provider event times remain null. These are spot market snapshots only, not derivatives or depth feeds.
 
 The adapters are now registered as implemented in the source catalogue. Catalogue health remains `NOT_CHECKED` until a dedicated health monitor persists successful probes; a successful request response is not a permanent health guarantee.
+
+
+## 12. AI-led system-wide intelligence orchestration
+
+The platform-wide AI orchestration contract is defined in [`AI_ORCHESTRATION.md`](./AI_ORCHESTRATION.md). It extends this source/evidence architecture into a shared intelligence fabric across all product modules.
+
+Core requirements:
+- All source observations, claims, entities, events, relationships, assessments, and reports participate in one canonical, provenance-aware graph.
+- Specialized agents handle discovery, market structure, on-chain, DeFi, tokenomics, security, governance/development, news/social, regulation/institutions, entity resolution, correlation, verification, red-team review, synthesis, and editorial transformation.
+- Agents propose structured, evidence-linked outputs. Deterministic adjudication validates citations, source-family independence, freshness, conflicts, scope, and evidence thresholds before publication.
+- Shared module read models prevent Discover, Research, Market, Risk, Watchlists, Reports, AI Workspace, and Editorial Studio from developing disconnected or contradictory views.
+- New evidence triggers targeted re-evaluation of dependent claims and assessments while preserving historical snapshots.
+- Model outputs, prompts, versions, tool calls, costs, and policy decisions are auditable. Source content is untrusted input and prompt-injection controls are mandatory.
+
+AI is used for semantic extraction, relationship discovery, hypothesis generation, contradiction analysis, query planning, and explanation. Deterministic code governs arithmetic, timestamps, source-family counting, and publication gates. Model self-reported confidence is not accepted as evidence quality.
+
+This is a target architecture, not a claim of a live AI runtime. The model gateway, persistent graph, durable orchestration, and agent runtime remain unimplemented until delivered and tested.
