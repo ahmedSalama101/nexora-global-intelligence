@@ -251,3 +251,19 @@ At the time this document is added:
 - A full AI orchestrator, model gateway, persistent intelligence graph, durable queue, and autonomous agent runtime are **not yet implemented**.
 - No model provider or API credential is assumed.
 - This architecture is the implementation contract for subsequent slices; features must be marked implemented only after code, tests, and runtime verification exist.
+
+
+## 13. First AI execution slice: evidence-constrained synthesis
+
+The first optional model-backed capability is attached to the existing CoinGecko research snapshot flow.
+
+- Provider-neutral configuration uses an OpenAI-compatible Chat Completions endpoint via server-only `NEXORA_AI_BASE_URL`, `NEXORA_AI_API_KEY`, and `NEXORA_AI_MODEL`.
+- The model receives only the server-fetched entity snapshot and its evidence ledger. Client-supplied evidence is not accepted by this path.
+- The prompt treats provider content as untrusted data and explicitly rejects instructions embedded in source material.
+- Structured synthesis separates observations from interpretations and returns evidence IDs for each finding and counter-thesis item.
+- The gateway validates every cited evidence ID against the exact evidence set for the current research request. Invalid or malformed model output is rejected.
+- AI output is an interpretation layer, not independent verification. It cannot create Opportunity/Risk scores, claim source corroboration, or change provider observations.
+- Missing credentials produce `NOT_CONFIGURED`; timeouts, upstream errors, and invalid output remain explicit states. Raw market evidence is returned unchanged.
+- No provider credentials are committed. The integration remains optional until the operator configures a supported endpoint and secret.
+
+The model gateway is a first vertical slice, not yet the full multi-agent runtime, persistent graph, or cross-module event system.
