@@ -15,6 +15,7 @@ export type IntelligenceAgentRole =
   | "VERIFICATION"
   | "RED_TEAM"
   | "SYNTHESIS"
+  | "DISTRIBUTION"
   | "EDITORIAL";
 
 export type IntelligenceTaskStatus =
@@ -167,8 +168,12 @@ export function createIntelligencePlan(input: {
   const synthesis = task(input.runId, "SYNTHESIS", [verification.id, redTeam.id], domains);
   tasks.push(synthesis);
 
-  const distribution = task(input.runId, "EDITORIAL", [synthesis.id], domains);
-  if (input.includeEditorial) tasks.push(distribution);
+  const distribution = task(input.runId, "DISTRIBUTION", [synthesis.id], domains);
+  tasks.push(distribution);
+
+  if (input.includeEditorial) {
+    tasks.push(task(input.runId, "EDITORIAL", [distribution.id], domains));
+  }
 
   return {
     runId: input.runId,
