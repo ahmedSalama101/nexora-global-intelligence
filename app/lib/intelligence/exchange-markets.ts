@@ -115,7 +115,7 @@ async function binance(symbol: string, observedAt: string): Promise<MarketVenueR
     const data = await getJson<{
       symbol?: string; lastPrice?: string; volume?: string; quoteVolume?: string;
       priceChangePercent?: string; highPrice?: string; lowPrice?: string; closeTime?: number;
-    }>(`https://api.binance.com/api/v3/ticker/24hr?symbol=${encodeURIComponent(pair)}`);
+    }>(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(pair)}`);
     const lastPrice = requiredNumber(data.lastPrice, "last price");
     return result(
       "binance-spot", "Binance Spot", "https://www.binance.com/",
