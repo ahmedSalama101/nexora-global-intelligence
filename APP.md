@@ -118,3 +118,10 @@ The research snapshot endpoint now attempts an optional evidence-constrained AI 
 The model receives the server-built entity, market snapshot, and evidence records. Every finding and counter-thesis item must cite evidence IDs from that exact request; unknown references and malformed output are rejected. Raw provider observations remain unchanged. This synthesis is not independent corroboration and does not unlock Opportunity/Risk scoring.
 
 Without credentials, the API returns `aiSynthesis.status = NOT_CONFIGURED` and continues returning the provider snapshot. Provider failures, timeouts, invalid model output, and empty evidence are represented explicitly. No AI provider is configured by default.
+
+
+## PostgreSQL intelligence graph schema
+
+A provider-neutral PostgreSQL persistence baseline is defined in `db/migrations/0001_intelligence_graph.sql`, with setup and tenant-isolation requirements in `db/README.md`. It covers workspaces, entities, observations, claims, evidence links, relationships, research runs, agent tasks, model telemetry, gated assessments, watchlists, alerts, artifacts, and audit events. Workspace-scoped tables enable row-level security.
+
+**Status:** schema only. A database host, connection string, migration runner, authentication provider, and live migration have not been configured or tested. The app does not yet persist research history. The authenticated server must set `app.user_id` transaction-locally; the client must never control this value.
