@@ -67,6 +67,7 @@ function parseSynthesis(value: unknown, allowedEvidenceIds: ReadonlySet<string>)
         (finding.kind !== "OBSERVATION" && finding.kind !== "INTERPRETATION") ||
         !Array.isArray(finding.evidenceIds) || finding.evidenceIds.length === 0 ||
         !finding.evidenceIds.every((id) => typeof id === "string" && allowedEvidenceIds.has(id))) return null;
+    if (finding.statement.length > 1200 || findings.length >= 12) return null;
     findings.push({
       statement: finding.statement,
       kind: finding.kind,
@@ -80,11 +81,15 @@ function parseSynthesis(value: unknown, allowedEvidenceIds: ReadonlySet<string>)
     const counter = item as Record<string, unknown>;
     if (typeof counter.statement !== "string" || !Array.isArray(counter.evidenceIds) ||
         counter.evidenceIds.length === 0 || !counter.evidenceIds.every((id) => typeof id === "string" && allowedEvidenceIds.has(id))) return null;
+    if (counter.statement.length > 1200 || counterThesis.length >= 8) return null;
     counterThesis.push({
       statement: counter.statement,
       evidenceIds: counter.evidenceIds as string[],
     });
   }
+
+  if (record.executiveSummary.length > 3000 || record.unknowns.length > 20 ||
+      !(record.unknowns as string[]).every((item) => item.length <= 500)) return null;
 
   return {
     executiveSummary: record.executiveSummary,
@@ -127,6 +132,7 @@ export async function synthesizeResearch(input: {
       body: JSON.stringify({
         model: config.model,
         temperature: 0.1,
+        max_tokens: 1400,
         response_format: { type: "json_object" },
         messages: [
           {
