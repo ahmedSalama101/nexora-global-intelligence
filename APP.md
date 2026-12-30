@@ -9,6 +9,9 @@ This directory contains the commercial web application layer. The original Markd
 - Navigation across the ten approved product destinations.
 - Dashboard composition: Intelligence Pulse, independent Opportunity/Risk assessment panels, source coverage, market watch, activity feed, discovery queue, and trust controls.
 - Interaction foundations: navigation state, search filtering, watchlist save state, notifications/feedback, and research CTA.
+- CoinGecko Demo API adapter with server-side credential handling, entity search, and a timestamped market/metadata snapshot endpoint.
+- Evidence ledger entries preserve provider, source URL, provider update time, and retrieval time; provider-reported observations remain explicitly unverified.
+- Discover and Research workspaces let a user search, disambiguate an asset, and retrieve a source-attributed snapshot.
 - Reduced-motion support and CSS-built dimensional icon objects.
 - Signature chart styling and chart geometry.
 
@@ -21,6 +24,9 @@ The initial UI is intentionally in **Preview / No live providers connected** mod
 - Source coverage remains unavailable until provider adapters return attributable observations.
 - The Intelligence Pulse is a visual scaffold only; its chart geometry is explicitly marked illustrative and must not be interpreted as historical or live activity.
 - The activity feed reports system setup state, not external ecosystem events.
+- A CoinGecko snapshot is not a full research run. It does not establish on-chain, security, tokenomics, governance, team, or counter-thesis findings.
+- Opportunity and Risk remain null until their independent evidence requirements are met.
+- Snapshot requests are currently stateless and are not persisted to a user account.
 
 Do not remove these safeguards when connecting providers. Every displayed observation must include provenance, event time, retrieval time, freshness, and a clear verification label.
 
@@ -33,7 +39,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Copy `.env.example` to `.env.local` and add a server-side `COINGECKO_DEMO_API_KEY`. Obtain the key from CoinGecko's API account. Do not use a `NEXT_PUBLIC_` prefix. Without the key, Discover returns an explicit provider-not-configured response.\n\nOpen http://localhost:3000.
 
 ## Validation
 
