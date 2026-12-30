@@ -9,7 +9,10 @@ export type SourceAccessState =
   | "USER_AUTH_REQUIRED" | "PRIVATE_PERMISSION_REQUIRED"
   | "NETWORK_RESTRICTED" | "RATE_LIMITED" | "TEMPORARILY_UNAVAILABLE"
   | "ENDPOINT_UNKNOWN" | "NOT_INTEGRATED" | "LICENSE_REVIEW_REQUIRED"
-  | "DISCONTINUED" | "CONNECTED";
+  | "DISCONTINUED";
+
+export type SourceIntegrationStatus = "ADAPTER_EXISTS" | "NOT_INTEGRATED" | "PLANNED" | "DEPRECATED";
+export type SourceHealthState = "NOT_CHECKED" | "HEALTHY" | "DEGRADED" | "UNAVAILABLE";
 
 export type SourceKind =
   | "PRIMARY" | "EXCHANGE" | "AGGREGATOR" | "INDEXER"
@@ -26,6 +29,8 @@ export interface IntelligenceSource {
   sourceKind: SourceKind;
   sourceFamily: string;
   accessState: SourceAccessState;
+  integrationStatus: SourceIntegrationStatus;
+  healthState: SourceHealthState;
   accessRequirements: string[];
   commercialUse: "ALLOWED" | "RESTRICTED" | "UNKNOWN" | "PROHIBITED";
   attributionRequirements: string[];
@@ -40,10 +45,12 @@ const source = (
   dataTypes: string[], sourceKind: SourceKind, sourceFamily: string,
   accessState: SourceAccessState, commercialUse: IntelligenceSource["commercialUse"],
   accessRequirements: string[], integrationNote: string,
-  options: Partial<Pick<IntelligenceSource, "documentationUrl" | "attributionRequirements" | "geographicRestrictions" | "adapterId" | "primaryEvidence">> = {}
+  options: Partial<Pick<IntelligenceSource, "documentationUrl" | "attributionRequirements" | "geographicRestrictions" | "adapterId" | "primaryEvidence" | "integrationStatus" | "healthState">> = {}
 ): IntelligenceSource => ({
   id, name, canonicalUrl: url, domains, dataTypes, sourceKind, sourceFamily,
   accessState, commercialUse, accessRequirements, integrationNote,
+  integrationStatus: options.integrationStatus ?? (options.adapterId ? "ADAPTER_EXISTS" : "NOT_INTEGRATED"),
+  healthState: options.healthState ?? "NOT_CHECKED",
   attributionRequirements: options.attributionRequirements ?? ["Review current provider terms before commercial use."],
   geographicRestrictions: options.geographicRestrictions ?? [],
   primaryEvidence: options.primaryEvidence ?? false,
@@ -169,7 +176,8 @@ export function getSourceCatalogSummary() {
   ) as Partial<Record<IntelligenceDomain, number>>;
   return {
     total: INTELLIGENCE_SOURCE_CATALOG.length,
-    connected: byAccessState.CONNECTED ?? 0,
+    connected: INTELLIGENCE_SOURCE_CATALOG.filter(item => item.healthState === "HEALTHY").length,
+    adaptersImplemented: INTELLIGENCE_SOURCE_CATALOG.filter(item => item.integrationStatus === "ADAPTER_EXISTS").length,
     integratedAdapters: [...new Set(INTELLIGENCE_SOURCE_CATALOG.flatMap(item => item.adapterId ? [item.adapterId] : []))],
     byAccessState,
     byDomain
