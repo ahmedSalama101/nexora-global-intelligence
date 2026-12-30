@@ -10,6 +10,8 @@ This directory contains the commercial web application layer. The original Markd
 - Dashboard composition: Intelligence Pulse, independent Opportunity/Risk assessment panels, source coverage, market watch, activity feed, discovery queue, and trust controls.
 - Interaction foundations: navigation state, search filtering, watchlist save state, notifications/feedback, and research CTA.
 - CoinGecko Demo API adapter with server-side credential handling, entity search, and a timestamped market/metadata snapshot endpoint.
+- Structured intelligence source catalogue covering market venues, derivatives, DEXs, DeFi fundamentals, on-chain explorers/RPC/indexers, tokenomics, governance, development, security, news/social, regulation, funding/company intelligence, infrastructure, and macro data.
+- Read-only source inventory API at `GET /api/sources`, with domain/access-state/search filters, coverage counts, access requirements, source-family identifiers, commercial-use review flags, and explicit integration notes.
 - Evidence ledger entries preserve provider, source URL, provider update time, and retrieval time; provider-reported observations remain explicitly unverified.
 - Discover and Research workspaces let a user search, disambiguate an asset, and retrieve a source-attributed snapshot.
 - Reduced-motion support and CSS-built dimensional icon objects.
@@ -63,6 +65,16 @@ Key requirements:
 - Verification and confidence are claim-specific. A market-data source cannot verify unrelated security, governance, or tokenomics claims.
 - Opportunity and Risk remain independently assessed and withheld when evidence coverage is insufficient.
 - The source catalogue is a target plan; integrations must not be described as connected until implemented and tested.
+
+## Source inventory API
+
+`GET /api/sources` returns the curated source inventory and summary. Optional query parameters:
+
+- `domain`: one of the canonical intelligence domains, such as `ONCHAIN`, `DERIVATIVES`, or `SECURITY`.
+- `accessState`: filter by access state, such as `PUBLIC_NO_AUTH`, `PUBLIC_KEY_REQUIRED`, `PAID_PLAN_REQUIRED`, or `LICENSE_REVIEW_REQUIRED`.
+- `q`: search source names, IDs, domains, and data types.
+
+The inventory is a discovery and governance layer, not a live health monitor. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
 
 ## Next implementation slices
 
