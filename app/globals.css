@@ -356,6 +356,18 @@ tbody tr:hover { background: rgba(255,255,255,.018); }
 .evidence-row strong { color: #e1d9f4; font: 600 10px 'Manrope'; text-align: right; }
 .evidence-row a { display: inline-flex; align-items: center; gap: 4px; color: #a995e2; font-size: 8px; }
 .empty-evidence { color: #8b94aa; font-size: 10px; }
+.ai-synthesis-panel { margin-top: 18px; padding: 14px; border: 1px solid rgba(167,139,250,.22); border-radius: 9px; background: linear-gradient(135deg, rgba(103,82,161,.09), rgba(22,27,45,.18)); }
+.ai-synthesis-meta { margin-top: 7px; color: #818ba2; font-size: 8px; }
+.ai-synthesis-summary { margin: 11px 0; color: #d7d9e7; font-size: 11px; line-height: 1.7; }
+.ai-synthesis-group { margin-top: 12px; }
+.ai-synthesis-group > b { color: #bfc5d5; font-size: 9px; }
+.ai-finding { margin-top: 8px; padding: 9px 10px; border-left: 2px solid rgba(167,139,250,.45); background: rgba(12,16,29,.28); }
+.ai-finding p { margin: 3px 0 5px; color: #c4cada; font-size: 9px; line-height: 1.6; }
+.ai-finding small { color: #818ba2; font-size: 8px; }
+.ai-finding small a { color: #bba8ef; text-decoration: underline; }
+.ai-finding-kind { color: #a995e2; font-size: 7px; letter-spacing: .08em; }
+.ai-synthesis-group ul { margin: 7px 0 0; padding-left: 16px; color: #929bb0; font-size: 9px; line-height: 1.65; }
+.ai-synthesis-state { margin: 9px 0 0; color: #929bb0; font-size: 9px; line-height: 1.6; }
 .assessment-hold { display: flex; align-items: flex-start; gap: 11px; margin-top: 17px; padding: 13px; color: #d5b980; border: 1px solid rgba(233,183,101,.2); border-radius: 8px; background: rgba(233,183,101,.055); }
 .assessment-hold > svg { flex: 0 0 auto; }
 .assessment-hold b { display: block; font-size: 10px; }
