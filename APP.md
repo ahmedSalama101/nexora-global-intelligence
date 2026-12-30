@@ -72,6 +72,8 @@ Key requirements:
 
 - `domain`: one of the canonical intelligence domains, such as `ONCHAIN`, `DERIVATIVES`, or `SECURITY`.
 - `accessState`: filter by access state, such as `PUBLIC_NO_AUTH`, `PUBLIC_KEY_REQUIRED`, `PAID_PLAN_REQUIRED`, or `LICENSE_REVIEW_REQUIRED`.
+- `integrationStatus`: filter by `ADAPTER_EXISTS`, `NOT_INTEGRATED`, `PLANNED`, or `DEPRECATED`.
+- `healthState`: filter by `NOT_CHECKED`, `HEALTHY`, `DEGRADED`, or `UNAVAILABLE`.
 - `q`: search source names, IDs, domains, and data types.
 
 The inventory is a discovery and governance layer, not a live health monitor. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
