@@ -113,6 +113,28 @@ export default function DiscoverWorkspace({ mode = "Discover" }: { mode?: "Disco
       <div className="snapshot-section"><div className="panel-kicker">EVIDENCE LEDGER · {snapshot.evidence.length} PROVIDER-REPORTED OBSERVATIONS</div>
         {snapshot.evidence.length ? <div className="evidence-list">{snapshot.evidence.map(item => <div className="evidence-row" key={item.id}><div><b>{item.claim}</b><small>Event/update: {formatDate(item.eventAt)} · Observed: {formatDate(item.observedAt)}</small></div><strong>{item.value}</strong><a href={item.sourceUrl} target="_blank" rel="noreferrer">Source <ExternalLink size={11}/></a></div>)}</div> : <p className="empty-evidence">The provider returned no numeric market observations for this asset.</p>}
       </div>
+      <div className="ai-synthesis-panel">
+        <div className="panel-kicker">NEXORA AI · EVIDENCE-CONSTRAINED SYNTHESIS</div>
+        {snapshot.aiSynthesis.status === "GENERATED" ? <>
+          <div className="ai-synthesis-meta">Model: {snapshot.aiSynthesis.model} · Interpretation only, not independent verification</div>
+          <p className="ai-synthesis-summary">{snapshot.aiSynthesis.synthesis.executiveSummary}</p>
+          {snapshot.aiSynthesis.synthesis.findings.length > 0 && <div className="ai-synthesis-group"><b>Evidence-linked findings</b>
+            {snapshot.aiSynthesis.synthesis.findings.map((finding, index) => <div className="ai-finding" key={index}>
+              <span className="ai-finding-kind">{finding.kind}</span><p>{finding.statement}</p>
+              <small>Evidence: {finding.evidenceIds.map(id => {
+                const evidence = snapshot.evidence.find(item => item.id === id);
+                return evidence ? <a key={id} href={evidence.sourceUrl} target="_blank" rel="noreferrer">{id}</a> : <span key={id}>{id}</span>;
+              }).reduce<React.ReactNode[]>((items, item, index) => index ? [...items, " · ", item] : [item], [])}</small>
+            </div>)}
+          </div>}
+          {snapshot.aiSynthesis.synthesis.counterThesis.length > 0 && <div className="ai-synthesis-group"><b>Counter-evidence / alternative explanations</b>
+            {snapshot.aiSynthesis.synthesis.counterThesis.map((item, index) => <div className="ai-finding" key={index}><p>{item.statement}</p><small>Evidence: {item.evidenceIds.join(", ")}</small></div>)}
+          </div>}
+          {snapshot.aiSynthesis.synthesis.unknowns.length > 0 && <div className="ai-synthesis-group"><b>Unknowns and coverage gaps</b><ul>{snapshot.aiSynthesis.synthesis.unknowns.map((item, index) => <li key={index}>{item}</li>)}</ul></div>}
+        </> : snapshot.aiSynthesis.status === "NOT_CONFIGURED" ?
+          <p className="ai-synthesis-state">AI synthesis is not configured. The provider snapshot and evidence ledger are still available. Configure the server-side model gateway to enable this layer.</p> :
+          <p className="ai-synthesis-state">AI synthesis was unavailable ({snapshot.aiSynthesis.reason}). The original provider evidence remains unchanged.</p>}
+      </div>
       <div className="assessment-hold"><ShieldAlert size={17}/><div><b>Opportunity and Risk: Not assessed</b><p>A single aggregator snapshot is insufficient for either score. Independent evidence, security and tokenomics checks, and a counter-thesis are still required.</p></div></div>
       <div className="limitations"><b>Scope and limitations</b><ul>{snapshot.limitations.map(item => <li key={item}>{item}</li>)}</ul></div>
       <div className="snapshot-actions"><span>Run status: provider snapshot only</span><button className="button-secondary" onClick={() => { setSnapshot(null); setSelected(null); setResults([]); }}>New search <ArrowRight size={14}/></button></div>
