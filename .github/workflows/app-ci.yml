@@ -5,6 +5,7 @@ on:
     branches: [feat/mvp-app-foundation]
     paths:
       - "app/**"
+      - "services/**"
       - "scripts/**"
       - "tests/**"
       - "scripts/**"
