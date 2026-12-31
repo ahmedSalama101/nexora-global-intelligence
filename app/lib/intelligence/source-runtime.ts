@@ -1,0 +1,38 @@
+import type { MarketVenueId } from "@/app/lib/intelligence/exchange-markets";
+
+export const MARKET_VENUE_ADAPTERS = [
+  { sourceId: "binance-spot", adapterId: "binance-spot", family: "exchange-binance" },
+  { sourceId: "coinbase-exchange", adapterId: "coinbase-exchange", family: "exchange-coinbase" },
+  { sourceId: "kraken", adapterId: "kraken", family: "exchange-kraken" }
+] as const satisfies readonly { sourceId: MarketVenueId; adapterId: string; family: string }[];
+
+export type SourceSelectionResult = {
+  selected: MarketVenueId[];
+  rejected: string[];
+};
+
+/**
+ * Resolves a caller-provided source selection against adapters that really exist.
+ * An omitted selection preserves the current all-venues behaviour.
+ * Unknown, display-only, unimplemented and duplicate IDs are never scheduled.
+ */
+export function resolveMarketVenueSelection(input?: readonly string[] | null): SourceSelectionResult {
+  const available = new Set<string>(MARKET_VENUE_ADAPTERS.map(item => item.sourceId));
+  if (input == null) {
+    return { selected: MARKET_VENUE_ADAPTERS.map(item => item.sourceId), rejected: [] };
+  }
+  const selected: MarketVenueId[] = [];
+  const rejected: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of input) {
+    const id = raw.trim().toLowerCase();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    if (!available.has(id)) {
+      rejected.push(id);
+      continue;
+    }
+    selected.push(id as MarketVenueId);
+  }
+  return { selected, rejected };
+}
