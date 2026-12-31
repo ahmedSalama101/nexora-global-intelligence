@@ -177,3 +177,10 @@ The first executable source-selection slice is available on `GET /api/market/ven
 ## DeFi source runtime selection
 
 The DeFi API now accepts an optional `sources` query parameter. Omitted selection keeps the currently implemented DeFi provider enabled (`defillama`); `sources=defillama` explicitly selects it; an empty `sources=` returns an empty result without contacting an upstream provider. Unsupported or not-yet-implemented provider IDs return HTTP 400. This is an execution allowlist, not a claim that every catalogued DeFi provider is integrated. CoinGecko and the three exchange venue adapters remain separately implemented capabilities. The browser-local Settings manifest is not yet a server-side per-workspace source policy.
+
+
+## DEX Screener market adapter
+
+The market venue endpoint now includes a read-only DEX Screener adapter in its executable source allowlist. It searches the official public pair-search endpoint, requires an exact base-token ticker match and a positive USD price, and selects the highest-liquidity matching pair. The observation retains the pair URL, DEX Screener source family, retrieval timestamp, USD-denominated price and 24-hour USD volume. High/low and base-volume fields remain null because this endpoint does not provide equivalent comparable values in the selected response.
+
+DEX Screener is an on-chain market aggregator, not an independent exchange venue. Its observation must not be counted as independent corroboration of another aggregator or upstream venue without lineage analysis. Public endpoint availability, rate limits and commercial reuse terms must be rechecked before commercial launch. An empty market source selection still performs no upstream requests.
