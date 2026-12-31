@@ -48,6 +48,7 @@ const dexResult = parseDexScreenerPairs({
 }, "ETH", "2026-12-31T00:00:00.000Z");
 assert.equal(dexResult.status, "OK");
 assert.equal(dexResult.observation?.sourceId, "dexscreener");
+assert.equal(dexResult.observation?.sourceKind, "AGGREGATOR");
 assert.equal(dexResult.observation?.lastPrice, 2510);
 assert.equal(dexResult.observation?.volume24hQuote, 300000);
 assert.equal(dexResult.observation?.quoteCurrency, "USD");
