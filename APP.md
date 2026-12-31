@@ -171,12 +171,12 @@ The first executable source-selection slice is available on `GET /api/market/ven
 - Empty `sources=` intentionally schedules no venue calls. Unknown, unimplemented, and display-only sources (including TradingView) are rejected with HTTP 400 and an explicit list rather than silently queried.
 - `scripts/test-source-runtime.mjs` checks defaults, partial selections, duplicates, empty selections, and rejection of unsupported sources. CI runs this regression suite.
 
-**Scope limitation:** this endpoint accepts an explicit request-level selection; it is not yet reading the Settings page's browser-local manifest or the new workspace database tables. DeFiLlama and CoinGecko selection, authenticated per-workspace persistence, encrypted-secret retrieval, and a cross-domain durable scheduler remain subsequent integration work. No source is activated merely by appearing in the catalogue.
+**Scope limitation:** the browser-saved Settings selection is now read by the Market, DeFi, Discover and Research client workspaces and sent as an explicit request-level source allowlist. Each API executes only adapters implemented for that domain. Preferences remain local to the browser; authenticated per-workspace persistence, encrypted-secret retrieval and a durable cross-domain scheduler are not configured. No source is activated merely by appearing in the catalogue.
 
 
 ## DeFi source runtime selection
 
-The DeFi API now accepts an optional `sources` query parameter. Omitted selection keeps the currently implemented DeFi provider enabled (`defillama`); `sources=defillama` explicitly selects it; an empty `sources=` returns an empty result without contacting an upstream provider. Unsupported or not-yet-implemented provider IDs return HTTP 400. This is an execution allowlist, not a claim that every catalogued DeFi provider is integrated. CoinGecko and the three exchange venue adapters remain separately implemented capabilities. The browser-local Settings manifest is not yet a server-side per-workspace source policy.
+The DeFi API now accepts an optional `sources` query parameter. Omitted selection keeps the currently implemented DeFi provider enabled (`defillama`); `sources=defillama` explicitly selects it; an empty `sources=` returns an empty result without contacting an upstream provider. Unsupported or not-yet-implemented provider IDs return HTTP 400. This is an execution allowlist, not a claim that every catalogued DeFi provider is integrated. The browser-saved Settings selection is forwarded to the DeFi API; disabling DefiLlama results in an empty response without an upstream request. Workspace-wide persistence remains unconfigured.
 
 
 ## DEX Screener market adapter
@@ -184,3 +184,8 @@ The DeFi API now accepts an optional `sources` query parameter. Omitted selectio
 The market venue endpoint now includes a read-only DEX Screener adapter in its executable source allowlist. It searches the official public pair-search endpoint, requires an exact base-token ticker match and a positive USD price, and selects the highest-liquidity matching pair. The observation retains the pair URL, DEX Screener source family, retrieval timestamp, USD-denominated price and 24-hour USD volume. High/low and base-volume fields remain null because this endpoint does not provide equivalent comparable values in the selected response.
 
 DEX Screener is an on-chain market aggregator, not an independent exchange venue. Its observation must not be counted as independent corroboration of another aggregator or upstream venue without lineage analysis. Public endpoint availability, rate limits and commercial reuse terms must be rechecked before commercial launch. An empty market source selection still performs no upstream requests.
+
+
+## Saved settings enforcement in supported workspaces
+
+The Settings workspace stores selected source IDs in browser localStorage. Market requests forward only enabled exchange/DEX market adapter IDs; DeFi requests forward DefiLlama only when selected; Discover search and Research snapshots forward CoinGecko only when selected. The APIs validate each selection against their own executable allowlists and do not query an upstream provider for an empty selection. This is request-level enforcement from the current browser, not authenticated per-user settings, server-side secret storage, or a durable central scheduler. Other catalogued sources remain metadata-only until an adapter is implemented and tested.
