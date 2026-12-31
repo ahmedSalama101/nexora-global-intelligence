@@ -47,7 +47,7 @@ const envNameFor = (id: string) => id === "coingecko" ? "COINGECKO_DEMO_API_KEY"
 
 export default function SourceIntegrationsWorkspace() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [enabled, setEnabled] = useState<Set<string>>(new Set(["coingecko", "binance-spot", "coinbase-exchange", "kraken", "defillama"]));
+  const [enabled, setEnabled] = useState<Set<string>>(new Set(["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "defillama"]));
   const [credentials, setCredentials] = useState<Record<string, string>>({});
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState("ALL");
@@ -161,7 +161,7 @@ export default function SourceIntegrationsWorkspace() {
       </div>
     </div>
 
-    <div className="integration-security-note"><ShieldCheck size={17}/><span><b>Credential safety:</b> keys typed here stay in page memory and are not sent to NEXORA or saved in browser storage. Export creates a local configuration file. For live server-side connections, credentials must be added to a secure server secret store; this beta does not yet have per-user encrypted secret storage. Source selection is currently saved/exported as a configuration manifest and is not yet enforced by a central runtime adapter scheduler.</span></div>
+    <div className="integration-security-note"><ShieldCheck size={17}/><span><b>Credential safety:</b> keys typed here stay in page memory and are not sent to NEXORA or saved in browser storage. Export creates a local configuration file. For live server-side connections, credentials must be added to a secure server secret store; this beta does not yet have per-user encrypted secret storage. Saved source selections are sent with supported Market, DeFi, Discover and Research requests and enforced by their request-level adapter allowlists. Sources outside these implemented runtime paths remain selection/export metadata only; authenticated workspace-wide scheduling is not yet configured.</span></div>
     {notice && <div className="integration-notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
     {error && <p className="source-health-error" role="alert">{error}</p>}
 
