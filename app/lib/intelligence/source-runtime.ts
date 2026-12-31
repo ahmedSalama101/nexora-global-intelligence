@@ -7,7 +7,9 @@ export const MARKET_VENUE_ADAPTERS = [
   { sourceId: "dexscreener", adapterId: "dexscreener", family: "onchain-market-dexscreener" },
   { sourceId: "okx", adapterId: "okx", family: "exchange-okx" },
   { sourceId: "bybit", adapterId: "bybit", family: "exchange-bybit" },
-  { sourceId: "bitstamp", adapterId: "bitstamp", family: "exchange-bitstamp" }
+  { sourceId: "bitstamp", adapterId: "bitstamp", family: "exchange-bitstamp" },
+  { sourceId: "kucoin", adapterId: "kucoin", family: "exchange-kucoin" },
+  { sourceId: "gateio", adapterId: "gateio", family: "exchange-gateio" }
 ] as const satisfies readonly { sourceId: MarketVenueId; adapterId: string; family: string }[];
 
 export type SourceSelectionResult = {
