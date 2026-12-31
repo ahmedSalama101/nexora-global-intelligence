@@ -462,3 +462,26 @@ tbody tr:hover { background: rgba(255,255,255,.018); }
   .venue-time { grid-column: 1 / -1; }
   .venue-error { grid-column: 1 / -1; }
 }
+
+
+.defi-panel { margin-top: 18px; padding: 20px; }
+.defi-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0; flex-wrap: wrap; }
+.defi-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid rgba(157,169,197,.14); border-radius: 8px; background: rgba(7,11,20,.55); }
+.defi-tabs button { border: 0; border-radius: 5px; padding: 8px 13px; background: transparent; color: #8992a8; font: 600 10px 'Manrope'; cursor: pointer; }
+.defi-tabs button.active { color: #e6e9f3; background: rgba(167,139,250,.16); }
+.defi-controls .market-query { margin: 0; }
+.defi-controls .market-query input { min-width: min(260px, 52vw); }
+.defi-result-meta { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0; color: #8992a8; font-size: 9px; }
+.defi-results .table-wrap { overflow-x: auto; }
+.defi-results table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.defi-results th { padding: 10px 8px; color: #77819a; text-align: left; font: 600 8px 'Manrope'; letter-spacing: .08em; border-bottom: 1px solid rgba(157,169,197,.13); }
+.defi-results td { padding: 11px 8px; color: #c4cad8; font-size: 10px; border-bottom: 1px solid rgba(157,169,197,.08); }
+.defi-results td b { color: #eef0f7; font-weight: 600; }
+.defi-muted { color: #77819a; font-size: 9px; }
+@media (max-width: 620px) {
+  .defi-panel { padding: 14px; }
+  .defi-controls { align-items: stretch; }
+  .defi-controls .market-query { width: 100%; }
+  .defi-controls .market-query input { min-width: 0; flex: 1; }
+  .defi-result-meta { flex-direction: column; }
+}
