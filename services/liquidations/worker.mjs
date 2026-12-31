@@ -30,11 +30,11 @@ async function persist(events) {
   for (const item of events) {
     await pool.query(
       `INSERT INTO market_liquidation_events
-        (source_id,event_key,symbol,instrument,liquidation_side,order_side,quantity,quantity_unit,price,notional_usd,event_at,source_url,raw_payload)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb)
+        (source_id,event_key,symbol,instrument,liquidation_side,order_side,quantity,quantity_unit,price,price_type,notional_usd,event_at,source_url,raw_payload)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::jsonb)
        ON CONFLICT (source_id,event_key) DO NOTHING`,
       [item.sourceId,item.eventKey,item.symbol,item.instrument,item.liquidationSide,item.orderSide,
-       item.quantity,item.quantityUnit,item.price,item.notionalUsd,item.eventAt,item.sourceUrl,JSON.stringify(item.rawPayload)]
+       item.quantity,item.quantityUnit,item.price,item.priceType,item.notionalUsd,item.eventAt,item.sourceUrl,JSON.stringify(item.rawPayload)]
     );
   }
 }
