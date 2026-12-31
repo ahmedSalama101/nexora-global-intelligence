@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Clock3, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import type { MarketVenueResult } from "@/app/lib/intelligence/exchange-markets";
 import { formatMarketMoney } from "@/app/lib/intelligence/format";
+import { normalizeAssetTicker } from "@/app/lib/intelligence/market-symbol";
 import TradingViewChart from "@/app/components/TradingViewChart";
 
 interface MarketResponse {
@@ -34,15 +35,12 @@ export default function MarketVenueWorkspace() {
 
   async function loadMarket(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const normalized = symbol.trim().toUpperCase();
-    if (!/^[A-Z0-9]{2,15}$/.test(normalized)) {
-      setError("Enter a valid asset ticker using 2–15 letters or numbers.");
+    const validation = normalizeAssetTicker(symbol);
+    if (!validation.symbol) {
+      setError(validation.error ?? "Enter a valid asset ticker.");
       return;
     }
-    if (normalized.length >= 5 && /(?:USDT|USDC|USD)$/.test(normalized)) {
-      setError("Enter the asset ticker only (for example BTC), not a trading pair such as BTCUSDT.");
-      return;
-    }
+    const normalized = validation.symbol;
     setChartSymbol(normalized);
     setLoading(true);
     setError("");
