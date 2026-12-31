@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:correlation": "node --experimental-strip-types --test tests/evidence-correlation.test.mjs",
     "test:evidence-correlation": "node scripts/test-evidence-correlation.mjs"
   },
   "dependencies": {
