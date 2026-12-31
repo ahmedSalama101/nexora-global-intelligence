@@ -575,3 +575,8 @@ Migration `db/migrations/0002_workspace_source_integrations.sql` adds:
 - The encryption key belongs in a server-side secret manager as `NEXORA_CREDENTIAL_ENCRYPTION_KEY`, never in PostgreSQL, source control, or browser storage.
 
 This is a database schema foundation, not a live secret vault. The beta still has no configured production database, authentication provider, encryption key, or server-side credential repository. The API must not accept or return credentials until those dependencies and the authenticated transaction boundary are implemented. CI applies the migration and runs the tenant/RLS smoke test against PostgreSQL 16.
+
+
+## Executable market adapter update
+
+DEX Screener now has a read-only market adapter using its documented public pair-search API. The adapter validates the requested base ticker, requires a positive USD price, chooses the highest-liquidity matching pair, and preserves the returned pair URL. It is an aggregator-family observation (onchain-market-dexscreener), not an exchange-native source or independent corroboration by default. Rate limits, commercial reuse terms and upstream lineage remain subject to review.
