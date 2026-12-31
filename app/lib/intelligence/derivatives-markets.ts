@@ -69,10 +69,10 @@ function normalizeDerivativesSymbol(input: string): string {
   return symbol;
 }
 
-export function parseBinanceDerivatives(payload: { premium?: unknown; interest?: unknown; funding?: unknown }, symbol: string, observedAt: string): DerivativesVenueResult {
+export function parseBinanceDerivatives(payload: { premium?: unknown; interest?: unknown; funding?: unknown; fundingInfo?: unknown }, symbol: string, observedAt: string): DerivativesVenueResult {
   const premium = record(payload.premium);
   const interest = record(payload.interest);
-  const funding = Array.isArray(payload.funding) ? record(payload.funding[0]) : record(payload.funding);
+  const funding = Array.isArray(payload.funding) ? record(payload.funding[0]) : record(payload.funding);\n  const fundingInfo = Array.isArray(payload.fundingInfo) ? (payload.fundingInfo as unknown[]).map(record).find(item => item?.symbol === `${symbol}USDT`) : null;
   const instrument = `${symbol}USDT`;
   if (!premium || premium.symbol !== instrument || !interest || interest.symbol !== instrument || !funding) {
     return error("binance-derivatives", "Binance USD-M Futures", new DerivativesRequestError("Binance returned no exact USD-M perpetual instrument."));
@@ -86,7 +86,7 @@ export function parseBinanceDerivatives(payload: { premium?: unknown; interest?:
   return ok({
     sourceId: "binance-derivatives", sourceName: "Binance USD-M Futures", sourceFamily: "exchange-binance-derivatives",
     instrument, contractType: "USDT_PERPETUAL", quoteCurrency: "USDT",
-    fundingRate, fundingIntervalHours: 8, nextFundingAt: iso(premium.nextFundingTime),
+    fundingRate, fundingIntervalHours: numeric(fundingInfo?.fundingIntervalHours) ?? 8, nextFundingAt: iso(premium.nextFundingTime),
     openInterestRaw, openInterestUnit: openInterestRaw === null ? null : "BASE_ASSET", openInterestUsd,
     markPrice, indexPrice, providerUpdatedAt: iso(premium.time), observedAt
   });
@@ -103,7 +103,7 @@ export function parseBybitDerivatives(payload: { ticker?: unknown; interest?: un
   const fundingResult = record(fundingRoot?.result);
   const fundingItem = Array.isArray(fundingResult?.list) ? record(fundingResult.list[0]) : null;
   const instrument = `${symbol}USDT`;
-  if (tickerRoot?.retCode !== 0 || tickerResult?.category !== "linear" || ticker?.symbol !== instrument || interestRoot?.retCode !== 0 || interestItem?.symbol !== instrument) {
+  if (tickerRoot?.retCode !== 0 || tickerResult?.category !== "linear" || ticker?.symbol !== instrument || interestRoot?.retCode !== 0 || interestResult?.symbol !== instrument) {
     return error("bybit-derivatives", "Bybit USDT Perpetual", new DerivativesRequestError("Bybit returned no exact linear perpetual instrument."));
   }
   const markPrice = numeric(ticker.markPrice);
@@ -152,12 +152,12 @@ export function parseOkxDerivatives(payload: { ticker?: unknown; interest?: unkn
 async function binance(symbol: string, observedAt: string): Promise<DerivativesVenueResult> {
   const pair = `${symbol}USDT`;
   try {
-    const [premium, interest, funding] = await Promise.all([
+    const [premium, interest, funding, fundingInfo] = await Promise.all([
       json(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${pair}`),
       json(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${pair}`),
-      json(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${pair}&limit=1`)
+      json(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${pair}&limit=1`),\n      json("https://fapi.binance.com/fapi/v1/fundingInfo")
     ]);
-    return parseBinanceDerivatives({ premium, interest, funding }, symbol, observedAt);
+    return parseBinanceDerivatives({ premium, interest, funding, fundingInfo }, symbol, observedAt);
   } catch (cause) { return error("binance-derivatives", "Binance USD-M Futures", cause); }
 }
 async function bybit(symbol: string, observedAt: string): Promise<DerivativesVenueResult> {
