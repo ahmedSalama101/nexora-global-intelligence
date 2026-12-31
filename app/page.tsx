@@ -36,7 +36,7 @@ const market = [
 
 const events = [
   { type: "Research", title: "Research workspace is ready", detail: "Connect a source provider to begin evidence collection.", time: "System", tone: "violet" },
-  { type: "Coverage", title: "Market data is not connected", detail: "No live prices or OHLC series are being displayed.", time: "System", tone: "amber" },
+  { type: "Coverage", title: "Read-only market feeds are available", detail: "Cross-venue spot snapshots and DeFi protocol/chain TVL are available in the Market workspace.", time: "Live feeds", tone: "green" },
   { type: "Trust", title: "Evidence-first controls enabled", detail: "Unknown inputs remain unassessed, not zero-risk.", time: "System", tone: "green" }
 ];
 
@@ -109,7 +109,7 @@ export default function Home() {
       <div className="sidebar-bottom">
         <div className="usage-card"><div className="usage-head"><span>RESEARCH USAGE</span><span>0 / 5</span></div><div className="usage-track"><i/></div><small>Explorer plan · demo state</small></div>
         <button className="nav-item"><CircleHelp size={17}/><span>Help & documentation</span></button>
-        <div className="profile-row"><div className="profile-avatar">AS</div><div><b>Workspace owner</b><small>Local preview</small></div><MoreHorizontal size={17}/></div>
+        <div className="profile-row"><div className="profile-avatar">AS</div><div><b>Workspace owner</b><small>Public beta · guest workspace</small></div><MoreHorizontal size={17}/></div>
       </div>
     </aside>
 
@@ -119,7 +119,7 @@ export default function Home() {
         <div className="breadcrumbs"><span>Workspace</span><ChevronRight size={14}/><b>{active}</b></div>
         <div className="top-actions">
           <label className="global-search"><Search size={16}/><input aria-label="Search navigation" placeholder="Search workspace..." value={query} onChange={e => setQuery(e.target.value)}/><kbd><Command size={10}/> K</kbd></label>
-          <span className="environment-pill"><i/> PREVIEW</span>
+          <span className="environment-pill"><i/> PUBLIC BETA</span>
           <button className="icon-button notification-button" aria-label="Notifications" onClick={() => setNotice("No notifications yet.")}><Bell size={17}/><i/></button>
           <div className="top-avatar">AS</div>
         </div>
@@ -133,7 +133,7 @@ export default function Home() {
 
         {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
 
-        <div className="system-banner"><div className="banner-icon"><LockKeyhole size={17}/></div><div><b>Preview environment · Read-only market feeds available</b><span>Cross-venue spot snapshots are available; broader research, on-chain verification, and risk assessments remain in development.</span></div><span className="banner-state">DATA SAFE MODE</span></div>
+        <div className="system-banner"><div className="banner-icon"><LockKeyhole size={17}/></div><div><b>Public beta · Live read-only data feeds</b><span>Exchange spot snapshots and DeFiLlama TVL are available. Full multi-source research, persistent workspaces, and independent risk assessments remain in development.</span></div><span className="banner-state">DATA SAFE MODE</span></div>
 
         {active === "Discover" || active === "Research" ? <DiscoverWorkspace mode={active} /> : active === "Market" ? <><MarketVenueWorkspace /><DefiTvlWorkspace /></> : <>
         <section className="hero-grid">
@@ -161,9 +161,9 @@ export default function Home() {
 
         <section className="content-grid">
           <article className="panel market-panel">
-            <div className="panel-header"><div><div className="panel-kicker">MARKET CONTEXT</div><h2>Market watch</h2><p>Reference assets · provider connection required</p></div><button className="text-action" onClick={() => setActive("Market")}>Open market <ArrowRight size={14}/></button></div>
+            <div className="panel-header"><div><div className="panel-kicker">MARKET CONTEXT</div><h2>Market watch</h2><p>Reference assets · live venue data in Market workspace</p></div><button className="text-action" onClick={() => setActive("Market")}>Open market <ArrowRight size={14}/></button></div>
             <div className="table-wrap"><table><thead><tr><th>ASSET</th><th>PRICE</th><th>24H</th><th>MARKET CAP</th><th>CHART</th><th/></tr></thead><tbody>{market.map(asset => <tr key={asset.symbol}><td><div className="asset-cell"><div className="asset-symbol">{asset.symbol.slice(0,1)}</div><div><b>{asset.name}</b><small>{asset.symbol}</small></div></div></td><td className="number-cell">{asset.price}</td><td className="number-cell muted-cell">{asset.change}</td><td className="muted-cell">{asset.cap}</td><td><span className="muted-cell">Unavailable</span></td><td><button className={`row-save ${saved.includes(asset.symbol) ? "saved" : ""}`} aria-label={`Save ${asset.symbol} to watchlist`} onClick={() => setSaved(s => s.includes(asset.symbol) ? s.filter(x => x !== asset.symbol) : [...s, asset.symbol])}><Bookmark size={15} fill={saved.includes(asset.symbol) ? "currentColor" : "none"}/></button></td></tr>)}</tbody></table></div>
-            <div className="panel-footer"><span>Prices hidden until a verified provider is connected.</span><button onClick={() => setActive("Watchlists")}>View watchlists <ArrowRight size={13}/></button></div>
+            <div className="panel-footer"><span>Open the Market workspace for live venue-specific prices and DeFi TVL.</span><button onClick={() => setActive("Watchlists")}>View watchlists <ArrowRight size={13}/></button></div>
           </article>
           <article className="panel activity-panel">
             <div className="panel-header"><div><div className="panel-kicker">SYSTEM ACTIVITY</div><h2>Intelligence feed</h2><p>Platform and evidence status</p></div><button className="icon-button" aria-label="Activity options"><MoreHorizontal size={18}/></button></div>
