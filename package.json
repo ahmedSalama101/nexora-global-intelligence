@@ -11,13 +11,18 @@
     "test:market-format": "node scripts/test-market-format.mjs",
     "test:market-symbol": "node scripts/test-market-symbol.mjs",
     "test:source-health": "node scripts/test-source-health.mjs",
-    "test:source-runtime": "node scripts/test-source-runtime.mjs",\n    "test:derivatives": "node scripts/test-derivatives.mjs"
+    "test:source-runtime": "node scripts/test-source-runtime.mjs",
+    "test:derivatives": "node scripts/test-derivatives.mjs",
+    "liquidations:worker": "node services/liquidations/worker.mjs",
+    "test:liquidations": "node scripts/test-liquidations.mjs",
+    "db:migrate:liquidations": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/migrations/0003_market_liquidation_events.sql"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "next": "^15.1.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "pg": "^8.13.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
@@ -25,7 +30,8 @@
     "@types/react-dom": "^19.0.2",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.4",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "@types/pg": "^8.11.10"
   },
   "overrides": {
     "next": {
