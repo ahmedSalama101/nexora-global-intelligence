@@ -536,3 +536,16 @@ The unified endpoint is `GET /api/market/venues?symbol=BTC`. Each venue is queri
 - **Evidence and AI boundary:** TradingView widget content is not scraped, parsed, persisted, correlated, used for AI training or synthesis, used for risk scoring, or treated as independent corroboration. NEXORA's exchange adapters remain the machine-readable market-data sources.
 - **Commercial boundary:** the integration retains TradingView branding and is marked LICENSE_REVIEW_REQUIRED / RESTRICTED; commercial launch requires a review of current widget terms and applicable exchange data restrictions.
 
+
+
+## Runtime source health probe
+
+Use `GET /api/sources/health` to run read-only probes against the implemented API adapters:
+
+- Binance Spot, Coinbase Exchange, Kraken, and DefiLlama are probed without credentials.
+- CoinGecko is probed only when `COINGECKO_DEMO_API_KEY` is configured; otherwise it reports `NOT_CHECKED`.
+- TradingView is intentionally excluded because its widget is a human-facing display integration, not a machine-readable data API.
+- Results include a per-source state, response latency, HTTP status, check time, and a compact reason.
+- States are `HEALTHY`, `DEGRADED`, `UNAVAILABLE`, and `NOT_CHECKED`. Slow responses, rate limits, and invalid response shapes are not reported as healthy.
+
+This endpoint returns an ephemeral runtime snapshot. It does not write to the source catalogue, persist uptime history, establish an SLA, or prove full dataset correctness. A probe checks one representative endpoint and schema only. The response is briefly edge-cacheable to reduce repeated upstream requests.
