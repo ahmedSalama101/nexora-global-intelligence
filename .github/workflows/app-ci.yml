@@ -7,6 +7,7 @@ on:
       - "app/**"
       - "scripts/**"
       - "tests/**"
+      - "scripts/**"
       - "db/**"
       - "package.json"
       - "tsconfig.json"
@@ -55,8 +56,8 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d nexora_test -v ON_ERROR_STOP=1 -f db/tests/0001_rls_smoke.sql
       - name: Install dependencies
         run: npm install
-      - name: Evidence correlation regression tests
-        run: npm run test:evidence-correlation
+      - name: Intelligence regression tests
+        run: npm run test:evidence-correlation && npm run test:market-format
       - name: Lint
         run: npm run lint
       - name: Build
