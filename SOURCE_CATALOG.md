@@ -10,8 +10,8 @@ This is the maintained source registry for NEXORA's crypto and cross-market inte
 
 ## Registry snapshot
 
-- Registered source records: **182**
-- Implemented adapter IDs: `coingecko`, `binance-spot`, `coinbase-exchange`, `kraken`, and `defillama`. CoinGecko requires its server-side API key; the three exchange market endpoints and documented DeFiLlama TVL endpoints are public. Runtime health is request-specific and is not automatically persisted into the catalogue.
+- Registered source records: **184**
+- Implemented adapter IDs include `coingecko`, nine Spot/DEX market adapters, `defillama`, and three isolated derivatives adapters (`binance-derivatives`, `bybit-derivatives`, `okx-derivatives`). CoinGecko requires its server-side API key; public endpoints remain subject to provider limits and terms. Runtime health is request-specific and is not automatically persisted into the catalogue.
 - Duplicate IDs detected: **0** (none)
 - Every record has a canonical URL, source family, domain coverage, access state, integration state, health state, and commercial-use/attribution metadata.
 
@@ -599,3 +599,12 @@ The three exchange adapters are available in the Settings defaults, Market reque
 Two additional public exchange adapters are available for Spot market observations. KuCoin uses its public all-tickers snapshot and selects the exact BASE-USDT pair; Gate.io uses its public /spot/tickers endpoint with an exact BASE_USDT filter. Both retain source-family provenance and map 24-hour base/quote volume, high/low and percentage change only where the provider supplies those fields. KuCoin's changeRate is converted from a fraction to percent; Gate.io's change_percentage is already percent. The adapters never infer missing quote volume or provider timestamps.
 
 Both sources are selectable in Settings and the Market request runtime, and are covered by live read-only health probes plus deterministic parser tests. KuCoin's all-tickers endpoint returns a provider snapshot and has its own published rate-limit weight; requests should be cached and rate-limited before increasing polling frequency. Review current provider API terms and regional availability before commercial use.
+
+
+## Derivatives adapters
+
+The registry includes executable public REST adapters for Binance USD-M Futures (`binance-derivatives`), Bybit USDT linear perpetuals (`bybit-derivatives`), and OKX USDT swaps (`okx-derivatives`). These are separate source identities from the Spot adapters. The Market workspace exposes funding rate, open interest, mark price, index price and next funding time while preserving instrument and provider provenance.
+
+Raw open interest is not a common unit across venues: Binance/Bybit linear quantities are labeled base-asset units; OKX reports contract counts and a separate provider USD notional. Funding intervals remain provider-defined unless explicitly supplied by the provider contract. No cross-contract OI comparison is made by treating raw units as interchangeable.
+
+Liquidation events are not currently ingested. They require provider-specific public WebSocket streams and a durable event pipeline; the current UI explicitly reports that the feed is not connected. The three REST endpoints are covered by ephemeral health probes and deterministic parser/source-selection tests. Catalogue integration status means an adapter is implemented, not that every endpoint is currently healthy or that commercial redistribution is licensed.
