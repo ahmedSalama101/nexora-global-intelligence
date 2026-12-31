@@ -31,3 +31,16 @@ COMMENT ON TABLE market_liquidation_events IS
   'Public exchange liquidation feed observations. Values are provider-specific snapshots, not total market liquidations; raw provider units and provenance are preserved.';
 COMMENT ON COLUMN market_liquidation_events.notional_usd IS
   'Only populated when quantity is explicitly a base-asset quantity and can be multiplied by its provider price. Never infer USD notional from contract counts or unspecified provider sizes.';
+
+
+CREATE TABLE market_liquidation_collector_status (
+  source_id text PRIMARY KEY CHECK (source_id IN ('binance-derivatives','bybit-derivatives','okx-derivatives')),
+  state text NOT NULL CHECK (state IN ('CONNECTED','DISCONNECTED','ERROR')),
+  last_connected_at timestamptz,
+  last_message_at timestamptz,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  detail text
+);
+
+COMMENT ON TABLE market_liquidation_collector_status IS
+  'Operational status for the separate public liquidation collector. Absence of a row means collector state has not been reported.';
