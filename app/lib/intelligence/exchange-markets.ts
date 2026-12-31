@@ -1,4 +1,4 @@
-export type MarketVenueId = "binance-spot" | "coinbase-exchange" | "kraken" | "dexscreener" | "okx" | "bybit" | "bitstamp";
+export type MarketVenueId = "binance-spot" | "coinbase-exchange" | "kraken" | "dexscreener" | "okx" | "bybit" | "bitstamp" | "kucoin" | "gateio";
 
 export interface MarketVenueObservation {
   sourceId: MarketVenueId;
@@ -228,6 +228,63 @@ async function bybit(symbol: string, observedAt: string): Promise<MarketVenueRes
   } catch (error) { return failed("bybit", "Bybit", error); }
 }
 
+
+interface KucoinTicker {
+  symbol?: string; last?: string; changeRate?: string; high?: string; low?: string;
+  vol?: string; volValue?: string;
+}
+export function parseKucoinTicker(payload: unknown, symbol: string, observedAt: string): MarketVenueResult {
+  const root = payload as { code?: string; data?: { time?: number; ticker?: unknown } } | null;
+  const ticker = Array.isArray(root?.data?.ticker)
+    ? (root.data!.ticker as KucoinTicker[]).find(item => item.symbol === `${symbol}-USDT`)
+    : undefined;
+  const lastPrice = numberValue(ticker?.last);
+  if (root?.code !== "200000" || !ticker || lastPrice === null || lastPrice <= 0) {
+    return failed("kucoin", "KuCoin", new VenueRequestError("KuCoin returned no valid exact USDT spot ticker."));
+  }
+  const change = numberValue(ticker.changeRate);
+  return result("kucoin", "KuCoin", "https://www.kucoin.com/", "exchange-kucoin", symbol, ticker.symbol!, "USDT", {
+    lastPrice, volume24hBase: numberValue(ticker.vol), volume24hQuote: numberValue(ticker.volValue),
+    priceChange24hPct: change === null ? null : change * 100,
+    high24h: numberValue(ticker.high), low24h: numberValue(ticker.low),
+    providerUpdatedAt: updatedAt(numberValue(root.data?.time ?? null))
+  }, observedAt);
+}
+async function kucoin(symbol: string, observedAt: string): Promise<MarketVenueResult> {
+  try {
+    const payload = await getJson<unknown>("https://api.kucoin.com/api/v1/market/allTickers");
+    return parseKucoinTicker(payload, symbol, observedAt);
+  } catch (error) { return failed("kucoin", "KuCoin", error); }
+}
+
+interface GateTicker {
+  currency_pair?: string; last?: string; change_percentage?: string;
+  high_24h?: string; low_24h?: string; base_volume?: string; quote_volume?: string;
+}
+export function parseGateTicker(payload: unknown, symbol: string, observedAt: string): MarketVenueResult {
+  const pair = `${symbol}_USDT`;
+  const ticker = Array.isArray(payload)
+    ? (payload as GateTicker[]).find(item => item.currency_pair === pair)
+    : undefined;
+  const lastPrice = numberValue(ticker?.last);
+  if (!ticker || lastPrice === null || lastPrice <= 0) {
+    return failed("gateio", "Gate.io", new VenueRequestError("Gate.io returned no valid exact USDT spot ticker."));
+  }
+  return result("gateio", "Gate.io", "https://www.gate.com/", "exchange-gateio", symbol, pair, "USDT", {
+    lastPrice, volume24hBase: numberValue(ticker.base_volume), volume24hQuote: numberValue(ticker.quote_volume),
+    priceChange24hPct: numberValue(ticker.change_percentage),
+    high24h: numberValue(ticker.high_24h), low24h: numberValue(ticker.low_24h),
+    providerUpdatedAt: null
+  }, observedAt);
+}
+async function gateio(symbol: string, observedAt: string): Promise<MarketVenueResult> {
+  try {
+    const pair = `${symbol}_USDT`;
+    const payload = await getJson<unknown>(`https://api.gateio.ws/api/v4/spot/tickers?currency_pair=${encodeURIComponent(pair)}`);
+    return parseGateTicker(payload, symbol, observedAt);
+  } catch (error) { return failed("gateio", "Gate.io", error); }
+}
+
 interface BitstampTicker {
   last?: string; open?: string; high?: string; low?: string; volume?: string; timestamp?: string;
 }
@@ -364,7 +421,9 @@ export async function getIndependentMarketSnapshot(symbolInput: string, enabledS
     dexscreener: dexScreener,
     okx,
     bybit,
-    bitstamp
+    bitstamp,
+    kucoin,
+    gateio
   };
   const venues = await Promise.all(selected.map(sourceId => adapters[sourceId](symbol, generatedAt)));
   return {
