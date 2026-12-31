@@ -44,3 +44,23 @@ assert.equal(stale.status, "STALE");
 
 assert.throws(() => correlateEvidence([evidence[0], evidence[0]], basePolicy), /unique/);
 console.log("Evidence correlation tests passed: duplicates, lineage, corroboration, conflicts, freshness, and ID validation.");
+
+const interpretationOnly = correlateEvidence([
+  evidence[0],
+  { ...evidence[1], id: "interpretation", sourceId: "model", sourceFamily: "model", kind: "INTERPRETATION", numericValue: 150, value: "150" },
+], basePolicy).claims[0];
+assert.equal(interpretationOnly.status, "SINGLE_FAMILY", "model interpretations must not count as corroboration");
+assert.equal(interpretationOnly.conflicts.length, 0, "interpretations must not create numeric conflicts");
+
+const unknownAncestor = correlateEvidence([
+  evidence[0],
+  { ...evidence[1], id: "derived", sourceId: "derived-aggregator", sourceFamily: "aggregator-family", upstreamSourceIds: ["not-in-this-batch"] },
+], basePolicy).claims[0];
+assert.equal(unknownAncestor.status, "SINGLE_FAMILY", "declared upstream lineage must conservatively block independence");
+assert.deepEqual(unknownAncestor.dependentSourceIds, ["derived-aggregator"]);
+
+const oneFamily = correlateEvidence([
+  evidence[0],
+  { ...evidence[1], id: "same-family", sourceId: "exchange-a-2", sourceFamily: "venue-a" },
+], basePolicy).claims[0];
+assert.equal(oneFamily.status, "SINGLE_FAMILY", "multiple endpoints in one source family are not independent");
