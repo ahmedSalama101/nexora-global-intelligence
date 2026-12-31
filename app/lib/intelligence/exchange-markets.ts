@@ -84,7 +84,7 @@ function result(
   symbol: string,
   pair: string,
   quoteCurrency: string,
-  values: Omit<MarketVenueObservation, "sourceId" | "sourceName" | "sourceUrl" | "sourceFamily" | "symbol" | "pair" | "quoteCurrency" | "observedAt">,
+  values: Omit<MarketVenueObservation, "sourceId" | "sourceName" | "sourceUrl" | "sourceFamily" | "sourceKind" | "symbol" | "pair" | "quoteCurrency" | "observedAt">,
   observedAt: string
 ): MarketVenueResult {
   return {
