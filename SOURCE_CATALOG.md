@@ -10,7 +10,7 @@ This is the maintained source registry for NEXORA's crypto and cross-market inte
 
 ## Registry snapshot
 
-- Registered source records: **184**
+- Registered source records: **185**
 - Implemented adapter IDs include `coingecko`, nine Spot/DEX market adapters, `defillama`, and three isolated derivatives adapters (`binance-derivatives`, `bybit-derivatives`, `okx-derivatives`). CoinGecko requires its server-side API key; public endpoints remain subject to provider limits and terms. Runtime health is request-specific and is not automatically persisted into the catalogue.
 - Duplicate IDs detected: **0** (none)
 - Every record has a canonical URL, source family, domain coverage, access state, integration state, health state, and commercial-use/attribution metadata.
