@@ -12,7 +12,7 @@ type Observation = {
 type ResponseData = {
   symbol: string; generatedAt: string; successfulSources: number; totalSources: number;
   venues: { sourceId: string; sourceName: string; status: "OK" | "ERROR"; observation: Observation | null; error: string | null }[];
-  liquidationFeed: { status: string; events: unknown[]; limitation: string };
+  liquidationFeed: { status: string; events: { id: string; sourceId: string; instrument: string; liquidationSide: "LONG" | "SHORT" | "UNKNOWN"; quantity: number; quantityUnit: string; price: number; notionalUsd: number | null; eventAt: string }[]; latestEventAt: string | null; limitation: string };
   limitations: string[];
   error?: { message?: string };
 };
@@ -66,7 +66,7 @@ export default function DerivativesWorkspace() {
     {data && <>
       <div className="market-summary-grid">
         <article className="panel market-summary-card"><small>LIVE SOURCE COVERAGE</small><b>{data.successfulSources} <span>/ {data.totalSources}</span></b><p>Valid provider responses</p></article>
-        <article className="panel market-summary-card"><small>LIQUIDATION STREAM</small><b>Not connected</b><p>Requires exchange WebSocket ingestion</p></article>
+        <article className="panel market-summary-card"><small>STORED LIQUIDATION EVENTS</small><b>{data.liquidationFeed.events.length}</b><p>{data.liquidationFeed.status.replaceAll("_", " ").toLowerCase()} · last 24h</p></article>
         <article className="panel market-summary-card"><small>SNAPSHOT TIME</small><b>{time(data.generatedAt)}</b><p>Application retrieval timestamp</p></article>
       </div>
       <div className="venue-list">
@@ -83,7 +83,21 @@ export default function DerivativesWorkspace() {
           </article>;
         })}
       </div>
+      
       <div className="market-integrity-note"><ShieldCheck size={15}/><span>{data.liquidationFeed.limitation}</span></div>
+      <div className="liquidation-events">
+        <div className="panel-header"><div><div className="panel-kicker"><Activity size={13}/> LIQUIDATION TAPE</div><h3>Recent observed events</h3><p>Provider-specific public feed observations; not a total-market estimate.</p></div></div>
+        {data.liquidationFeed.events.length ? <div className="venue-list">
+          {data.liquidationFeed.events.slice(0, 20).map(event => <article className="venue-row liquidation-event-row" key={event.id}>
+            <div className="venue-identity"><span className="venue-mark">{event.liquidationSide === "LONG" ? "L" : event.liquidationSide === "SHORT" ? "S" : "?"}</span><div><b>{event.liquidationSide} liquidation</b><small>{event.sourceId.replace("-derivatives", "")} · {event.instrument}</small></div></div>
+            <div className="derivatives-metrics liquidation-event-metrics">
+              <div><small>SIZE</small><b>{compact(event.quantity)}</b><small>{event.quantityUnit.replaceAll("_", " ")}</small></div>
+              <div><small>PRICE</small><b>{money(event.price)}</b><small>{event.notionalUsd === null ? "Notional unavailable" : money(event.notionalUsd)}</small></div>
+              <div><small>EVENT TIME</small><b>{time(event.eventAt)}</b></div>
+            </div>
+          </article>)}
+        </div> : <div className="discover-empty"><div className="discover-empty-icon"><Activity size={22}/></div><b>No persisted liquidation events</b><span>Apply migration 0003 and run the separate worker. Empty data is not interpreted as zero liquidations.</span></div>}
+      </div>
       <ul className="derivatives-limitations">{data.limitations.map(item => <li key={item}>{item}</li>)}</ul>
     </>}
     {!data && !loading && !error && <div className="discover-empty"><div className="discover-empty-icon"><Activity size={22}/></div><b>No derivatives request yet</b><span>Fetch funding, open interest and mark/index snapshots from enabled perpetual-contract venues.</span></div>}
