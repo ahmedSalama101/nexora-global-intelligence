@@ -22,7 +22,8 @@ assert.deepEqual(unsupported.selected, []);
 assert.deepEqual(unsupported.rejected, ["tradingview", "okx", "not-a-source"]);
 
 assert.deepEqual(resolveMarketVenueSelection(["dexscreener", "DEXSCREENER"]), { selected: ["dexscreener"], rejected: [] });
-assert.deepEqual(resolveMarketVenueSelection(["okx", "bybit", "bitstamp"]), { selected: ["okx", "bybit", "bitstamp"], rejected: [] });\nassert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection(["okx", "bybit", "bitstamp"]), { selected: ["okx", "bybit", "bitstamp"], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(null).selected, defaults.selected);
 process.stdout.write("Source runtime selection tests passed.\\n");
 
