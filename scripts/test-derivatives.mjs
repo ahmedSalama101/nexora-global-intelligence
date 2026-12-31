@@ -40,4 +40,12 @@ assert.equal(okx.observation?.openInterestUsd, 5005000000);
 assert.equal(okx.observation?.indexPrice, 100000);
 assert.equal(parseOkxDerivatives({ ticker: { code: "0", data: [{ instId: "ETH-USDT-SWAP", markPx: "1" }] } }, "BTC", now).status, "ERROR");
 
+const runtimeSource = await readFile(new URL("../app/lib/intelligence/source-runtime.ts", import.meta.url), "utf8");
+const runtimeCompiled = ts.transpileModule(runtimeSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+const runtimeUrl = `data:text/javascript;base64,${Buffer.from(runtimeCompiled).toString("base64")}`;
+const { resolveDerivativesSourceSelection, resolveMarketVenueSelection } = await import(runtimeUrl);
+assert.deepEqual(resolveDerivativesSourceSelection(), { selected: ["binance-derivatives", "bybit-derivatives", "okx-derivatives"], rejected: [] });
+assert.deepEqual(resolveDerivativesSourceSelection(["okx-derivatives", "binance-spot", "okx-derivatives"]), { selected: ["okx-derivatives"], rejected: ["binance-spot"] });
+assert.deepEqual(resolveDerivativesSourceSelection([]), { selected: [], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection(["binance-derivatives"]), { selected: [], rejected: ["binance-derivatives"] });
 process.stdout.write("Derivatives adapter tests passed: exact instruments, funding, mark/index and explicit open-interest units.\n");
