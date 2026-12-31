@@ -11,17 +11,17 @@ const now = "2026-12-31T00:00:00.000Z";
 const binance = parseBinanceDerivatives({
   premium: { symbol: "BTCUSDT", markPrice: "100000", indexPrice: "99950", lastFundingRate: "0.0001", nextFundingTime: 1798675200000, time: 1798675000000 },
   interest: { symbol: "BTCUSDT", openInterest: "12000" },
-  funding: [{ symbol: "BTCUSDT", fundingRate: "0.0001", fundingTime: 1798671600000 }]
+  funding: [{ symbol: "BTCUSDT", fundingRate: "0.0001", fundingTime: 1798671600000 }],\n  fundingInfo: [{ symbol: "BTCUSDT", fundingIntervalHours: 4 }]
 }, "BTC", now);
 assert.equal(binance.status, "OK");
 assert.equal(binance.observation?.openInterestUnit, "BASE_ASSET");
 assert.equal(binance.observation?.openInterestUsd, 1200000000);
-assert.equal(binance.observation?.fundingRate, 0.0001);
+assert.equal(binance.observation?.fundingRate, 0.0001);\nassert.equal(binance.observation?.fundingIntervalHours, 4);
 assert.equal(parseBinanceDerivatives({ premium: { symbol: "ETHUSDT", markPrice: "1" }, interest: { symbol: "BTCUSDT" }, funding: [] }, "BTC", now).status, "ERROR");
 
 const bybit = parseBybitDerivatives({
   ticker: { retCode: 0, result: { category: "linear", list: [{ symbol: "BTCUSDT", markPrice: "100000", indexPrice: "99900", fundingRate: "0.0002", nextFundingTime: "1798675200000", updatedTime: "1798675000000" }] } },
-  interest: { retCode: 0, result: { list: [{ symbol: "BTCUSDT", openInterest: "11000" }] } },
+  interest: { retCode: 0, result: { symbol: "BTCUSDT", list: [{ openInterest: "11000" }] } },
   funding: { retCode: 0, result: { list: [{ symbol: "BTCUSDT", fundingRate: "0.0002" }] } }
 }, "BTC", now);
 assert.equal(bybit.status, "OK");
