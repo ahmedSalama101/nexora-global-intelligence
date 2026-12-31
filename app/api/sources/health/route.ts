@@ -153,6 +153,27 @@ export async function GET() {
         typeof item.last === "string" && Number.isFinite(Number(item.last)))
     ),
     probeJson(
+    probeJson(
+      "binance-derivatives", "Binance USD-M Futures",
+      "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
+      payload => isRecord(payload) && payload.symbol === "BTCUSDT" &&
+        typeof payload.markPrice === "string" && Number.isFinite(Number(payload.markPrice))
+    ),
+    probeJson(
+      "bybit-derivatives", "Bybit USDT Perpetual",
+      "https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT",
+      payload => isRecord(payload) && payload.retCode === 0 && isRecord(payload.result) &&
+        Array.isArray(payload.result.list) && payload.result.list.some(item =>
+          isRecord(item) && item.symbol === "BTCUSDT" &&
+          typeof item.markPrice === "string" && Number.isFinite(Number(item.markPrice)))
+    ),
+    probeJson(
+      "okx-derivatives", "OKX USDT Swap",
+      "https://www.okx.com/api/v5/public/mark-price?instType=SWAP&instId=BTC-USDT-SWAP",
+      payload => isRecord(payload) && payload.code === "0" && Array.isArray(payload.data) &&
+        payload.data.some(item => isRecord(item) && item.instId === "BTC-USDT-SWAP" &&
+          typeof item.markPx === "string" && Number.isFinite(Number(item.markPx)))
+    ),
       "defillama", "DefiLlama",
       "https://api.llama.fi/v2/chains",
       payload => Array.isArray(payload) && payload.length > 0 &&
@@ -173,7 +194,7 @@ export async function GET() {
     summary,
     probes,
     limitations: [
-      "This endpoint performs read-only, live probes of eleven implemented API adapters; TradingView is display-only and is intentionally excluded.",
+      "This endpoint performs read-only, live probes of fourteen implemented API adapters; TradingView is display-only and is intentionally excluded.",
       "A successful probe validates only the sampled endpoint and response shape, not complete provider coverage or data correctness.",
       "Probe results are ephemeral and are not persisted; they do not represent historical uptime, SLA, or continuous monitoring.",
       "CoinGecko remains NOT_CHECKED until COINGECKO_DEMO_API_KEY is configured.",
