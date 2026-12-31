@@ -78,6 +78,18 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  if (selection.selected.length === 0) {
+    return NextResponse.json({
+      provider: null,
+      runtimeSelection: { selectedSourceIds: [], rejectedSourceIds: [] },
+      observedAt: new Date().toISOString(),
+      view,
+      totalMatching: 0,
+      results: [],
+      limitations: ["No DeFi sources are enabled for this request; no upstream provider was queried."]
+    });
+  }
+
   try {
     const observedAt = new Date().toISOString();
     if (view === "protocols") {
@@ -114,6 +126,7 @@ export async function GET(request: NextRequest) {
 
       return NextResponse.json({
         provider: "DefiLlama",
+        runtimeSelection: { selectedSourceIds: selection.selected, rejectedSourceIds: selection.rejected },
         sourceId: "defillama",
         sourceFamily: "defi-analytics-defillama",
         sourceUrl: "https://api.llama.fi/protocols",
@@ -147,6 +160,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       provider: "DefiLlama",
+      runtimeSelection: { selectedSourceIds: selection.selected, rejectedSourceIds: selection.rejected },
       sourceId: "defillama",
       sourceFamily: "defi-analytics-defillama",
       sourceUrl: "https://api.llama.fi/v2/chains",
