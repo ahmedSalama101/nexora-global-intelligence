@@ -155,7 +155,8 @@ async function binance(symbol: string, observedAt: string): Promise<DerivativesV
     const [premium, interest, funding, fundingInfo] = await Promise.all([
       json(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${pair}`),
       json(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${pair}`),
-      json(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${pair}&limit=1`),\n      json("https://fapi.binance.com/fapi/v1/fundingInfo")
+      json(`https://fapi.binance.com/fapi/v1/fundingRate?symbol=${pair}&limit=1`),
+      json("https://fapi.binance.com/fapi/v1/fundingInfo")
     ]);
     return parseBinanceDerivatives({ premium, interest, funding, fundingInfo }, symbol, observedAt);
   } catch (cause) { return error("binance-derivatives", "Binance USD-M Futures", cause); }
