@@ -580,3 +580,8 @@ This is a database schema foundation, not a live secret vault. The beta still ha
 ## Executable market adapter update
 
 DEX Screener now has a read-only market adapter using its documented public pair-search API. The adapter validates the requested base ticker, requires a positive USD price, chooses the highest-liquidity matching pair, and preserves the returned pair URL. It is an aggregator-family observation (onchain-market-dexscreener), not an exchange-native source or independent corroboration by default. Rate limits, commercial reuse terms and upstream lineage remain subject to review.
+
+
+## Runtime selection enforcement
+
+The browser-saved source selection is forwarded by the Market, DeFi, Discover and Research workspaces to their respective API routes. Those routes enforce domain-specific allowlists: Binance Spot, Coinbase Exchange, Kraken and DEX Screener for market observations; DefiLlama for DeFi TVL; CoinGecko for asset discovery and provider snapshots. TradingView remains a display-only widget and is rendered only when selected. An empty selection performs no upstream request for that route. Selection is still browser-local and is not an authenticated workspace policy; unsupported catalogue entries remain non-executable.
