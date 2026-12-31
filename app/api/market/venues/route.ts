@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getIndependentMarketSnapshot } from "@/app/lib/intelligence/exchange-markets";
 import { correlateEvidence } from "@/app/lib/intelligence/evidence-correlation";
 import { normalizeAssetTicker } from "@/app/lib/intelligence/market-symbol";
+import { resolveMarketVenueSelection } from "@/app/lib/intelligence/source-runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,8 +16,16 @@ export async function GET(request: NextRequest) {
     }, { status: 400 });
   }
   const symbol = validation.symbol;
+  const rawSources = request.nextUrl.searchParams.get("sources");
+  const selection = resolveMarketVenueSelection(rawSources === null ? null : rawSources.split(","));
+  if (selection.rejected.length > 0) {
+    return NextResponse.json({
+      error: { code: "UNSUPPORTED_SOURCE_SELECTION", message: "One or more requested sources do not have an executable market adapter.", sourceIds: selection.rejected }
+    }, { status: 400 });
+  }
 
-  const snapshot = await getIndependentMarketSnapshot(symbol);
+  const snapshot = await getIndependentMarketSnapshot(symbol, selection.selected);
+  const runtimeSelection = { selectedSourceIds: selection.selected, rejectedSourceIds: selection.rejected };
   const observations = snapshot.venues.flatMap(({ observation }) => {
     if (!observation) return [];
     const item = observation;
@@ -44,7 +53,7 @@ export async function GET(request: NextRequest) {
     numericConflictAbsolute: 0.000001,
   });
 
-  const response = { ...snapshot, evidenceCorrelation: correlation };
+  const response = { ...snapshot, runtimeSelection, evidenceCorrelation: correlation };
   if (snapshot.successfulSources === 0) {
     return NextResponse.json({
       ...response,
