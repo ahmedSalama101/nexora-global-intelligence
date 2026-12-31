@@ -210,7 +210,7 @@ export async function getIndependentMarketSnapshot(symbolInput: string, enabledS
 }> {
   const symbol = symbolInput.trim().toUpperCase();
   const generatedAt = new Date().toISOString();
-  const selected = enabledSourceIds ?? ["binance-spot", "coinbase-exchange", "kraken"];
+  const selected: readonly MarketVenueId[] = enabledSourceIds ?? ["binance-spot", "coinbase-exchange", "kraken"];
   const adapters: Record<MarketVenueId, (asset: string, at: string) => Promise<MarketVenueResult>> = {
     "binance-spot": binance,
     "coinbase-exchange": coinbase,
