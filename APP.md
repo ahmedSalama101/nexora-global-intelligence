@@ -239,3 +239,13 @@ Coverage limitations are material: Binance's all-market force-order stream emits
 
 
 Each stored liquidation event includes a `price_type`: Binance USD-M uses the provider's average execution price field; Bybit and OKX expose bankruptcy-price fields. The UI labels these as reference prices rather than presenting them as the same economic measure. Liquidated position side is normalized separately from the exchange order side.
+
+
+Container deployment option:
+
+```bash
+docker build -f services/liquidations/Dockerfile -t nexora-liquidations .
+docker run --restart unless-stopped --env-file .env.local nexora-liquidations
+```
+
+The worker container needs the same trusted PostgreSQL connection string as the API. Do not deploy it as a serverless function; it is a persistent process. The Dockerfile is a packaging option only and has not been deployed or started against a production database.
