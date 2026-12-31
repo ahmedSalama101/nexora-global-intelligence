@@ -18,7 +18,7 @@ export interface RuntimeProbeResult {
  * callers must not confuse a single request with historical uptime.
  */
 export function classifySourceProbe(input: RuntimeProbeInput): RuntimeProbeResult {
-  if (!input.configured) {
+  if (input.configured === false) {
     return { state: "NOT_CHECKED", reason: "Required credentials are not configured." };
   }
   if (!Number.isFinite(input.latencyMs) || input.latencyMs < 0) {
