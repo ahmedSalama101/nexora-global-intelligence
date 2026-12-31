@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
   });
 
   const response = { ...snapshot, runtimeSelection, evidenceCorrelation: correlation };
-  if (snapshot.successfulSources === 0) {
+  if (selection.selected.length > 0 && snapshot.successfulSources === 0) {
     return NextResponse.json({
       ...response,
       error: { code: "ALL_VENUES_UNAVAILABLE", message: "No exchange returned a valid market observation." }
