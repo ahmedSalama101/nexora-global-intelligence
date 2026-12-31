@@ -1,4 +1,4 @@
-export type MarketVenueId = "binance-spot" | "coinbase-exchange" | "kraken" | "dexscreener";
+export type MarketVenueId = "binance-spot" | "coinbase-exchange" | "kraken" | "dexscreener" | "okx" | "bybit" | "bitstamp";
 
 export interface MarketVenueObservation {
   sourceId: MarketVenueId;
@@ -173,6 +173,88 @@ async function dexScreener(symbol: string, observedAt: string): Promise<MarketVe
   }
 }
 
+
+interface OkxTicker {
+  instId?: string; last?: string; open24h?: string; high24h?: string; low24h?: string;
+  vol24h?: string; volCcy24h?: string; ts?: string;
+}
+export function parseOkxTicker(payload: unknown, symbol: string, observedAt: string): MarketVenueResult {
+  const data = (payload as { code?: string; data?: unknown } | null);
+  const ticker = Array.isArray(data?.data) ? data.data[0] as OkxTicker | undefined : undefined;
+  if (data?.code !== "0" || !ticker || ticker.instId !== `${symbol}-USDT`) {
+    return failed("okx", "OKX", new VenueRequestError("OKX returned no exact USDT spot instrument."));
+  }
+  const lastPrice = numberValue(ticker.last);
+  if (lastPrice === null || lastPrice <= 0) return failed("okx", "OKX", new VenueRequestError("OKX returned an invalid last price."));
+  const open = numberValue(ticker.open24h);
+  return result("okx", "OKX", "https://www.okx.com/", "exchange-okx", symbol, ticker.instId, "USDT", {
+    lastPrice, volume24hBase: numberValue(ticker.vol24h), volume24hQuote: numberValue(ticker.volCcy24h),
+    priceChange24hPct: open === null ? null : changePct(lastPrice, open),
+    high24h: numberValue(ticker.high24h), low24h: numberValue(ticker.low24h),
+    providerUpdatedAt: updatedAt(numberValue(ticker.ts))
+  }, observedAt);
+}
+async function okx(symbol: string, observedAt: string): Promise<MarketVenueResult> {
+  try {
+    const payload = await getJson<unknown>(`https://www.okx.com/api/v5/market/ticker?instId=${encodeURIComponent(`${symbol}-USDT`)}`);
+    return parseOkxTicker(payload, symbol, observedAt);
+  } catch (error) { return failed("okx", "OKX", error); }
+}
+
+interface BybitTicker {
+  symbol?: string; lastPrice?: string; prevPrice24h?: string; price24hPcnt?: string;
+  highPrice24h?: string; lowPrice24h?: string; volume24h?: string; turnover24h?: string;
+}
+export function parseBybitTicker(payload: unknown, symbol: string, observedAt: string): MarketVenueResult {
+  const data = payload as { retCode?: number; result?: { category?: string; list?: unknown } } | null;
+  const ticker = Array.isArray(data?.result?.list) ? data.result.list[0] as BybitTicker | undefined : undefined;
+  if (data?.retCode !== 0 || data?.result?.category !== "spot" || !ticker || ticker.symbol !== `${symbol}USDT`) {
+    return failed("bybit", "Bybit", new VenueRequestError("Bybit returned no exact USDT spot instrument."));
+  }
+  const lastPrice = numberValue(ticker.lastPrice);
+  if (lastPrice === null || lastPrice <= 0) return failed("bybit", "Bybit", new VenueRequestError("Bybit returned an invalid last price."));
+  const change = numberValue(ticker.price24hPcnt);
+  return result("bybit", "Bybit", "https://www.bybit.com/", "exchange-bybit", symbol, ticker.symbol, "USDT", {
+    lastPrice, volume24hBase: numberValue(ticker.volume24h), volume24hQuote: numberValue(ticker.turnover24h),
+    priceChange24hPct: change === null ? null : change * 100,
+    high24h: numberValue(ticker.highPrice24h), low24h: numberValue(ticker.lowPrice24h),
+    providerUpdatedAt: null
+  }, observedAt);
+}
+async function bybit(symbol: string, observedAt: string): Promise<MarketVenueResult> {
+  try {
+    const payload = await getJson<unknown>(`https://api.bybit.com/v5/market/tickers?category=spot&symbol=${encodeURIComponent(`${symbol}USDT`)}`);
+    return parseBybitTicker(payload, symbol, observedAt);
+  } catch (error) { return failed("bybit", "Bybit", error); }
+}
+
+interface BitstampTicker {
+  last?: string; open?: string; high?: string; low?: string; volume?: string; timestamp?: string;
+}
+export function parseBitstampTicker(payload: unknown, symbol: string, observedAt: string): MarketVenueResult {
+  const ticker = payload as BitstampTicker | null;
+  const lastPrice = numberValue(ticker?.last);
+  if (!ticker || lastPrice === null || lastPrice <= 0) {
+    return failed("bitstamp", "Bitstamp", new VenueRequestError("Bitstamp returned an invalid ticker payload."));
+  }
+  const pair = `${symbol.toLowerCase()}usd`;
+  const open = numberValue(ticker.open);
+  const timestamp = numberValue(ticker.timestamp);
+  return result("bitstamp", "Bitstamp", "https://www.bitstamp.net/", "exchange-bitstamp", symbol, `${symbol}/USD`, "USD", {
+    lastPrice, volume24hBase: numberValue(ticker.volume), volume24hQuote: null,
+    priceChange24hPct: open === null ? null : changePct(lastPrice, open),
+    high24h: numberValue(ticker.high), low24h: numberValue(ticker.low),
+    providerUpdatedAt: timestamp === null ? null : updatedAt(timestamp * 1000)
+  }, observedAt);
+}
+async function bitstamp(symbol: string, observedAt: string): Promise<MarketVenueResult> {
+  try {
+    const pair = `${symbol.toLowerCase()}usd`;
+    const payload = await getJson<unknown>(`https://www.bitstamp.net/api/v2/ticker/${encodeURIComponent(pair)}/`);
+    return parseBitstampTicker(payload, symbol, observedAt);
+  } catch (error) { return failed("bitstamp", "Bitstamp", error); }
+}
+
 async function binance(symbol: string, observedAt: string): Promise<MarketVenueResult> {
   const pair = `${symbol}USDT`;
   try {
@@ -274,11 +356,15 @@ export async function getIndependentMarketSnapshot(symbolInput: string, enabledS
 }> {
   const symbol = symbolInput.trim().toUpperCase();
   const generatedAt = new Date().toISOString();
-  const selected: readonly MarketVenueId[] = enabledSourceIds ?? ["binance-spot", "coinbase-exchange", "kraken"];
+  const selected: readonly MarketVenueId[] = enabledSourceIds ?? ["binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp"];
   const adapters: Record<MarketVenueId, (asset: string, at: string) => Promise<MarketVenueResult>> = {
     "binance-spot": binance,
     "coinbase-exchange": coinbase,
-    kraken
+    kraken,
+    dexscreener: dexScreener,
+    okx,
+    bybit,
+    bitstamp
   };
   const venues = await Promise.all(selected.map(sourceId => adapters[sourceId](symbol, generatedAt)));
   return {
