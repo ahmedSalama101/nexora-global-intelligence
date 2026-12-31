@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChartNoAxesCombined, ExternalLink } from "lucide-react";
+import { Activity, ExternalLink } from "lucide-react";
 
 interface TradingViewChartProps {
   symbol: string;
@@ -55,7 +55,7 @@ export default function TradingViewChart({ symbol }: TradingViewChartProps) {
     <section className="panel tradingview-panel">
       <div className="panel-header tradingview-heading">
         <div>
-          <div className="panel-kicker"><ChartNoAxesCombined size={13}/> TRADINGVIEW · DISPLAY-ONLY CHART</div>
+          <div className="panel-kicker"><Activity size={13}/> TRADINGVIEW · DISPLAY-ONLY CHART</div>
           <h2>Technical market chart</h2>
           <p>{tradingViewSymbol} · 1 hour · RSI and MACD</p>
         </div>
