@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import DiscoverWorkspace from "@/app/components/DiscoverWorkspace";
 import MarketVenueWorkspace from "@/app/components/MarketVenueWorkspace";
 import DefiTvlWorkspace from "@/app/components/DefiTvlWorkspace";
+import SourceHealthWorkspace from "@/app/components/SourceHealthWorkspace";
 import {
   Activity, ArrowRight, Bell, Bookmark,
   ChevronDown, ChevronRight, CircleHelp, Command, Compass, Download,
@@ -156,7 +157,7 @@ export default function Home() {
         <section className="score-grid">
           <ScoreCard title="Opportunity assessment" subtitle="Independent opportunity dimensions" icon={<Target size={18}/>} status="Not assessed"/>
           <ScoreCard title="Risk assessment" subtitle="Independent risk dimensions" icon={<ShieldAlert size={18}/>} status="Not assessed"/>
-          <article className="panel coverage-card"><div className="coverage-head"><span className="coverage-icon"><Globe2 size={17}/></span><span className="status-pill warning">Not connected</span></div><div className="coverage-label">SOURCE COVERAGE</div><div className="coverage-value">— <small>/ —</small></div><p>Provider coverage will appear after source configuration.</p><div className="coverage-link">Coverage diagnostics <ArrowRight size={14}/></div></article>
+          <SourceHealthWorkspace/>
         </section>
 
         <section className="content-grid">
