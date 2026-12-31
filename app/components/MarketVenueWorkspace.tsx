@@ -16,6 +16,19 @@ interface MarketResponse {
   error?: { message?: string; code?: string };
 }
 
+const SOURCE_SETTINGS_KEY = "nexora.source-settings.v1";
+function readEnabledSourceIds(): string[] {
+  const defaults = ["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "defillama"];
+  try {
+    const raw = window.localStorage.getItem(SOURCE_SETTINGS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as { enabled?: unknown };
+    return Array.isArray(parsed.enabled) ? parsed.enabled.filter((id): id is string => typeof id === "string") : defaults;
+  } catch {
+    return defaults;
+  }
+}
+
 function compact(value: number | null): string {
   if (value === null) return "Not reported";
   return new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(value);
@@ -45,11 +58,14 @@ export default function MarketVenueWorkspace() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch(`/api/market/venues?symbol=${encodeURIComponent(normalized)}`, { cache: "no-store" });
+      const enabledSources = readEnabledSourceIds();
+      const marketSources = enabledSources.filter(id => ["binance-spot", "coinbase-exchange", "kraken", "dexscreener"].includes(id));
+      const params = new URLSearchParams({ symbol: normalized, sources: marketSources.join(",") });
+      const response = await fetch(`/api/market/venues?${params.toString()}`, { cache: "no-store" });
       const payload = await response.json() as MarketResponse;
       if (!response.ok && !payload.venues) throw new Error(payload.error?.message ?? "Market snapshot failed.");
       setSnapshot(payload);
-      if (payload.successfulSources === 0) setError("All selected venues are currently unavailable for this pair.");
+      if (payload.successfulSources === 0) setError("No enabled market source returned a valid observation for this asset.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Market snapshot failed. Retry.");
       setSnapshot(null);
@@ -74,7 +90,7 @@ export default function MarketVenueWorkspace() {
       <form className="market-query" onSubmit={loadMarket}>
         <label htmlFor="market-symbol">ASSET TICKER</label>
         <input id="market-symbol" value={symbol} onChange={event => setSymbol(event.target.value.toUpperCase())} minLength={2} maxLength={15} aria-label="Asset ticker" />
-        <button className="button-primary" type="submit" disabled={loading}>{loading ? <LoaderCircle size={15} className="spin"/> : <RefreshCw size={15}/>} {loading ? "Fetching venues" : "Refresh market"}</button>
+        <button className="button-primary" type="submit" disabled={loading}>{loading ? <LoaderCircle size={15} className="spin"/> : <RefreshCw size={15}/>} {loading ? "Fetching sources" : "Refresh market"}</button>
       </form>
       <div className="market-source-note"><ShieldCheck size={14}/> Read-only public endpoints <span>·</span> No trading or wallet access <span>·</span> Partial venue failures are preserved</div>
     </div>
