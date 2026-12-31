@@ -165,7 +165,6 @@ export function correlateEvidence(
         sourceFamilies: [...new Set(group.map(item => item.sourceFamily))],
       }));
 
-    const representedSources = new Set(items.map(item => item.sourceId));
     const independentFamilies = new Set<string>();
     const dependentSourceIds = new Set<string>();
     // Interpretations and hypotheses can explain evidence, but must never count
