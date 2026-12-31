@@ -122,7 +122,7 @@ export default function SourceIntegrationsWorkspace() {
       sources: enabledSources.map(source => ({ id: source.id, name: source.name, accessState: source.accessState, integrationStatus: source.integrationStatus }))
     };
     const files = [
-      { name: "nexora-sources.env.example", body: `# NEXORA provider credentials. Add values in your server-side secret manager.\n# Do not commit this file or expose secrets to the browser.\n\n${envLines.join("\n\n")}\n` },
+      { name: "nexora-sources.env", body: `# NEXORA provider credentials. Add values in your server-side secret manager.\n# Do not commit this file or expose secrets to the browser.\n\n${envLines.join("\n\n")}\n` },
       { name: "nexora-sources.json", body: JSON.stringify(enabledConfig, null, 2) }
     ];
     for (const file of files) {
@@ -130,7 +130,7 @@ export default function SourceIntegrationsWorkspace() {
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url; anchor.download = file.name; anchor.click();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
     setNotice(`Configuration exported. ${missing.length} selected provider credential(s) are blank. Import the environment values into the server secret manager; the downloaded files do not activate adapters by themselves.`);
   }
@@ -182,7 +182,7 @@ export default function SourceIntegrationsWorkspace() {
       </div>
 
       <div className="integration-bulk-actions">
-        <button onClick={() => setEnabled(new Set(sources.filter(source => !["DISCONTINUED","TEMPORARILY_UNAVAILABLE"].includes(source.accessState)).map(source => source.id)))}>Select all available</button>
+        <button onClick={() => setEnabled(new Set(sources.filter(source => !["DISCONTINUED","TEMPORARILY_UNAVAILABLE"].includes(source.accessState)).map(source => source.id)))}>Select all listed</button>
         <button onClick={() => setEnabled(new Set())}>Clear all</button>
         <button onClick={() => setShowCredentialFields(value => !value)}>{showCredentialFields ? "Hide" : "Show"} credential fields <ChevronDown size={12}/></button>
         <button onClick={clearCredentials}>Clear entered keys</button>
