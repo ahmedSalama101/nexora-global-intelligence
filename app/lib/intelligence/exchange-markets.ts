@@ -1,4 +1,4 @@
-export type MarketVenueId = "binance-spot" | "coinbase-exchange" | "kraken";
+export type MarketVenueId = "binance-spot" | "coinbase-exchange" | "kraken" | "dexscreener";
 
 export interface MarketVenueObservation {
   sourceId: MarketVenueId;
@@ -107,6 +107,68 @@ function failed(sourceId: MarketVenueId, sourceName: string, error: unknown): Ma
     observation: null,
     error: error instanceof Error ? error.message : "Unknown exchange error."
   };
+}
+
+
+interface DexScreenerPair {
+  chainId?: string;
+  dexId?: string;
+  url?: string;
+  pairAddress?: string;
+  baseToken?: { symbol?: string; address?: string };
+  quoteToken?: { symbol?: string };
+  priceUsd?: string;
+  volume?: { h24?: number };
+  priceChange?: { h24?: number };
+  liquidity?: { usd?: number };
+}
+
+export function parseDexScreenerPairs(
+  payload: unknown,
+  symbol: string,
+  observedAt: string
+): MarketVenueResult {
+  const pairs = (payload as { pairs?: unknown } | null)?.pairs;
+  if (!Array.isArray(pairs)) return failed("dexscreener", "DEX Screener", new VenueRequestError("DEX Screener response did not contain a pairs array."));
+  const matching = (pairs as DexScreenerPair[])
+    .filter(pair => pair && pair.baseToken?.symbol?.toUpperCase() === symbol.toUpperCase())
+    .filter(pair => {
+      const price = numberValue(pair.priceUsd);
+      return price !== null && price > 0;
+    })
+    .sort((a, b) => (numberValue(b.liquidity?.usd) ?? 0) - (numberValue(a.liquidity?.usd) ?? 0));
+  const pair = matching[0];
+  if (!pair) return failed("dexscreener", "DEX Screener", new VenueRequestError("DEX Screener returned no liquid pair with the requested base-asset ticker."));
+  const lastPrice = requiredNumber(pair.priceUsd, "USD price");
+  const quoteSymbol = pair.quoteToken?.symbol?.toUpperCase() || "USD";
+  const sourceUrl = typeof pair.url === "string" && pair.url.startsWith("https://")
+    ? pair.url
+    : "https://dexscreener.com/";
+  return result(
+    "dexscreener", "DEX Screener", sourceUrl, "onchain-market-dexscreener",
+    symbol.toUpperCase(), `${symbol.toUpperCase()}/${quoteSymbol}`, "USD",
+    {
+      lastPrice,
+      volume24hBase: null,
+      volume24hQuote: numberValue(pair.volume?.h24),
+      priceChange24hPct: numberValue(pair.priceChange?.h24),
+      high24h: null,
+      low24h: null,
+      providerUpdatedAt: null
+    },
+    observedAt
+  );
+}
+
+async function dexScreener(symbol: string, observedAt: string): Promise<MarketVenueResult> {
+  try {
+    const payload = await getJson<unknown>(
+      `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(symbol)}`
+    );
+    return parseDexScreenerPairs(payload, symbol, observedAt);
+  } catch (error) {
+    return failed("dexscreener", "DEX Screener", error);
+  }
 }
 
 async function binance(symbol: string, observedAt: string): Promise<MarketVenueResult> {
