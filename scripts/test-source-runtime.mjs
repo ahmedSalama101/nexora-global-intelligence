@@ -10,19 +10,20 @@ const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString(
 const { resolveMarketVenueSelection, resolveDefiSourceSelection, resolveAssetSearchSourceSelection } = await import(moduleUrl);
 
 const defaults = resolveMarketVenueSelection();
-assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp"]);
+assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp", "kucoin", "gateio"]);
 assert.deepEqual(defaults.rejected, []);
 
 const partial = resolveMarketVenueSelection(["kraken", "binance-spot", "kraken"]);
 assert.deepEqual(partial.selected, ["kraken", "binance-spot"]);
 assert.deepEqual(partial.rejected, []);
 
-const unsupported = resolveMarketVenueSelection(["tradingview", "kucoin", "not-a-source", ""]);
+const unsupported = resolveMarketVenueSelection(["tradingview", "coinmarketcap", "not-a-source", ""]);
 assert.deepEqual(unsupported.selected, []);
-assert.deepEqual(unsupported.rejected, ["tradingview", "kucoin", "not-a-source"]);
+assert.deepEqual(unsupported.rejected, ["tradingview", "coinmarketcap", "not-a-source"]);
 
 assert.deepEqual(resolveMarketVenueSelection(["dexscreener", "DEXSCREENER"]), { selected: ["dexscreener"], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(["okx", "bybit", "bitstamp"]), { selected: ["okx", "bybit", "bitstamp"], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection(["kucoin", "gateio"]), { selected: ["kucoin", "gateio"], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(null).selected, defaults.selected);
 process.stdout.write("Source runtime selection tests passed.\\n");
@@ -40,7 +41,7 @@ const marketCompiled = ts.transpileModule(marketSource, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const marketModuleUrl = `data:text/javascript;base64,${Buffer.from(marketCompiled).toString("base64")}`;
-const { parseDexScreenerPairs, parseOkxTicker, parseBybitTicker, parseBitstampTicker } = await import(marketModuleUrl);
+const { parseDexScreenerPairs, parseOkxTicker, parseBybitTicker, parseBitstampTicker, parseKucoinTicker, parseGateTicker } = await import(marketModuleUrl);
 const dexResult = parseDexScreenerPairs({
   pairs: [
     { baseToken: { symbol: "ETH" }, quoteToken: { symbol: "USDC" }, priceUsd: "2500", volume: { h24: 120000 }, liquidity: { usd: 10000 }, priceChange: { h24: 2.5 }, url: "https://dexscreener.com/ethereum/pool-low" },
@@ -81,7 +82,22 @@ assert.equal(bitstampResult.status, "OK");
 assert.equal(bitstampResult.observation?.sourceId, "bitstamp");
 assert.equal(bitstampResult.observation?.volume24hBase, 12);
 assert.equal(bitstampResult.observation?.quoteCurrency, "USD");
+
 assert.equal(parseBitstampTicker({ error: "unknown pair" }, "BTC", "2026-12-31T00:00:00.000Z").status, "ERROR");
+
+const kucoinResult = parseKucoinTicker({ code: "200000", data: { time: 1798675200000, ticker: [{ symbol: "BTC-USDT", last: "100000", changeRate: "0.01", high: "101000", low: "98000", vol: "12", volValue: "1200000" }] } }, "BTC", "2026-12-31T00:00:00.000Z");
+assert.equal(kucoinResult.status, "OK");
+assert.equal(kucoinResult.observation?.sourceId, "kucoin");
+assert.equal(kucoinResult.observation?.priceChange24hPct, 1);
+assert.equal(kucoinResult.observation?.volume24hQuote, 1200000);
+assert.equal(parseKucoinTicker({ code: "200000", data: { ticker: [{ symbol: "ETH-USDT", last: "2000" }] } }, "BTC", "2026-12-31T00:00:00.000Z").status, "ERROR");
+
+const gateResult = parseGateTicker([{ currency_pair: "BTC_USDT", last: "100000", change_percentage: "1.2", high_24h: "101000", low_24h: "98000", base_volume: "12", quote_volume: "1200000" }], "BTC", "2026-12-31T00:00:00.000Z");
+assert.equal(gateResult.status, "OK");
+assert.equal(gateResult.observation?.sourceId, "gateio");
+assert.equal(gateResult.observation?.priceChange24hPct, 1.2);
+assert.equal(gateResult.observation?.volume24hQuote, 1200000);
+assert.equal(parseGateTicker([{ currency_pair: "ETH_USDT", last: "2000" }], "BTC", "2026-12-31T00:00:00.000Z").status, "ERROR");
 
 assert.deepEqual(resolveAssetSearchSourceSelection(), { selected: ["coingecko"], rejected: [] });
 assert.deepEqual(resolveAssetSearchSourceSelection(["CoinGecko", "coingecko"]), { selected: ["coingecko"], rejected: [] });
