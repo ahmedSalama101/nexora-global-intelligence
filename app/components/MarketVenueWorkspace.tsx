@@ -91,10 +91,10 @@ export default function MarketVenueWorkspace() {
             return <article className="venue-row" key={venue.sourceId}>
               <div className="venue-identity"><span className="venue-mark">{venue.sourceName.slice(0,1)}</span><div><b>{venue.sourceName}</b><small>{item?.pair ?? snapshot.symbol} · {item?.sourceId ?? venue.sourceId}</small></div></div>
               {item ? <>
-                <div className="venue-price"><b>{money(item.lastPrice, item.quoteCurrency)}</b><small>{item.quoteCurrency} quote</small></div>
+                <div className="venue-price"><b>{formatMarketMoney(item.lastPrice, item.quoteCurrency)}</b><small>{item.quoteCurrency} quote</small></div>
                 <div className={item.priceChange24hPct === null ? "venue-change neutral-change" : positive ? "venue-change positive-change" : "venue-change negative-change"}>{item.priceChange24hPct === null ? "—" : <>{positive ? <ArrowUpRight size={13}/> : <ArrowDownRight size={13}/>} {item.priceChange24hPct.toFixed(2)}%</>}</div>
                 <div className="venue-volume"><small>24H QUOTE VOLUME</small><b>{compact(item.volume24hQuote)} {item.quoteCurrency}</b></div>
-                <div className="venue-range"><small>24H RANGE</small><b>{money(item.low24h, item.quoteCurrency)} – {money(item.high24h, item.quoteCurrency)}</b></div>
+                <div className="venue-range"><small>24H RANGE</small><b>{formatMarketMoney(item.low24h, item.quoteCurrency)} – {formatMarketMoney(item.high24h, item.quoteCurrency)}</b></div>
                 <div className="venue-time"><Clock3 size={12}/><span>Observed {timestamp(item.observedAt)}<br/>{timestamp(item.providerUpdatedAt)}</span></div>
               </> : <div className="venue-error"><AlertTriangle size={14}/><span>{venue.error ?? "No observation returned."}</span></div>}
             </article>;
