@@ -563,3 +563,15 @@ Important current limitations:
 - OAuth and private account integrations require provider-specific authorization flows; a generic API-key field is not sufficient.
 - Paid plans and commercial-use rights must be confirmed with each provider.
 - Do not commit exported secret files to Git or share them publicly.
+
+
+## Workspace integration persistence foundation
+
+Migration `db/migrations/0002_workspace_source_integrations.sql` adds:
+
+- `workspace_source_settings`: per-workspace source enable/disable state and non-secret configuration. Workspace members can read settings; only OWNER/ADMIN members can write them.
+- `workspace_source_secrets`: encrypted credential envelopes (AES-256-GCM ciphertext, 12-byte nonce, key version). Only OWNER/ADMIN workspace members can access rows through trusted server-side code; ordinary members cannot read credentials.
+- RLS policies bind write audit fields to the authenticated `app.user_id` transaction context. The application must set this value only after verifying the user's session.
+- The encryption key belongs in a server-side secret manager as `NEXORA_CREDENTIAL_ENCRYPTION_KEY`, never in PostgreSQL, source control, or browser storage.
+
+This is a database schema foundation, not a live secret vault. The beta still has no configured production database, authentication provider, encryption key, or server-side credential repository. The API must not accept or return credentials until those dependencies and the authenticated transaction boundary are implemented. CI applies the migration and runs the tenant/RLS smoke test against PostgreSQL 16.
