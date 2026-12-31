@@ -172,3 +172,8 @@ The first executable source-selection slice is available on `GET /api/market/ven
 - `scripts/test-source-runtime.mjs` checks defaults, partial selections, duplicates, empty selections, and rejection of unsupported sources. CI runs this regression suite.
 
 **Scope limitation:** this endpoint accepts an explicit request-level selection; it is not yet reading the Settings page's browser-local manifest or the new workspace database tables. DeFiLlama and CoinGecko selection, authenticated per-workspace persistence, encrypted-secret retrieval, and a cross-domain durable scheduler remain subsequent integration work. No source is activated merely by appearing in the catalogue.
+
+
+## DeFi source runtime selection
+
+The DeFi API now accepts an optional `sources` query parameter. Omitted selection keeps the currently implemented DeFi provider enabled (`defillama`); `sources=defillama` explicitly selects it; an empty `sources=` returns an empty result without contacting an upstream provider. Unsupported or not-yet-implemented provider IDs return HTTP 400. This is an execution allowlist, not a claim that every catalogued DeFi provider is integrated. CoinGecko and the three exchange venue adapters remain separately implemented capabilities. The browser-local Settings manifest is not yet a server-side per-workspace source policy.
