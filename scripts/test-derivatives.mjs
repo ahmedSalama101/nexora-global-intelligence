@@ -33,13 +33,13 @@ assert.equal(bybit.observation?.openInterestUnit, "BASE_ASSET");
 const okx = parseOkxDerivatives({
   ticker: { code: "0", data: [{ instId: "BTC-USDT-SWAP", markPx: "100100", ts: "1798675000000" }] },
   interest: { code: "0", data: [{ instId: "BTC-USDT-SWAP", oi: "50000", oiUsd: "5005000000" }] },
-  funding: { code: "0", data: [{ instId: "BTC-USDT-SWAP", fundingRate: "0.0003", nextFundingTime: "1798675200000" }] },
+  funding: { code: "0", data: [{ instId: "BTC-USDT-SWAP", fundingRate: "0.0003", fundingTime: "1798646400000", nextFundingTime: "1798675200000" }] },
   index: { code: "0", data: [{ instId: "BTC-USDT", idxPx: "100000" }] }
 }, "BTC", now);
 assert.equal(okx.status, "OK");
 assert.equal(okx.observation?.openInterestUnit, "CONTRACTS");
 assert.equal(okx.observation?.openInterestUsd, 5005000000);
-assert.equal(okx.observation?.indexPrice, 100000);
+assert.equal(okx.observation?.indexPrice, 100000);\nassert.equal(okx.observation?.fundingIntervalHours, 8);
 assert.equal(parseOkxDerivatives({ ticker: { code: "0", data: [{ instId: "ETH-USDT-SWAP", markPx: "1" }] } }, "BTC", now).status, "ERROR");
 
 const runtimeSource = await readFile(new URL("../app/lib/intelligence/source-runtime.ts", import.meta.url), "utf8");
