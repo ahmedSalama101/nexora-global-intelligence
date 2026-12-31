@@ -65,7 +65,7 @@ export default function TradingViewChart({ symbol }: TradingViewChartProps) {
       </div>
       <div className="tradingview-chart-frame" ref={containerRef} aria-label={`TradingView chart for ${tradingViewSymbol}`} />
       <div className="tradingview-disclaimer">
-        TradingView chart data is displayed for human viewing only. It is not ingested into NEXORA's AI, evidence correlation, risk scoring, or automated decision systems. Exchange observations shown elsewhere in NEXORA remain separately sourced.
+        TradingView chart data is displayed for human viewing only. It is not ingested into NEXORA&apos;s AI, evidence correlation, risk scoring, or automated decision systems. Exchange observations shown elsewhere in NEXORA remain separately sourced.
       </div>
     </section>
   );
