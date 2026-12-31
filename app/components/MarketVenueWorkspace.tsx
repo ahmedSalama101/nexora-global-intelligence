@@ -27,6 +27,7 @@ function timestamp(value: string | null): string {
 
 export default function MarketVenueWorkspace() {
   const [symbol, setSymbol] = useState("BTC");
+  const [chartSymbol, setChartSymbol] = useState("BTC");
   const [snapshot, setSnapshot] = useState<MarketResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -38,6 +39,11 @@ export default function MarketVenueWorkspace() {
       setError("Enter a valid asset ticker using 2–15 letters or numbers.");
       return;
     }
+    if (normalized.length >= 5 && /(?:USDT|USDC|USD)$/.test(normalized)) {
+      setError("Enter the asset ticker only (for example BTC), not a trading pair such as BTCUSDT.");
+      return;
+    }
+    setChartSymbol(normalized);
     setLoading(true);
     setError("");
     try {
@@ -74,7 +80,7 @@ export default function MarketVenueWorkspace() {
       <div className="market-source-note"><ShieldCheck size={14}/> Read-only public endpoints <span>·</span> No trading or wallet access <span>·</span> Partial venue failures are preserved</div>
     </div>
 
-    <TradingViewChart symbol={symbol} />
+    <TradingViewChart symbol={chartSymbol} />
 
     {error && <div className="discover-error" role="alert"><AlertTriangle size={16}/><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
 
