@@ -19,13 +19,13 @@ const baseSymbol = instrument => {
 const fingerprint = (sourceId, raw) =>
   createHash("sha256").update(sourceId + ":" + JSON.stringify(raw)).digest("hex");
 
-function event(sourceId, instrument, side, orderSide, quantity, quantityUnit, price, eventAt, raw, sourceUrl) {
+function event(sourceId, instrument, side, orderSide, quantity, quantityUnit, price, priceType, eventAt, raw, sourceUrl) {
   const symbol = baseSymbol(instrument);
   if (!symbol || !/^[A-Z0-9]{2,15}$/.test(symbol) || !["LONG","SHORT","UNKNOWN"].includes(side)) return null;
   if (quantity === null || price === null || !eventAt) return null;
   return {
     sourceId, eventKey: fingerprint(sourceId, raw), symbol, instrument,
-    liquidationSide: side, orderSide, quantity, quantityUnit, price,
+    liquidationSide: side, orderSide, quantity, quantityUnit, price, priceType,
     notionalUsd: quantityUnit === "BASE_ASSET" ? quantity * price : null,
     eventAt, sourceUrl, rawPayload: raw
   };
@@ -43,7 +43,7 @@ export function normalizeBinanceLiquidation(message) {
   const quantity = number(order.z) ?? number(order.l) ?? number(order.q);
   const price = number(order.ap) ?? number(order.p);
   const item = event("binance-derivatives", instrument, side, String(order.S ?? "").toUpperCase(),
-    quantity, "BASE_ASSET", price, timestamp(order.T ?? payload.E), payload,
+    quantity, "BASE_ASSET", price, "AVERAGE_EXECUTION_PRICE", timestamp(order.T ?? payload.E), payload,
     "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market");
   return item ? [item] : [];
 }
@@ -56,7 +56,7 @@ export function normalizeBybitLiquidation(message) {
     const positionSide = String(raw.S ?? "").toUpperCase();
     const side = positionSide === "BUY" ? "LONG" : positionSide === "SELL" ? "SHORT" : "UNKNOWN";
     const item = event("bybit-derivatives", String(raw.s ?? ""), side, positionSide,
-      number(raw.v), "PROVIDER_SIZE", number(raw.p), timestamp(raw.T ?? message.ts), raw,
+      number(raw.v), "PROVIDER_SIZE", number(raw.p), "BANKRUPTCY_PRICE", timestamp(raw.T ?? message.ts), raw,
       "https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation");
     return item ? [item] : [];
   });
@@ -71,7 +71,7 @@ export function normalizeOkxLiquidation(message) {
       const side = posSide === "long" || posSide === "short" ? posSide.toUpperCase() : "UNKNOWN";
       const item = event("okx-derivatives", String(group.instId ?? ""), side,
         String(raw.side ?? "").toUpperCase(), number(raw.sz), "CONTRACTS",
-        number(raw.bkPx), timestamp(raw.ts), { instrument: group.instId, detail: raw },
+        number(raw.bkPx), "BANKRUPTCY_PRICE", timestamp(raw.ts), { instrument: group.instId, detail: raw },
         "https://www.okx.com/docs-v5/en/");
       return item ? [item] : [];
     });
