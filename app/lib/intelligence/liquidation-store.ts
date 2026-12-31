@@ -10,6 +10,7 @@ export type LiquidationFeedEvent = {
   quantity: number;
   quantityUnit: string;
   price: number;
+  priceType: string;
   notionalUsd: number | null;
   eventAt: string;
   observedAt: string;
