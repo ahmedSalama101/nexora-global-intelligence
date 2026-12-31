@@ -249,3 +249,6 @@ docker run --restart unless-stopped --env-file .env.local nexora-liquidations
 ```
 
 The worker container needs the same trusted PostgreSQL connection string as the API. Do not deploy it as a serverless function; it is a persistent process. The Dockerfile is a packaging option only and has not been deployed or started against a production database.
+
+
+Evidence-link boundary: these five-minute temporal links are returned as context metadata only. They are not yet persisted as canonical `source_observations` / `claim_evidence` graph edges and do not increase corroboration counts. Full graph integration remains a separate next step after the authenticated workspace persistence layer is configured.
