@@ -10,7 +10,8 @@
     "test:evidence-correlation": "node scripts/test-evidence-correlation.mjs",
     "test:market-format": "node scripts/test-market-format.mjs",
     "test:market-symbol": "node scripts/test-market-symbol.mjs",
-    "test:source-health": "node scripts/test-source-health.mjs"
+    "test:source-health": "node scripts/test-source-health.mjs",
+    "test:source-runtime": "node scripts/test-source-runtime.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
