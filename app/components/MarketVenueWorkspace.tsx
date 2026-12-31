@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Clock3, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import type { MarketVenueResult } from "@/app/lib/intelligence/exchange-markets";
+import { formatMarketMoney } from "@/app/lib/intelligence/format";
 
 interface MarketResponse {
   symbol: string;
@@ -11,15 +12,6 @@ interface MarketResponse {
   totalSources: number;
   venues: MarketVenueResult[];
   error?: { message?: string; code?: string };
-}
-
-function money(value: number | null, currency: string): string {
-  if (value === null) return "Not reported";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: value < 1 ? 8 : value < 100 ? 4 : 2
-  }).format(value);
 }
 
 function compact(value: number | null): string {
@@ -86,7 +78,7 @@ export default function MarketVenueWorkspace() {
     {snapshot && <>
       <div className="market-summary-grid">
         <article className="panel market-summary-card"><small>VENUE COVERAGE</small><b>{snapshot.successfulSources} <span>/ {snapshot.totalSources}</span></b><p>Successful venue responses</p></article>
-        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{!comparableQuotes ? "Mixed quotes" : spread === null ? "—" : money(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>{comparableQuotes ? "Absolute spread across returned venues" : "USD and USDT quotes are kept separate"}</p></article>
+        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{!comparableQuotes ? "Mixed quotes" : spread === null ? "—" : formatMarketMoney(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>{comparableQuotes ? "Absolute spread across returned venues" : "USD and USDT quotes are kept separate"}</p></article>
         <article className="panel market-summary-card"><small>RELATIVE PRICE SPREAD</small><b>{!comparableQuotes ? "Not comparable" : spreadPct === null ? "—" : `${spreadPct.toFixed(4)}%`}</b><p>{comparableQuotes ? "Lowest to highest observed quote" : "Requires a common quote currency"}</p></article>
       </div>
 
