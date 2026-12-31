@@ -3,7 +3,11 @@ import type { MarketVenueId } from "@/app/lib/intelligence/exchange-markets";
 export const MARKET_VENUE_ADAPTERS = [
   { sourceId: "binance-spot", adapterId: "binance-spot", family: "exchange-binance" },
   { sourceId: "coinbase-exchange", adapterId: "coinbase-exchange", family: "exchange-coinbase" },
-  { sourceId: "kraken", adapterId: "kraken", family: "exchange-kraken" },\n  { sourceId: "dexscreener", adapterId: "dexscreener", family: "onchain-market-dexscreener" }
+  { sourceId: "kraken", adapterId: "kraken", family: "exchange-kraken" },
+  { sourceId: "dexscreener", adapterId: "dexscreener", family: "onchain-market-dexscreener" },
+  { sourceId: "okx", adapterId: "okx", family: "exchange-okx" },
+  { sourceId: "bybit", adapterId: "bybit", family: "exchange-bybit" },
+  { sourceId: "bitstamp", adapterId: "bitstamp", family: "exchange-bitstamp" }
 ] as const satisfies readonly { sourceId: MarketVenueId; adapterId: string; family: string }[];
 
 export type SourceSelectionResult = {
