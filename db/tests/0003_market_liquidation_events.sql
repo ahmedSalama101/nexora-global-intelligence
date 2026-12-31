@@ -2,9 +2,9 @@
 -- Run after migration 0003_market_liquidation_events.sql.
 
 INSERT INTO market_liquidation_events
-  (source_id,event_key,symbol,instrument,liquidation_side,order_side,quantity,quantity_unit,price,notional_usd,event_at,source_url,raw_payload)
+  (source_id,event_key,symbol,instrument,liquidation_side,order_side,quantity,quantity_unit,price,price_type,notional_usd,event_at,source_url,raw_payload)
 VALUES
-  ('binance-derivatives', repeat('a',64), 'BTC', 'BTCUSDT', 'LONG', 'SELL', 1.5, 'BASE_ASSET', 99000, 148500,
+  ('binance-derivatives', repeat('a',64), 'BTC', 'BTCUSDT', 'LONG', 'SELL', 1.5, 'BASE_ASSET', 99000, 'AVERAGE_EXECUTION_PRICE', 148500,
    now(), 'https://developers.binance.com/', '{"test":true}'::jsonb);
 
 INSERT INTO market_liquidation_events
