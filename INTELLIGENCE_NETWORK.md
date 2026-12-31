@@ -437,3 +437,20 @@ Core requirements:
 AI is used for semantic extraction, relationship discovery, hypothesis generation, contradiction analysis, query planning, and explanation. Deterministic code governs arithmetic, timestamps, source-family counting, and publication gates. Model self-reported confidence is not accepted as evidence quality.
 
 This is a target architecture, not a claim of a live AI runtime. The model gateway, persistent graph, durable orchestration, and agent runtime remain unimplemented until delivered and tested.
+
+
+## 15. Executable evidence correlation slice
+
+`app/lib/intelligence/evidence-correlation.ts` implements the first deterministic correlation engine. It is intentionally separate from AI synthesis: models may propose semantic links and hypotheses later, but this module owns exact fingerprints, freshness, source-family counting, and numeric conflict thresholds.
+
+The engine:
+- validates unique evidence IDs, source identity, timestamps, and finite numeric values;
+- groups exact normalized duplicates without dropping or mutating the underlying observations;
+- resolves registered direct/transitive upstream lineage and excludes dependent source families from independent corroboration;
+- applies claim-specific freshness windows and marks stale/future observations accordingly;
+- compares numeric observations only when claim key and unit match, preserving quote-currency distinctions;
+- returns claim-level duplicate clusters, conflicts, independent families, dependent source IDs, and explicit adjudication status.
+
+The market venue endpoint now includes an `evidenceCorrelation` result for successful venue last-price observations. The initial policy uses a 0.5% relative spread plus a small absolute floor for dispute detection; this is a conservative engineering default for the demo market slice, not a universal threshold. Corroboration means at least two fresh source families with no registered upstream dependency; it does not prove truth or authorize an Opportunity/Risk score.
+
+**Known limits:** exact fingerprints do not detect semantic paraphrases; lineage quality depends on source-registry metadata; quote conversion, pair liquidity, market manipulation, and claim-scope equivalence are not inferred. The current exchange adapters have no upstream aggregator lineage because they query exchange-native endpoints directly. The engine is stateless and does not yet persist correlation decisions to PostgreSQL.
