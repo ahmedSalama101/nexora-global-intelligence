@@ -54,9 +54,10 @@ function connect(name, url, subscribe, normalize, heartbeat) {
   const open = () => {
     if (stopping) return;
     const ws = new WebSocket(url);
+    let stableTimer;
     sockets.add(ws);
     ws.addEventListener("open", () => {
-      attempt = 0;
+      stableTimer = setTimeout(() => { attempt = 0; }, 60_000);
       void updateCollector(name, "CONNECTED", null, false);
       if (subscribe) ws.send(JSON.stringify(subscribe));
       const timer = setInterval(() => {
@@ -83,6 +84,7 @@ function connect(name, url, subscribe, normalize, heartbeat) {
       try { ws.close(); } catch {}
     });
     ws.addEventListener("close", () => {
+      if (stableTimer) clearTimeout(stableTimer);
       sockets.delete(ws);
       void updateCollector(name, "DISCONNECTED", "WebSocket closed.", false);
       if (stopping) return;
