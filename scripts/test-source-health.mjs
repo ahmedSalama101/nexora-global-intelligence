@@ -10,6 +10,7 @@ const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString(
 const { classifySourceProbe, summarizeSourceProbes } = await import(moduleUrl);
 
 assert.equal(classifySourceProbe({ ok: true, latencyMs: 100, validPayload: true }).state, "HEALTHY");
+assert.equal(classifySourceProbe({ ok: true, latencyMs: 100, configured: true, validPayload: true }).state, "HEALTHY");
 assert.equal(classifySourceProbe({ ok: true, latencyMs: 2500, validPayload: true }).state, "DEGRADED");
 assert.equal(classifySourceProbe({ ok: true, latencyMs: 100, validPayload: false }).state, "DEGRADED");
 assert.equal(classifySourceProbe({ ok: false, status: 429, latencyMs: 100, validPayload: false }).state, "DEGRADED");
