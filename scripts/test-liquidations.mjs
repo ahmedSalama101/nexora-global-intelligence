@@ -14,6 +14,7 @@ assert.equal(binance[0].symbol,"BTC");
 assert.equal(binance[0].liquidationSide,"LONG");
 assert.equal(binance[0].quantity,1.5);
 assert.equal(binance[0].quantityUnit,"BASE_ASSET");
+assert.equal(binance[0].priceType,"AVERAGE_EXECUTION_PRICE");
 assert.equal(binance[0].notionalUsd,148650);
 assert.equal(normalizeBinanceLiquidation({e:"forceOrder",o:{s:"BTCUSDT",S:"SELL",z:"1",ap:"1",T:1798675199000,st:2}}).length,0);
 
@@ -24,6 +25,7 @@ const bybit = normalizeBybitLiquidation({
 assert.equal(bybit.length,1);
 assert.equal(bybit[0].liquidationSide,"LONG");
 assert.equal(bybit[0].quantityUnit,"PROVIDER_SIZE");
+assert.equal(bybit[0].priceType,"BANKRUPTCY_PRICE");
 assert.equal(bybit[0].notionalUsd,null);
 
 const okx = normalizeOkxLiquidation({
@@ -36,6 +38,7 @@ assert.equal(okx.length,1);
 assert.equal(okx[0].symbol,"BTC");
 assert.equal(okx[0].liquidationSide,"SHORT");
 assert.equal(okx[0].quantityUnit,"CONTRACTS");
+assert.equal(okx[0].priceType,"BANKRUPTCY_PRICE");
 assert.equal(okx[0].notionalUsd,null);
 assert.equal(normalizeOkxLiquidation({arg:{channel:"trades"},data:[]}).length,0);
 
