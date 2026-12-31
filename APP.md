@@ -155,3 +155,8 @@ The current Vercel project has no environment variables configured. Optional AI 
 ## TradingView chart display integration
 
 The Market workspace embeds the official TradingView Advanced Chart Widget for the selected Binance USDT pair, with RSI and MACD panels. It is a human-facing visualization only. TradingView does not provide a general API to export widget market data or indicator values, and its widget content must not enter NEXORA's AI, evidence correlation, automated decision, risk scoring, or data redistribution pipelines. The widget keeps TradingView attribution visible. The source registry marks it LICENSE_REVIEW_REQUIRED and RESTRICTED; commercial launch requires a current terms and licensing review.
+
+
+## Source health endpoint
+
+`GET /api/sources/health` performs read-only runtime probes for the implemented Binance Spot, Coinbase Exchange, Kraken, and DefiLlama adapters. CoinGecko is probed only when its demo API key is configured. TradingView is excluded because it is display-only. Results are ephemeral and do not represent historical uptime or an SLA; source catalogue health fields are not mutated.
