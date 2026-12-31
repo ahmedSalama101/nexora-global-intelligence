@@ -67,9 +67,9 @@ export default function MarketVenueWorkspace() {
 
   return <section className="market-workspace">
     <div className="panel market-intro">
-      <div className="panel-kicker"><Activity size={13}/> INDEPENDENT EXCHANGE DATA</div>
-      <h2>Cross-venue market snapshot</h2>
-      <p>Compare exchange-native 24-hour spot statistics. Each venue is queried independently, and its quote currency and timestamps remain explicit.</p>
+      <div className="panel-kicker"><Activity size={13}/> INDEPENDENT MARKET DATA</div>
+      <h2>Cross-source market snapshot</h2>
+      <p>Compare exchange-native spot statistics with separately identified DEX market aggregates. Source family, quote currency and timestamps remain explicit.</p>
       <form className="market-query" onSubmit={loadMarket}>
         <label htmlFor="market-symbol">ASSET TICKER</label>
         <input id="market-symbol" value={symbol} onChange={event => setSymbol(event.target.value.toUpperCase())} minLength={2} maxLength={15} aria-label="Asset ticker" />
@@ -84,19 +84,19 @@ export default function MarketVenueWorkspace() {
 
     {snapshot && <>
       <div className="market-summary-grid">
-        <article className="panel market-summary-card"><small>VENUE COVERAGE</small><b>{snapshot.successfulSources} <span>/ {snapshot.totalSources}</span></b><p>Successful venue responses</p></article>
+        <article className="panel market-summary-card"><small>MARKET SOURCE COVERAGE</small><b>{snapshot.successfulSources} <span>/ {snapshot.totalSources}</span></b><p>Successful source responses</p></article>
         <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{!comparableQuotes ? "Mixed quotes" : spread === null ? "—" : formatMarketMoney(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>{comparableQuotes ? "Absolute spread across returned venues" : "USD and USDT quotes are kept separate"}</p></article>
         <article className="panel market-summary-card"><small>RELATIVE PRICE SPREAD</small><b>{!comparableQuotes ? "Not comparable" : spreadPct === null ? "—" : `${spreadPct.toFixed(4)}%`}</b><p>{comparableQuotes ? "Lowest to highest observed quote" : "Requires a common quote currency"}</p></article>
       </div>
 
       <div className="panel venue-panel">
-        <div className="panel-header"><div><div className="panel-kicker">SOURCE-BY-SOURCE OBSERVATIONS</div><h2>{snapshot.symbol} venue comparison</h2><p>Retrieved {timestamp(snapshot.generatedAt)}</p></div><span className="status-pill neutral">Spot markets</span></div>
+        <div className="panel-header"><div><div className="panel-kicker">SOURCE-BY-SOURCE OBSERVATIONS</div><h2>{snapshot.symbol} source comparison</h2><p>Retrieved {timestamp(snapshot.generatedAt)}</p></div><span className="status-pill neutral">Spot + DEX markets</span></div>
         <div className="venue-list">
           {snapshot.venues.map(venue => {
             const item = venue.observation;
             const positive = (item?.priceChange24hPct ?? 0) >= 0;
             return <article className="venue-row" key={venue.sourceId}>
-              <div className="venue-identity"><span className="venue-mark">{venue.sourceName.slice(0,1)}</span><div><b>{venue.sourceName}</b><small>{item?.pair ?? snapshot.symbol} · {item?.sourceId ?? venue.sourceId}</small></div></div>
+              <div className="venue-identity"><span className="venue-mark">{venue.sourceName.slice(0,1)}</span><div><b>{venue.sourceName}</b><small>{item?.sourceKind === "AGGREGATOR" ? "DEX aggregate" : "Exchange"} · {item?.pair ?? snapshot.symbol} · {item?.sourceId ?? venue.sourceId}</small></div></div>
               {item ? <>
                 <div className="venue-price"><b>{formatMarketMoney(item.lastPrice, item.quoteCurrency)}</b><small>{item.quoteCurrency} quote</small></div>
                 <div className={item.priceChange24hPct === null ? "venue-change neutral-change" : positive ? "venue-change positive-change" : "venue-change negative-change"}>{item.priceChange24hPct === null ? "—" : <>{positive ? <ArrowUpRight size={13}/> : <ArrowDownRight size={13}/>} {item.priceChange24hPct.toFixed(2)}%</>}</div>
@@ -107,10 +107,10 @@ export default function MarketVenueWorkspace() {
             </article>;
           })}
         </div>
-        <div className="market-integrity-note"><ShieldCheck size={15}/><span>Venue observations are provider-reported, not independently verified. USD and USDT are shown as separate quote currencies; a spread across different quote currencies is indicative only.</span></div>
+        <div className="market-integrity-note"><ShieldCheck size={15}/><span>Observations are provider-reported, not independently verified. DEX aggregator observations are not exchange venues and are excluded from the exchange-to-exchange spread. USD and USDT quotes remain separate.</span></div>
       </div>
     </>}
 
-    {!snapshot && !loading && !error && <div className="discover-empty"><div className="discover-empty-icon"><Activity size={22}/></div><b>No market request yet</b><span>Enter a ticker and refresh to retrieve independent public spot-market observations from Binance, Coinbase, and Kraken.</span></div>}
+    {!snapshot && !loading && !error && <div className="discover-empty"><div className="discover-empty-icon"><Activity size={22}/></div><b>No market request yet</b><span>Enter a ticker and refresh to retrieve public market observations from enabled exchange and DEX sources.</span></div>}
   </section>;
 }
