@@ -14,7 +14,7 @@
     "test:source-runtime": "node scripts/test-source-runtime.mjs",
     "test:derivatives": "node scripts/test-derivatives.mjs",
     "liquidations:worker": "node services/liquidations/worker.mjs",
-    "test:liquidations": "node scripts/test-liquidations.mjs",
+    "test:liquidations": "node --check services/liquidations/worker.mjs && node scripts/test-liquidations.mjs",
     "db:migrate:liquidations": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/migrations/0003_market_liquidation_events.sql"
   },
   "dependencies": {
