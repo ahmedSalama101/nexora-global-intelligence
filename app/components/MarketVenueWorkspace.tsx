@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Clock3, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import type { MarketVenueResult } from "@/app/lib/intelligence/exchange-markets";
 import { formatMarketMoney } from "@/app/lib/intelligence/format";
+import TradingViewChart from "@/app/components/TradingViewChart";
 
 interface MarketResponse {
   symbol: string;
@@ -72,6 +73,8 @@ export default function MarketVenueWorkspace() {
       </form>
       <div className="market-source-note"><ShieldCheck size={14}/> Read-only public endpoints <span>·</span> No trading or wallet access <span>·</span> Partial venue failures are preserved</div>
     </div>
+
+    <TradingViewChart symbol={symbol} />
 
     {error && <div className="discover-error" role="alert"><AlertTriangle size={16}/><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
 
