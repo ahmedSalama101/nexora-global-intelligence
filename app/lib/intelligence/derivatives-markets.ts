@@ -140,11 +140,15 @@ export function parseOkxDerivatives(payload: { ticker?: unknown; interest?: unkn
   const openInterestRaw = numeric(interest.oi);
   const openInterestUsd = numeric(interest.oiUsd);
   const fundingRate = numeric(funding.fundingRate);
+  const fundingTime = numeric(funding.fundingTime);
+  const nextFundingTime = numeric(funding.nextFundingTime);
+  const fundingIntervalHours = fundingTime !== null && nextFundingTime !== null && nextFundingTime > fundingTime
+    ? (nextFundingTime - fundingTime) / 3_600_000 : null;
   if (markPrice === null || markPrice <= 0) return error("okx-derivatives", "OKX USDT Swap", new DerivativesRequestError("OKX returned an invalid mark price."));
   return ok({
     sourceId: "okx-derivatives", sourceName: "OKX USDT Swap", sourceFamily: "exchange-okx-derivatives",
     instrument, contractType: "SWAP", quoteCurrency: "USDT",
-    fundingRate, fundingIntervalHours: null, nextFundingAt: iso(funding.nextFundingTime),
+    fundingRate, fundingIntervalHours, nextFundingAt: iso(funding.nextFundingTime),
     openInterestRaw, openInterestUnit: openInterestRaw === null ? null : "CONTRACTS", openInterestUsd,
     markPrice, indexPrice, providerUpdatedAt: iso(ticker.ts), observedAt
   });
