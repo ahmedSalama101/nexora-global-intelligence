@@ -133,6 +133,6 @@ export async function GET() {
       "Source-catalogue health fields remain unchanged; this response is a runtime snapshot only."
     ]
   }, {
-    headers: { "Cache-Control": "no-store, max-age=0" }
+    headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=30" }
   });
 }
