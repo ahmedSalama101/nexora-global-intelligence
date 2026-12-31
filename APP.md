@@ -129,6 +129,8 @@ A provider-neutral PostgreSQL persistence baseline is defined in `db/migrations/
 
 ## Deterministic evidence correlation
 
+- Regression checks run through `npm run test:evidence-correlation` and cover exact duplicates, upstream lineage, independent-family corroboration, material conflicts, freshness, and duplicate-ID rejection. GitHub Actions runs this suite before lint and build.
+
 The first executable correlation slice is implemented in `app/lib/intelligence/evidence-correlation.ts` and is now applied to independent exchange last-price observations by `GET /api/market/venues`.
 
 - Preserves all input evidence IDs and source attribution; duplicate detection creates clusters and never deletes records.
