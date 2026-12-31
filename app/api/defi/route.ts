@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveDefiSourceSelection } from "@/app/lib/intelligence/source-runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,6 +50,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export async function GET(request: NextRequest) {
   const view = request.nextUrl.searchParams.get("view") ?? "protocols";
   const query = (request.nextUrl.searchParams.get("q") ?? "").trim().toLowerCase();
+
+  const rawSources = request.nextUrl.searchParams.get("sources");
+  const selection = resolveDefiSourceSelection(rawSources === null ? null : rawSources.split(","));
+  if (selection.rejected.length > 0) {
+    return NextResponse.json({
+      error: { code: "UNSUPPORTED_SOURCE_SELECTION", message: "One or more requested DeFi sources do not have an executable adapter.", sourceIds: selection.rejected }
+    }, { status: 400 });
+  }
 
   if (view !== "protocols" && view !== "chains") {
     return NextResponse.json(
