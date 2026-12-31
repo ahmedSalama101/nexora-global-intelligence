@@ -63,7 +63,7 @@ function error(sourceId: DerivativesVenueId, sourceName: string, cause: unknown)
 function ok(observation: DerivativesObservation): DerivativesVenueResult {
   return { sourceId: observation.sourceId, sourceName: observation.sourceName, status: "OK", observation, error: null };
 }
-function symbolInput(input: string): string {
+function normalizeDerivativesSymbol(input: string): string {
   const symbol = input.trim().toUpperCase();
   if (!/^[A-Z0-9]{2,15}$/.test(symbol)) throw new DerivativesRequestError("Enter a valid base-asset ticker.");
   return symbol;
@@ -186,7 +186,7 @@ async function okx(symbol: string, observedAt: string): Promise<DerivativesVenue
 }
 
 export async function getDerivativesSnapshot(symbolInput: string, enabled?: readonly DerivativesVenueId[]) {
-  const symbol = symbolInput === "ALL" ? "ALL" : symbolInput(symbolInput);
+  const symbol = normalizeDerivativesSymbol(symbolInput);
   const observedAt = new Date().toISOString();
   const selected = enabled ?? ["binance-derivatives", "bybit-derivatives", "okx-derivatives"];
   const tasks = selected.map(sourceId => sourceId === "binance-derivatives" ? binance(symbol, observedAt)
