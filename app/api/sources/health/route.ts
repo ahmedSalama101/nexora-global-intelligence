@@ -114,7 +114,7 @@ export async function GET() {
     probeJson(
       "coingecko", "CoinGecko",
       "https://api.coingecko.com/api/v3/ping",
-      payload => isRecord(payload) && isRecord(payload.gecko_says),
+      payload => isRecord(payload) && typeof payload.gecko_says === "string",
       { configured: Boolean(coingeckoKey), headers: coingeckoKey ? { "x-cg-demo-api-key": coingeckoKey } : undefined }
     )
   ]);
