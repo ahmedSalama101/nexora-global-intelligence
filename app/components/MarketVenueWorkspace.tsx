@@ -18,7 +18,7 @@ interface MarketResponse {
 
 const SOURCE_SETTINGS_KEY = "nexora.source-settings.v1";
 function readEnabledSourceIds(): string[] {
-  const defaults = ["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp", "defillama"];
+  const defaults = ["coingecko","binance-spot","coinbase-exchange","kraken","dexscreener","okx","bybit","bitstamp","kucoin","gateio","defillama"];
   try {
     const raw = window.localStorage.getItem(SOURCE_SETTINGS_KEY);
     if (!raw) return defaults;
@@ -61,7 +61,7 @@ export default function MarketVenueWorkspace() {
     try {
       const enabledSources = readEnabledSourceIds();
       setTradingViewEnabled(enabledSources.includes("tradingview"));
-      const marketSources = enabledSources.filter(id => ["binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp"].includes(id));
+      const marketSources = enabledSources.filter(id => ["binance-spot","coinbase-exchange","kraken","dexscreener","okx","bybit","bitstamp","kucoin","gateio"].includes(id));
       const params = new URLSearchParams({ symbol: normalized, sources: marketSources.join(",") });
       const response = await fetch(`/api/market/venues?${params.toString()}`, { cache: "no-store" });
       const payload = await response.json() as MarketResponse;
