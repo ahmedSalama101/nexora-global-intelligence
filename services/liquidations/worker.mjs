@@ -42,11 +42,11 @@ async function persist(events) {
 async function updateCollector(sourceId, state, detail = null, messageSeen = false) {
   try {
     await pool.query(
-      "INSERT INTO market_liquidation_collector_status (source_id,state,last_connected_at,last_message_at,updated_at,detail) VALUES ($1,$2,CASE WHEN $2='CONNECTED' THEN now() ELSE NULL END,CASE WHEN $4 THEN now() ELSE NULL END,now(),$3) ON CONFLICT (source_id) DO UPDATE SET state=EXCLUDED.state,last_connected_at=CASE WHEN EXCLUDED.state='CONNECTED' THEN now() ELSE market_liquidation_collector_status.last_connected_at END,last_message_at=CASE WHEN $4 THEN now() ELSE market_liquidation_collector_status.last_message_at END,updated_at=now(),detail=EXCLUDED.detail",
+      "INSERT INTO market_liquidation_collector_status (source_id,state,last_connected_at,last_message_at,updated_at,detail) VALUES ($1,$2,CASE WHEN $2='CONNECTED' THEN now() ELSE NULL END,CASE WHEN $4 THEN now() ELSE NULL END,now(),$3) ON CONFLICT (source_id) DO UPDATE SET state=EXCLUDED.state,last_connected_at=CASE WHEN EXCLUDED.state='CONNECTED' AND market_liquidation_collector_status.state <> 'CONNECTED' THEN now() ELSE market_liquidation_collector_status.last_connected_at END,last_message_at=CASE WHEN $4 THEN now() ELSE market_liquidation_collector_status.last_message_at END,updated_at=now(),detail=EXCLUDED.detail",
       [sourceId,state,detail,messageSeen]
     );
   } catch (error) {
-    process.stderr.write(JSON.stringify({level:"error",event:"collector_status_write_failed",source:sourceId,message:error.message})+"\\n");
+    process.stderr.write(JSON.stringify({level:"error",event:"collector_status_write_failed",source:sourceId,message:error.message})+"\n");
   }
 }
 function connect(name, url, subscribe, normalize, heartbeat) {
