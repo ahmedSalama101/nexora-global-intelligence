@@ -5,6 +5,7 @@ import DiscoverWorkspace from "@/app/components/DiscoverWorkspace";
 import MarketVenueWorkspace from "@/app/components/MarketVenueWorkspace";
 import DefiTvlWorkspace from "@/app/components/DefiTvlWorkspace";
 import SourceHealthWorkspace from "@/app/components/SourceHealthWorkspace";
+import SourceIntegrationsWorkspace from "@/app/components/SourceIntegrationsWorkspace";
 import {
   Activity, ArrowRight, Bell, Bookmark,
   ChevronDown, ChevronRight, CircleHelp, Command, Compass, Download,
@@ -89,7 +90,7 @@ export default function Home() {
   function selectSection(section: Section) {
     setActive(section);
     setMobileOpen(false);
-    if (section === "Market" || section === "Discover" || section === "Research") setNotice("");
+    if (section === "Market" || section === "Discover" || section === "Research" || section === "Settings") setNotice("");
     else if (section !== "Overview") setNotice(`${section} workspace foundation is queued for the next implementation slice.`);
     else setNotice("");
   }
@@ -136,7 +137,7 @@ export default function Home() {
 
         <div className="system-banner"><div className="banner-icon"><LockKeyhole size={17}/></div><div><b>Public beta · Live read-only data feeds</b><span>Exchange spot snapshots and DeFiLlama TVL are available. Full multi-source research, persistent workspaces, and independent risk assessments remain in development.</span></div><span className="banner-state">DATA SAFE MODE</span></div>
 
-        {active === "Discover" || active === "Research" ? <DiscoverWorkspace mode={active} /> : active === "Market" ? <><MarketVenueWorkspace /><DefiTvlWorkspace /></> : <>
+        {active === "Settings" ? <SourceIntegrationsWorkspace/> : active === "Discover" || active === "Research" ? <DiscoverWorkspace mode={active} /> : active === "Market" ? <><MarketVenueWorkspace /><DefiTvlWorkspace /></> : <>
         <section className="hero-grid">
           <article className="panel pulse-panel">
             <div className="panel-header"><div><div className="panel-kicker"><span className="live-indicator muted"/> NEXORA INTELLIGENCE</div><h2>Intelligence Pulse</h2><p>Cross-ecosystem signal activity</p></div><button className="icon-button" aria-label="More intelligence pulse options"><MoreHorizontal size={19}/></button></div>
