@@ -51,11 +51,17 @@ ALTER TABLE workspace_source_secrets ENABLE ROW LEVEL SECURITY;
 CREATE POLICY workspace_source_settings_read ON workspace_source_settings
   FOR SELECT USING (nexora_workspace_access(workspace_id));
 CREATE POLICY workspace_source_settings_insert ON workspace_source_settings
-  FOR INSERT WITH CHECK (nexora_workspace_admin_access(workspace_id));
+  FOR INSERT WITH CHECK (
+    nexora_workspace_admin_access(workspace_id)
+    AND updated_by = NULLIF(current_setting('app.user_id', true), '')
+  );
 CREATE POLICY workspace_source_settings_update ON workspace_source_settings
   FOR UPDATE
   USING (nexora_workspace_admin_access(workspace_id))
-  WITH CHECK (nexora_workspace_admin_access(workspace_id));
+  WITH CHECK (
+    nexora_workspace_admin_access(workspace_id)
+    AND updated_by = NULLIF(current_setting('app.user_id', true), '')
+  );
 CREATE POLICY workspace_source_settings_delete ON workspace_source_settings
   FOR DELETE USING (nexora_workspace_admin_access(workspace_id));
 
@@ -65,7 +71,10 @@ CREATE POLICY workspace_source_settings_delete ON workspace_source_settings
 CREATE POLICY workspace_source_secrets_admin_only ON workspace_source_secrets
   FOR ALL
   USING (nexora_workspace_admin_access(workspace_id))
-  WITH CHECK (nexora_workspace_admin_access(workspace_id));
+  WITH CHECK (
+    nexora_workspace_admin_access(workspace_id)
+    AND created_by = NULLIF(current_setting('app.user_id', true), '')
+  );
 
 COMMENT ON TABLE workspace_source_settings IS
   'Per-workspace source enable/disable preferences. Source IDs are validated against the application catalogue before writes.';
