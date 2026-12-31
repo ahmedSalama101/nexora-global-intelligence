@@ -161,7 +161,7 @@ export default function SourceIntegrationsWorkspace() {
       </div>
     </div>
 
-    <div className="integration-security-note"><ShieldCheck size={17}/><span><b>Credential safety:</b> keys typed here stay in page memory and are not sent to NEXORA or saved in browser storage. Export creates a local configuration file. For live server-side connections, credentials must be added to a secure server secret store; this beta does not yet have per-user encrypted secret storage.</span></div>
+    <div className="integration-security-note"><ShieldCheck size={17}/><span><b>Credential safety:</b> keys typed here stay in page memory and are not sent to NEXORA or saved in browser storage. Export creates a local configuration file. For live server-side connections, credentials must be added to a secure server secret store; this beta does not yet have per-user encrypted secret storage. Source selection is currently saved/exported as a configuration manifest and is not yet enforced by a central runtime adapter scheduler.</span></div>
     {notice && <div className="integration-notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={14}/></button></div>}
     {error && <p className="source-health-error" role="alert">{error}</p>}
 
