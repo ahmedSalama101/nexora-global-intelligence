@@ -25,3 +25,17 @@ $$;
 
 DELETE FROM market_liquidation_events
 WHERE source_id = 'binance-derivatives' AND event_key = repeat('a',64);
+
+INSERT INTO market_liquidation_collector_status (source_id,state,last_connected_at,last_message_at,detail)
+VALUES ('bybit-derivatives','CONNECTED',now(),now(),NULL);
+
+DO $$
+DECLARE collector_count integer;
+BEGIN
+  SELECT count(*) INTO collector_count FROM market_liquidation_collector_status
+  WHERE source_id='bybit-derivatives' AND state='CONNECTED';
+  IF collector_count <> 1 THEN RAISE EXCEPTION 'Expected connected collector heartbeat'; END IF;
+END;
+$$;
+
+DELETE FROM market_liquidation_collector_status WHERE source_id='bybit-derivatives';
