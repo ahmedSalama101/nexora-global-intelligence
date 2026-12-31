@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCoinSnapshot, ProviderError } from "@/app/lib/intelligence/coingecko";
 import type { ResearchSnapshot } from "@/app/lib/intelligence/types";
 import { synthesizeResearch } from "@/app/lib/intelligence/model-gateway";
+import { resolveAssetSearchSourceSelection } from "@/app/lib/intelligence/source-runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,6 +21,22 @@ export async function POST(request: NextRequest) {
     : null;
   if (typeof coinId !== "string" || !/^[a-z0-9-]{1,100}$/.test(coinId)) {
     return NextResponse.json({ error: { code: "INVALID_ENTITY_ID", message: "Select a valid CoinGecko asset before starting a snapshot." } }, { status: 400 });
+  }
+
+  const requestedSources = typeof body === "object" && body !== null && "sourceIds" in body
+    ? (body as { sourceIds?: unknown }).sourceIds
+    : null;
+  if (requestedSources !== null && (!Array.isArray(requestedSources) || requestedSources.some(item => typeof item !== "string"))) {
+    return NextResponse.json({ error: { code: "INVALID_SOURCE_SELECTION", message: "sourceIds must be an array of source IDs." } }, { status: 400 });
+  }
+  const selection = resolveAssetSearchSourceSelection(requestedSources as string[] | null);
+  if (selection.rejected.length > 0) {
+    return NextResponse.json({
+      error: { code: "UNSUPPORTED_SOURCE_SELECTION", message: "One or more research sources do not have an executable adapter.", sourceIds: selection.rejected }
+    }, { status: 400 });
+  }
+  if (selection.selected.length === 0) {
+    return NextResponse.json({ error: { code: "SOURCE_DISABLED", message: "CoinGecko is disabled for this research request; no upstream provider was queried." } }, { status: 409 });
   }
 
   try {
