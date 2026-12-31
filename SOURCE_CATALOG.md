@@ -526,3 +526,13 @@ The registry should grow by **verified source identity and unique data capabilit
 - [Kraken API](https://docs.kraken.com/api/): public ticker for BASE/USD (BTC is mapped to XBT). The selected ticker response does not expose a reliable event timestamp; NEXORA leaves provider update time null.
 
 The unified endpoint is `GET /api/market/venues?symbol=BTC`. Each venue is queried independently and returns an explicit OK/ERROR state. A failed venue does not erase successful observations from other venues. Quote currency, source family, provider timestamp, and retrieval timestamp remain explicit. These integrations are market-data adapters only; they do not provide a full venue history, order-book feed, derivatives feed, or a persisted health-monitoring service.
+
+
+## TradingView chart integration
+
+- [TradingView Advanced Chart Widget](https://www.tradingview.com/widget/): integrated in the Market workspace as a hosted, interactive, display-only candlestick chart.
+- NEXORA configures the chart for the selected Binance USDT symbol and displays RSI and MACD panels. Users can change the symbol and open the full TradingView chart.
+- **Not a data API:** TradingView states that its widgets do not expose an API for exporting market data or indicator values. The widget cannot be used as a machine-readable source for NEXORA's evidence graph.
+- **Evidence and AI boundary:** TradingView widget content is not scraped, parsed, persisted, correlated, used for AI training or synthesis, used for risk scoring, or treated as independent corroboration. NEXORA's exchange adapters remain the machine-readable market-data sources.
+- **Commercial boundary:** the integration retains TradingView branding and is marked LICENSE_REVIEW_REQUIRED / RESTRICTED; commercial launch requires a review of current widget terms and applicable exchange data restrictions.
+
