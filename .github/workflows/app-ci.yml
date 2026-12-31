@@ -15,6 +15,7 @@ on:
   pull_request:
     paths:
       - "app/**"
+      - "tests/**"
       - "db/**"
       - "package.json"
       - "tsconfig.json"
@@ -55,6 +56,8 @@ jobs:
         run: npm install
       - name: Evidence correlation regression tests
         run: npm run test:evidence-correlation
+      - name: Correlation regression tests
+        run: npm run test:correlation
       - name: Lint
         run: npm run lint
       - name: Build
