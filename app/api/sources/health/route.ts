@@ -106,6 +106,15 @@ export async function GET() {
       }
     ),
 
+
+    probeJson(
+      "dexscreener", "DEX Screener",
+      "https://api.dexscreener.com/latest/dex/search?q=BTC",
+      payload => isRecord(payload) && Array.isArray(payload.pairs) &&
+        payload.pairs.some(item => isRecord(item) && isRecord(item.baseToken) &&
+          item.baseToken.symbol === "BTC" && typeof item.priceUsd === "string" &&
+          Number.isFinite(Number(item.priceUsd)))
+    ),
     probeJson(
       "okx", "OKX",
       "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT",
