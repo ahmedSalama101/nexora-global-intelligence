@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
-import { resolveMarketVenueSelection } from "../app/lib/intelligence/source-runtime.ts";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+
+const source = await readFile(new URL("../app/lib/intelligence/source-runtime.ts", import.meta.url), "utf8");
+const compiled = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
+const { resolveMarketVenueSelection } = await import(moduleUrl);
 
 const defaults = resolveMarketVenueSelection();
 assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken"]);
@@ -13,8 +21,6 @@ const unsupported = resolveMarketVenueSelection(["tradingview", "okx", "not-a-so
 assert.deepEqual(unsupported.selected, []);
 assert.deepEqual(unsupported.rejected, ["tradingview", "okx", "not-a-source"]);
 
-const empty = resolveMarketVenueSelection([]);
-assert.deepEqual(empty, { selected: [], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(null).selected, defaults.selected);
-
-console.log("Source runtime selection tests passed.");
+process.stdout.write("Source runtime selection tests passed.\\n");
