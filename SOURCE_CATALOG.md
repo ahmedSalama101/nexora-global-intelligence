@@ -549,3 +549,17 @@ Use `GET /api/sources/health` to run read-only probes against the implemented AP
 - States are `HEALTHY`, `DEGRADED`, `UNAVAILABLE`, and `NOT_CHECKED`. Slow responses, rate limits, and invalid response shapes are not reported as healthy.
 
 This endpoint returns an ephemeral runtime snapshot. It does not write to the source catalogue, persist uptime history, establish an SLA, or prove full dataset correctness. A probe checks one representative endpoint and schema only. The response is briefly edge-cacheable to reduce repeated upstream requests.
+
+
+## User-configurable integration settings
+
+The Settings workspace now reads the complete source catalogue through `GET /api/sources` and lets a workspace select or skip providers independently. Selection preferences are saved in the current browser only; they are not yet synchronized across accounts or workspaces.
+
+For providers that require an API key or paid access, the UI accepts a key temporarily in page memory and can export a local environment template plus a selected-source manifest. Secret values are never written to localStorage and are not submitted to the NEXORA server. The exported environment file must be added manually to a secure server-side secret manager (for example, Vercel project environment variables) before an existing server adapter can read it.
+
+Important current limitations:
+- The beta has no account authentication, per-user encrypted secret vault, or connected database persistence.
+- Exporting a key file does not activate an adapter. Only sources with implemented adapters can be queried today; other catalogue entries remain planned/unconnected.
+- OAuth and private account integrations require provider-specific authorization flows; a generic API-key field is not sufficient.
+- Paid plans and commercial-use rights must be confirmed with each provider.
+- Do not commit exported secret files to Git or share them publicly.
