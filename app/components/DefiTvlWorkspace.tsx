@@ -23,6 +23,19 @@ type Payload = {
   error?: { message?: string };
 };
 
+const SOURCE_SETTINGS_KEY = "nexora.source-settings.v1";
+function readEnabledSourceIds(): string[] {
+  const defaults = ["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "defillama"];
+  try {
+    const raw = window.localStorage.getItem(SOURCE_SETTINGS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as { enabled?: unknown };
+    return Array.isArray(parsed.enabled) ? parsed.enabled.filter((id): id is string => typeof id === "string") : defaults;
+  } catch {
+    return defaults;
+  }
+}
+
 const usd = (value: number) => new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 2
 }).format(value);
@@ -42,6 +55,7 @@ export default function DefiTvlWorkspace() {
     try {
       const params = new URLSearchParams({ view });
       if (view === "protocols" && query.trim()) params.set("q", query.trim());
+      params.set("sources", readEnabledSourceIds().includes("defillama") ? "defillama" : "");
       const response = await fetch(`/api/defi?${params.toString()}`, { cache: "no-store" });
       const data = await response.json() as Payload;
       if (!response.ok) throw new Error(data.error?.message ?? "DeFi snapshot failed.");
