@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import DiscoverWorkspace from "@/app/components/DiscoverWorkspace";
-import MarketVenueWorkspace from "@/app/components/MarketVenueWorkspace";\nimport DerivativesWorkspace from "@/app/components/DerivativesWorkspace";
+import MarketVenueWorkspace from "@/app/components/MarketVenueWorkspace";
+import DerivativesWorkspace from "@/app/components/DerivativesWorkspace";
 import DefiTvlWorkspace from "@/app/components/DefiTvlWorkspace";
 import SourceHealthWorkspace from "@/app/components/SourceHealthWorkspace";
 import SourceIntegrationsWorkspace from "@/app/components/SourceIntegrationsWorkspace";
