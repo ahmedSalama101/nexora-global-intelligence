@@ -10,7 +10,7 @@ This directory contains the commercial web application layer. The original Markd
 - Dashboard composition: Intelligence Pulse, independent Opportunity/Risk assessment panels, source coverage, market watch, activity feed, discovery queue, and trust controls.
 - Interaction foundations: navigation state, search filtering, watchlist save state, notifications/feedback, and research CTA.
 - CoinGecko Demo API adapter with server-side credential handling, entity search, and a timestamped market/metadata snapshot endpoint.
-- Maintained source registry with 182 distinct source records across 16 intelligence domains, documented in `SOURCE_CATALOG.md` and exposed through `GET /api/sources`. Five adapters are implemented: CoinGecko, Binance Spot, Coinbase Exchange, Kraken, and DeFiLlama.
+- Maintained source registry with 183 distinct source records across 16 intelligence domains, documented in `SOURCE_CATALOG.md` and exposed through `GET /api/sources`. Five market-data adapters are implemented, plus the TradingView display-only chart widget: CoinGecko, Binance Spot, Coinbase Exchange, Kraken, and DeFiLlama.
 - Read-only source inventory API at `GET /api/sources`, with domain/access-state/search filters, coverage counts, access requirements, source-family identifiers, commercial-use review flags, and explicit integration notes.
 - Evidence ledger entries preserve provider, source URL, provider update time, and retrieval time; provider-reported observations remain explicitly unverified.
 - Discover and Research workspaces let a user search, disambiguate an asset, and retrieve a source-attributed snapshot.
@@ -76,7 +76,7 @@ Key requirements:
 - `healthState`: filter by `NOT_CHECKED`, `HEALTHY`, `DEGRADED`, or `UNAVAILABLE`.
 - `q`: search source names, IDs, domains, and data types.
 
-The inventory currently contains 182 distinct source records and is a discovery/governance layer, not a live health monitor. Five adapters are implemented: CoinGecko asset search/detail, Binance Spot, Coinbase Exchange, Kraken market snapshots, and DeFiLlama protocol/chain TVL snapshots. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
+The inventory currently contains 183 distinct source records and is a discovery/governance layer, not a live health monitor. Five market-data adapters are implemented, plus the TradingView display-only chart widget: CoinGecko asset search/detail, Binance Spot, Coinbase Exchange, Kraken market snapshots, and DeFiLlama protocol/chain TVL snapshots. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
 
 ## Next implementation slices
 
@@ -150,3 +150,8 @@ The Vercel project is connected to this GitHub repository. The public production
 Vercel Firewall is enabled with the active custom rule `NEXORA API IP Rate Limit`: requests whose path begins with `/api` are limited to 100 requests per source IP per 60-second fixed window; excess requests are denied. This is an edge-level per-IP abuse control, not authentication, per-user quotas, or a substitute for a distributed application rate limiter after user accounts are introduced.
 
 The current Vercel project has no environment variables configured. Optional AI synthesis requires `NEXORA_AI_BASE_URL`, `NEXORA_AI_API_KEY`, and `NEXORA_AI_MODEL`. No database connection or authentication provider is configured. Do not treat the SQL schema baseline as live persistence or tenant authentication. Configure provider credentials through Vercel Project Settings → Environment Variables; never commit or expose secrets in client-side variables.
+
+
+## TradingView chart display integration
+
+The Market workspace embeds the official TradingView Advanced Chart Widget for the selected Binance USDT pair, with RSI and MACD panels. It is a human-facing visualization only. TradingView does not provide a general API to export widget market data or indicator values, and its widget content must not enter NEXORA's AI, evidence correlation, automated decision, risk scoring, or data redistribution pipelines. The widget keeps TradingView attribution visible. The source registry marks it LICENSE_REVIEW_REQUIRED and RESTRICTED; commercial launch requires a current terms and licensing review.
