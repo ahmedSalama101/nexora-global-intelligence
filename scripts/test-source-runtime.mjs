@@ -10,7 +10,7 @@ const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString(
 const { resolveMarketVenueSelection, resolveDefiSourceSelection } = await import(moduleUrl);
 
 const defaults = resolveMarketVenueSelection();
-assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken"]);
+assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken", "dexscreener"]);
 assert.deepEqual(defaults.rejected, []);
 
 const partial = resolveMarketVenueSelection(["kraken", "binance-spot", "kraken"]);
@@ -21,7 +21,7 @@ const unsupported = resolveMarketVenueSelection(["tradingview", "okx", "not-a-so
 assert.deepEqual(unsupported.selected, []);
 assert.deepEqual(unsupported.rejected, ["tradingview", "okx", "not-a-source"]);
 
-assert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection(["dexscreener", "DEXSCREENER"]), { selected: ["dexscreener"], rejected: [] });\nassert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(null).selected, defaults.selected);
 process.stdout.write("Source runtime selection tests passed.\\n");
 
