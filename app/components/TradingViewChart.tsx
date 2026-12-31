@@ -9,7 +9,7 @@ interface TradingViewChartProps {
 
 export default function TradingViewChart({ symbol }: TradingViewChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const normalized = symbol.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const normalized = symbol.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/USDT$/, "");
   const tradingViewSymbol = `BINANCE:${normalized || "BTC"}USDT`;
 
   useEffect(() => {
