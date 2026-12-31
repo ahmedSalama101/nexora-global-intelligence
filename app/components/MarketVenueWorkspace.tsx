@@ -104,7 +104,7 @@ export default function MarketVenueWorkspace() {
     {snapshot && <>
       <div className="market-summary-grid">
         <article className="panel market-summary-card"><small>MARKET SOURCE COVERAGE</small><b>{snapshot.successfulSources} <span>/ {snapshot.totalSources}</span></b><p>Successful source responses</p></article>
-        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{!comparableQuotes ? "Mixed quotes" : spread === null ? "—" : formatMarketMoney(spread, observations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>{comparableQuotes ? "Absolute spread across returned venues" : "USD and USDT quotes are kept separate"}</p></article>
+        <article className="panel market-summary-card"><small>OBSERVED PRICE RANGE</small><b>{!comparableQuotes ? "Mixed quotes" : spread === null ? "—" : formatMarketMoney(spread, exchangeObservations[0]?.observation?.quoteCurrency ?? "USD")}</b><p>{comparableQuotes ? "Absolute spread across returned exchange venues" : "USD and USDT quotes are kept separate"}</p></article>
         <article className="panel market-summary-card"><small>RELATIVE PRICE SPREAD</small><b>{!comparableQuotes ? "Not comparable" : spreadPct === null ? "—" : `${spreadPct.toFixed(4)}%`}</b><p>{comparableQuotes ? "Lowest to highest observed quote" : "Requires a common quote currency"}</p></article>
       </div>
 
