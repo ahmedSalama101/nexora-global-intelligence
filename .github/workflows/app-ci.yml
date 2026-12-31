@@ -58,6 +58,10 @@ jobs:
         run: npm install
       - name: Intelligence regression tests
         run: npm run test:evidence-correlation && npm run test:market-format
+      - name: Report dependency advisories
+        run: |
+          npm audit --json > /tmp/nexora-npm-audit.json || true
+          node -e "const a=require('/tmp/nexora-npm-audit.json'); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(JSON.stringify({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x === 'string' ? x : {name:x.name,title:x.title,url:x.url,range:x.range})}))"
       - name: Lint
         run: npm run lint
       - name: Build
