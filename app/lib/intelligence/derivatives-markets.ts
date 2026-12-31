@@ -80,7 +80,7 @@ export function parseBinanceDerivatives(payload: { premium?: unknown; interest?:
   const markPrice = numeric(premium.markPrice);
   const indexPrice = numeric(premium.indexPrice);
   const openInterestRaw = numeric(interest.openInterest);
-  const fundingRate = numeric(funding.fundingRate ?? premium.lastFundingRate);
+  const fundingRate = numeric(premium.lastFundingRate ?? funding.fundingRate);
   const openInterestUsd = openInterestRaw !== null && markPrice !== null ? openInterestRaw * markPrice : null;
   if (markPrice === null || markPrice <= 0) return error("binance-derivatives", "Binance USD-M Futures", new DerivativesRequestError("Binance returned an invalid mark price."));
   return ok({
@@ -109,7 +109,7 @@ export function parseBybitDerivatives(payload: { ticker?: unknown; interest?: un
   const markPrice = numeric(ticker.markPrice);
   const indexPrice = numeric(ticker.indexPrice);
   const openInterestRaw = numeric(interestItem.openInterest);
-  const fundingRate = numeric(fundingItem?.fundingRate ?? ticker.fundingRate);
+  const fundingRate = numeric(ticker.fundingRate ?? fundingItem?.fundingRate);
   const openInterestUsd = openInterestRaw !== null && markPrice !== null ? openInterestRaw * markPrice : null;
   if (markPrice === null || markPrice <= 0) return error("bybit-derivatives", "Bybit USDT Perpetual", new DerivativesRequestError("Bybit returned an invalid mark price."));
   return ok({
