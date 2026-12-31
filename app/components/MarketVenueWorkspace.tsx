@@ -61,7 +61,7 @@ export default function MarketVenueWorkspace() {
     try {
       const enabledSources = readEnabledSourceIds();
       setTradingViewEnabled(enabledSources.includes("tradingview"));
-      const marketSources = enabledSources.filter(id => ["binance-spot", "coinbase-exchange", "kraken", "dexscreener"].includes(id));
+      const marketSources = enabledSources.filter(id => ["binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp"].includes(id));
       const params = new URLSearchParams({ symbol: normalized, sources: marketSources.join(",") });
       const response = await fetch(`/api/market/venues?${params.toString()}`, { cache: "no-store" });
       const payload = await response.json() as MarketResponse;
