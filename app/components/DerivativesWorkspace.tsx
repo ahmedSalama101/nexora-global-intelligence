@@ -12,7 +12,7 @@ type Observation = {
 type ResponseData = {
   symbol: string; generatedAt: string; successfulSources: number; totalSources: number;
   venues: { sourceId: string; sourceName: string; status: "OK" | "ERROR"; observation: Observation | null; error: string | null }[];
-  liquidationFeed: { status: string; events: { id: string; sourceId: string; instrument: string; liquidationSide: "LONG" | "SHORT" | "UNKNOWN"; quantity: number; quantityUnit: string; price: number; notionalUsd: number | null; eventAt: string }[]; latestEventAt: string | null; limitation: string };
+  liquidationFeed: { status: string; events: { id: string; sourceId: string; instrument: string; liquidationSide: "LONG" | "SHORT" | "UNKNOWN"; quantity: number; quantityUnit: string; price: number; notionalUsd: number | null; eventAt: string }[]; latestEventAt: string | null; collectors?: { sourceId: string; state: string; lastConnectedAt: string | null; lastMessageAt: string | null; updatedAt: string; detail: string | null }[]; limitation: string };
   limitations: string[];
   error?: { message?: string };
 };
@@ -85,6 +85,14 @@ export default function DerivativesWorkspace() {
       </div>
       
       <div className="market-integrity-note"><ShieldCheck size={15}/><span>{data.liquidationFeed.limitation}</span></div>
+      <div className="collector-status-grid">
+        {(data.liquidationFeed.collectors ?? []).map(collector => <div className="collector-status-item" key={collector.sourceId}>
+          <span className={collector.state === "CONNECTED" ? "collector-dot connected" : "collector-dot"} />
+          <b>{collector.sourceId.replace("-derivatives", "")}</b>
+          <small>{collector.state.toLowerCase()} · last message {time(collector.lastMessageAt)}</small>
+        </div>)}
+        {!(data.liquidationFeed.collectors ?? []).length && <div className="collector-status-item"><b>Collector status not reported</b><small>Start the standalone worker after database migration.</small></div>}
+      </div>
       <div className="liquidation-events">
         <div className="panel-header"><div><div className="panel-kicker"><Activity size={13}/> LIQUIDATION TAPE</div><h3>Recent observed events</h3><p>Provider-specific public feed observations; not a total-market estimate.</p></div></div>
         {data.liquidationFeed.events.length ? <div className="venue-list">
