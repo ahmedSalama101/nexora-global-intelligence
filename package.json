@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test:evidence-correlation": "node scripts/test-evidence-correlation.mjs",
-    "test:market-format": "node scripts/test-market-format.mjs"
+    "test:market-format": "node scripts/test-market-format.mjs",
+    "test:market-symbol": "node scripts/test-market-symbol.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
