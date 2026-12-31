@@ -10,7 +10,7 @@ const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString(
 const { resolveMarketVenueSelection, resolveDefiSourceSelection, resolveAssetSearchSourceSelection } = await import(moduleUrl);
 
 const defaults = resolveMarketVenueSelection();
-assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken", "dexscreener"]);
+assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp"]);
 assert.deepEqual(defaults.rejected, []);
 
 const partial = resolveMarketVenueSelection(["kraken", "binance-spot", "kraken"]);
@@ -21,7 +21,8 @@ const unsupported = resolveMarketVenueSelection(["tradingview", "okx", "not-a-so
 assert.deepEqual(unsupported.selected, []);
 assert.deepEqual(unsupported.rejected, ["tradingview", "okx", "not-a-source"]);
 
-assert.deepEqual(resolveMarketVenueSelection(["dexscreener", "DEXSCREENER"]), { selected: ["dexscreener"], rejected: [] });\nassert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection(["dexscreener", "DEXSCREENER"]), { selected: ["dexscreener"], rejected: [] });
+assert.deepEqual(resolveMarketVenueSelection(["okx", "bybit", "bitstamp"]), { selected: ["okx", "bybit", "bitstamp"], rejected: [] });\nassert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(null).selected, defaults.selected);
 process.stdout.write("Source runtime selection tests passed.\\n");
 
@@ -38,7 +39,7 @@ const marketCompiled = ts.transpileModule(marketSource, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const marketModuleUrl = `data:text/javascript;base64,${Buffer.from(marketCompiled).toString("base64")}`;
-const { parseDexScreenerPairs } = await import(marketModuleUrl);
+const { parseDexScreenerPairs, parseOkxTicker, parseBybitTicker, parseBitstampTicker } = await import(marketModuleUrl);
 const dexResult = parseDexScreenerPairs({
   pairs: [
     { baseToken: { symbol: "ETH" }, quoteToken: { symbol: "USDC" }, priceUsd: "2500", volume: { h24: 120000 }, liquidity: { usd: 10000 }, priceChange: { h24: 2.5 }, url: "https://dexscreener.com/ethereum/pool-low" },
@@ -58,6 +59,28 @@ const noMatch = parseDexScreenerPairs({ pairs: [{ baseToken: { symbol: "BTC" }, 
 assert.equal(noMatch.status, "ERROR");
 const malformed = parseDexScreenerPairs({ pairs: "not-an-array" }, "ETH", "2026-12-31T00:00:00.000Z");
 assert.equal(malformed.status, "ERROR");
+
+const okxResult = parseOkxTicker({ code: "0", data: [{ instId: "BTC-USDT", last: "100000", open24h: "99000", high24h: "101000", low24h: "98000", vol24h: "12", volCcy24h: "1200000", ts: "1798675200000" }] }, "BTC", "2026-12-31T00:00:00.000Z");
+assert.equal(okxResult.status, "OK");
+assert.equal(okxResult.observation?.sourceId, "okx");
+assert.equal(okxResult.observation?.volume24hBase, 12);
+assert.equal(okxResult.observation?.volume24hQuote, 1200000);
+assert.equal(okxResult.observation?.priceChange24hPct, 1000 / 99000 * 100);
+assert.equal(parseOkxTicker({ code: "0", data: [{ instId: "ETH-USDT", last: "2000" }] }, "BTC", "2026-12-31T00:00:00.000Z").status, "ERROR");
+
+const bybitResult = parseBybitTicker({ retCode: 0, result: { category: "spot", list: [{ symbol: "BTCUSDT", lastPrice: "100000", prevPrice24h: "99000", price24hPcnt: "0.01", highPrice24h: "101000", lowPrice24h: "98000", volume24h: "12", turnover24h: "1200000" }] } }, "BTC", "2026-12-31T00:00:00.000Z");
+assert.equal(bybitResult.status, "OK");
+assert.equal(bybitResult.observation?.sourceId, "bybit");
+assert.equal(bybitResult.observation?.priceChange24hPct, 1);
+assert.equal(bybitResult.observation?.volume24hQuote, 1200000);
+assert.equal(parseBybitTicker({ retCode: 10001, result: { category: "spot", list: [] } }, "BTC", "2026-12-31T00:00:00.000Z").status, "ERROR");
+
+const bitstampResult = parseBitstampTicker({ last: "100000", open: "99000", high: "101000", low: "98000", volume: "12", timestamp: "1798675200" }, "BTC", "2026-12-31T00:00:00.000Z");
+assert.equal(bitstampResult.status, "OK");
+assert.equal(bitstampResult.observation?.sourceId, "bitstamp");
+assert.equal(bitstampResult.observation?.volume24hBase, 12);
+assert.equal(bitstampResult.observation?.quoteCurrency, "USD");
+assert.equal(parseBitstampTicker({ error: "unknown pair" }, "BTC", "2026-12-31T00:00:00.000Z").status, "ERROR");
 
 assert.deepEqual(resolveAssetSearchSourceSelection(), { selected: ["coingecko"], rejected: [] });
 assert.deepEqual(resolveAssetSearchSourceSelection(["CoinGecko", "coingecko"]), { selected: ["coingecko"], rejected: [] });
