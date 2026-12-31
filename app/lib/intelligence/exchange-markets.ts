@@ -5,6 +5,7 @@ export interface MarketVenueObservation {
   sourceName: string;
   sourceUrl: string;
   sourceFamily: string;
+  sourceKind: "EXCHANGE" | "AGGREGATOR";
   symbol: string;
   pair: string;
   quoteCurrency: string;
@@ -93,8 +94,9 @@ function result(
     status: "OK",
     error: null,
     observation: {
-      sourceId, sourceName, sourceUrl, sourceFamily, symbol, pair, quoteCurrency,
-      ...values, observedAt
+      sourceId, sourceName, sourceUrl, sourceFamily,
+      sourceKind: sourceId === "dexscreener" ? "AGGREGATOR" : "EXCHANGE",
+      symbol, pair, quoteCurrency, ...values, observedAt
     }
   };
 }
