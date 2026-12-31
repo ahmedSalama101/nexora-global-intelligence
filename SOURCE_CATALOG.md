@@ -1,6 +1,6 @@
 # NEXORA Source Catalogue
 
-**Catalogue edition:** 2026-12-30  
+**Catalogue edition:** 2026-12-31  
 **Registry implementation:** `app/lib/intelligence/source-catalog.ts`  
 **API:** `GET /api/sources`
 
@@ -11,7 +11,7 @@ This is the maintained source registry for NEXORA's crypto and cross-market inte
 ## Registry snapshot
 
 - Registered source records: **182**
-- Implemented adapter IDs: `coingecko`, `binance-spot`, `coinbase-exchange`, and `kraken`. CoinGecko requires its server-side API key; the three exchange market endpoints are public. Runtime health is request-specific and is not automatically persisted into the catalogue.
+- Implemented adapter IDs: `coingecko`, `binance-spot`, `coinbase-exchange`, `kraken`, and `defillama`. CoinGecko requires its server-side API key; the three exchange market endpoints and documented DeFiLlama TVL endpoints are public. Runtime health is request-specific and is not automatically persisted into the catalogue.
 - Duplicate IDs detected: **0** (none)
 - Every record has a canonical URL, source family, domain coverage, access state, integration state, health state, and commercial-use/attribution metadata.
 
