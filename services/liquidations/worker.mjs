@@ -39,6 +39,16 @@ async function persist(events) {
   }
 }
 
+async function updateCollector(sourceId, state, detail = null, messageSeen = false) {
+  try {
+    await pool.query(
+      "INSERT INTO market_liquidation_collector_status (source_id,state,last_connected_at,last_message_at,updated_at,detail) VALUES ($1,$2,CASE WHEN $2='CONNECTED' THEN now() ELSE NULL END,CASE WHEN $4 THEN now() ELSE NULL END,now(),$3) ON CONFLICT (source_id) DO UPDATE SET state=EXCLUDED.state,last_connected_at=CASE WHEN EXCLUDED.state='CONNECTED' THEN now() ELSE market_liquidation_collector_status.last_connected_at END,last_message_at=CASE WHEN $4 THEN now() ELSE market_liquidation_collector_status.last_message_at END,updated_at=now(),detail=EXCLUDED.detail",
+      [sourceId,state,detail,messageSeen]
+    );
+  } catch (error) {
+    process.stderr.write(JSON.stringify({level:"error",event:"collector_status_write_failed",source:sourceId,message:error.message})+"\\n");
+  }
+}
 function connect(name, url, subscribe, normalize, heartbeat) {
   let attempt = 0;
   const open = () => {
@@ -47,20 +57,23 @@ function connect(name, url, subscribe, normalize, heartbeat) {
     sockets.add(ws);
     ws.addEventListener("open", () => {
       attempt = 0;
+      void updateCollector(name, "CONNECTED", null, false);
       if (subscribe) ws.send(JSON.stringify(subscribe));
-      if (heartbeat) {
-        const timer = setInterval(() => {
-          if (ws.readyState === WebSocket.OPEN) ws.send(heartbeat);
-        }, 20_000);
-        heartbeatTimers.add(timer);
-        ws.addEventListener("close", () => { clearInterval(timer); heartbeatTimers.delete(timer); }, { once: true });
-      }
+      const timer = setInterval(() => {
+        if (ws.readyState === WebSocket.OPEN) {
+          if (heartbeat) ws.send(heartbeat);
+          void updateCollector(name, "CONNECTED", null, false);
+        }
+      }, 20_000);
+      heartbeatTimers.add(timer);
+      ws.addEventListener("close", () => { clearInterval(timer); heartbeatTimers.delete(timer); }, { once: true });
       process.stdout.write(JSON.stringify({ level:"info",event:"connected",source:name }) + "\n");
     });
     ws.addEventListener("message", message => {
       let payload;
       try { payload = JSON.parse(String(message.data)); }
       catch { return; }
+      void updateCollector(name, "CONNECTED", null, true);
       const events = normalize(payload);
       if (events.length) persist(events).catch(error =>
         process.stderr.write(JSON.stringify({ level:"error",source:name,message:error.message }) + "\n"));
@@ -71,6 +84,7 @@ function connect(name, url, subscribe, normalize, heartbeat) {
     });
     ws.addEventListener("close", () => {
       sockets.delete(ws);
+      void updateCollector(name, "DISCONNECTED", "WebSocket closed.", false);
       if (stopping) return;
       attempt += 1;
       const delay = Math.min(30_000, 1_000 * (2 ** Math.min(attempt - 1, 5)));
