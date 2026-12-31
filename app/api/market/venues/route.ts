@@ -1,19 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getIndependentMarketSnapshot } from "@/app/lib/intelligence/exchange-markets";
 import { correlateEvidence } from "@/app/lib/intelligence/evidence-correlation";
+import { normalizeAssetTicker } from "@/app/lib/intelligence/market-symbol";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const rawSymbol = request.nextUrl.searchParams.get("symbol") ?? "BTC";
-  const symbol = rawSymbol.trim().toUpperCase();
-
-  if (!/^[A-Z0-9]{2,15}$/.test(symbol)) {
+  const validation = normalizeAssetTicker(rawSymbol);
+  if (!validation.symbol) {
     return NextResponse.json({
-      error: { code: "INVALID_SYMBOL", message: "Symbol must contain 2–15 letters or numbers." }
+      error: { code: "INVALID_SYMBOL", message: validation.error ?? "Invalid asset ticker." }
     }, { status: 400 });
   }
+  const symbol = validation.symbol;
 
   const snapshot = await getIndependentMarketSnapshot(symbol);
   const observations = snapshot.venues.flatMap(({ observation }) => {
