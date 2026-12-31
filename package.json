@@ -11,7 +11,7 @@
     "test:market-format": "node scripts/test-market-format.mjs",
     "test:market-symbol": "node scripts/test-market-symbol.mjs",
     "test:source-health": "node scripts/test-source-health.mjs",
-    "test:source-runtime": "node scripts/test-source-runtime.mjs"
+    "test:source-runtime": "node scripts/test-source-runtime.mjs",\n    "test:derivatives": "node scripts/test-derivatives.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
