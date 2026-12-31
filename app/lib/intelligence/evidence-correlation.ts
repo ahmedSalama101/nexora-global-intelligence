@@ -168,10 +168,14 @@ export function correlateEvidence(
     const representedSources = new Set(items.map(item => item.sourceId));
     const independentFamilies = new Set<string>();
     const dependentSourceIds = new Set<string>();
-    for (const item of fresh) {
+    // Interpretations and hypotheses can explain evidence, but must never count
+    // as independent observations or create a numeric market-data conflict.
+    const freshObservations = fresh.filter(item => (item.kind ?? "OBSERVATION") === "OBSERVATION");
+    for (const item of freshObservations) {
       const ancestors = lineage(item, bySource);
-      const dependsOnRepresentedSource = [...ancestors].some(sourceId => representedSources.has(sourceId));
-      if (dependsOnRepresentedSource) {
+      // Be conservative: if lineage is declared, do not count the derived
+      // publisher as independent even when the upstream source is absent here.
+      if (ancestors.size > 0) {
         dependentSourceIds.add(item.sourceId);
       } else {
         independentFamilies.add(item.sourceFamily);
@@ -179,7 +183,7 @@ export function correlateEvidence(
     }
 
     const numericGroups = new Map<string, CorrelationEvidence[]>();
-    for (const item of fresh) {
+    for (const item of freshObservations) {
       if (item.numericValue === undefined || item.numericValue === null) continue;
       const key = item.unit?.trim().toLowerCase() ?? "";
       const group = numericGroups.get(key) ?? [];
@@ -233,7 +237,8 @@ export function correlateEvidence(
     },
     limitations: [
       "Exact duplicate grouping is a deterministic fingerprint, not semantic equivalence detection.",
-      "Source-family independence is only as accurate as the registered family and upstream-lineage metadata.",
+      "Source-family independence is conservative: any declared upstream lineage blocks independent counting, even when the upstream observation is absent from this batch.",
+      "Interpretations and hypotheses are retained in the evidence ledger but never count as independent observations or numeric conflicts.",
       "Numeric conflict detection compares values with the same claim key and unit; claim scope and market-pair comparability must be normalized upstream.",
       "Corroboration means two or more fresh, non-dependent source families; it does not prove a claim true.",
       "This engine does not calculate confidence, opportunity, risk, or investment outcomes.",
