@@ -72,7 +72,8 @@ function normalizeDerivativesSymbol(input: string): string {
 export function parseBinanceDerivatives(payload: { premium?: unknown; interest?: unknown; funding?: unknown; fundingInfo?: unknown }, symbol: string, observedAt: string): DerivativesVenueResult {
   const premium = record(payload.premium);
   const interest = record(payload.interest);
-  const funding = Array.isArray(payload.funding) ? record(payload.funding[0]) : record(payload.funding);\n  const fundingInfo = Array.isArray(payload.fundingInfo) ? (payload.fundingInfo as unknown[]).map(record).find(item => item?.symbol === `${symbol}USDT`) : null;
+  const funding = Array.isArray(payload.funding) ? record(payload.funding[0]) : record(payload.funding);
+  const fundingInfo = Array.isArray(payload.fundingInfo) ? (payload.fundingInfo as unknown[]).map(record).find(item => item?.symbol === `${symbol}USDT`) : null;
   const instrument = `${symbol}USDT`;
   if (!premium || premium.symbol !== instrument || !interest || interest.symbol !== instrument || !funding) {
     return error("binance-derivatives", "Binance USD-M Futures", new DerivativesRequestError("Binance returned no exact USD-M perpetual instrument."));
