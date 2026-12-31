@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
   if (selection.selected.length > 0 && snapshot.successfulSources === 0) {
     return NextResponse.json({
       ...response,
-      error: { code: "ALL_VENUES_UNAVAILABLE", message: "No exchange returned a valid market observation." }
+      error: { code: "ALL_VENUES_UNAVAILABLE", message: "No enabled market source returned a valid observation." }
     }, {
       status: 502,
       headers: { "Cache-Control": "public, s-maxage=10, stale-while-revalidate=20" }
