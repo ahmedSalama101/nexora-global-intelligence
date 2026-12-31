@@ -47,7 +47,7 @@ const envNameFor = (id: string) => id === "coingecko" ? "COINGECKO_DEMO_API_KEY"
 
 export default function SourceIntegrationsWorkspace() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [enabled, setEnabled] = useState<Set<string>>(new Set(["coingecko","binance-spot","coinbase-exchange","kraken","dexscreener","okx","bybit","bitstamp","kucoin","gateio","defillama"]));
+  const [enabled, setEnabled] = useState<Set<string>>(new Set(["coingecko","binance-spot","coinbase-exchange","kraken","dexscreener","okx","bybit","bitstamp","kucoin","gateio","binance-derivatives","bybit-derivatives","okx-derivatives","defillama"]));
   const [credentials, setCredentials] = useState<Record<string, string>>({});
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState("ALL");
