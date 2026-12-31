@@ -104,7 +104,7 @@ export function parseBybitDerivatives(payload: { ticker?: unknown; interest?: un
   const fundingResult = record(fundingRoot?.result);
   const fundingItem = Array.isArray(fundingResult?.list) ? record(fundingResult.list[0]) : null;
   const instrument = `${symbol}USDT`;
-  if (tickerRoot?.retCode !== 0 || tickerResult?.category !== "linear" || ticker?.symbol !== instrument || interestRoot?.retCode !== 0 || interestResult?.symbol !== instrument) {
+  if (tickerRoot?.retCode !== 0 || tickerResult?.category !== "linear" || ticker?.symbol !== instrument || interestRoot?.retCode !== 0 || interestResult?.symbol !== instrument || !interestItem) {
     return error("bybit-derivatives", "Bybit USDT Perpetual", new DerivativesRequestError("Bybit returned no exact linear perpetual instrument."));
   }
   const markPrice = numeric(ticker.markPrice);
