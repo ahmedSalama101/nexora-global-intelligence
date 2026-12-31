@@ -20,7 +20,7 @@ This document defines the target architecture. It does not claim that the integr
 
 ## 2. Source network by intelligence domain
 
-The following is a proposed source catalogue. Availability, commercial terms, API access, and endpoint coverage must be verified before enabling each adapter.
+The following is the maintained source catalogue. Availability, commercial terms, API access, and endpoint coverage must be verified before enabling each adapter. Five adapters currently exist: CoinGecko asset lookup/snapshot (key required), Binance Spot, Coinbase Exchange, Kraken Spot, and DeFiLlama public protocol/chain TVL snapshots. Adapter existence is not a health or licensing assertion.
 
 | Domain | Candidate sources | What NEXORA can establish |
 |---|---|---|
@@ -454,3 +454,4 @@ The engine:
 The market venue endpoint now includes an `evidenceCorrelation` result for successful venue last-price observations. The initial policy uses a 0.5% relative spread plus a small absolute floor for dispute detection; this is a conservative engineering default for the demo market slice, not a universal threshold. Corroboration means at least two fresh source families with no registered upstream dependency; it does not prove truth or authorize an Opportunity/Risk score.
 
 **Known limits:** exact fingerprints do not detect semantic paraphrases; lineage quality depends on source-registry metadata; quote conversion, pair liquidity, market manipulation, and claim-scope equivalence are not inferred. The current exchange adapters have no upstream aggregator lineage because they query exchange-native endpoints directly. The engine is stateless and does not yet persist correlation decisions to PostgreSQL.
+\n\n## Implemented DeFiLlama adapter (2026-12-31)\n\nThe app exposes `GET /api/defi?view=protocols&q=<query>` and `GET /api/defi?view=chains` using the documented free endpoints `/protocols` and `/v2/chains` on `api.llama.fi`. The adapter validates arrays and numeric TVL fields, filters malformed/negative values, retains source identity/family and retrieval timestamp, and deliberately leaves provider update time null. Results are provider-reported aggregates; they are not direct chain proofs and are not independent of data sources they aggregate. The endpoint uses a 60-second shared cache with 120-second stale-while-revalidate. Paid/pro-only endpoints are not used. See https://api-docs.defillama.com/.\n
