@@ -10,7 +10,7 @@ This directory contains the commercial web application layer. The original Markd
 - Dashboard composition: Intelligence Pulse, independent Opportunity/Risk assessment panels, source coverage, market watch, activity feed, discovery queue, and trust controls.
 - Interaction foundations: navigation state, search filtering, watchlist save state, notifications/feedback, and research CTA.
 - CoinGecko Demo API adapter with server-side credential handling, entity search, and a timestamped market/metadata snapshot endpoint.
-- Maintained source registry with 182 distinct source records across 16 intelligence domains, documented in `SOURCE_CATALOG.md` and exposed through `GET /api/sources`. Catalogue entries do not imply active integrations.
+- Maintained source registry with 182 distinct source records across 16 intelligence domains, documented in `SOURCE_CATALOG.md` and exposed through `GET /api/sources`. Five adapters are implemented: CoinGecko, Binance Spot, Coinbase Exchange, Kraken, and DeFiLlama.
 - Read-only source inventory API at `GET /api/sources`, with domain/access-state/search filters, coverage counts, access requirements, source-family identifiers, commercial-use review flags, and explicit integration notes.
 - Evidence ledger entries preserve provider, source URL, provider update time, and retrieval time; provider-reported observations remain explicitly unverified.
 - Discover and Research workspaces let a user search, disambiguate an asset, and retrieve a source-attributed snapshot.
@@ -19,14 +19,14 @@ This directory contains the commercial web application layer. The original Markd
 
 ## Data integrity and preview mode
 
-The initial UI is intentionally in **Preview / No live providers connected** mode.
+The deployed application currently exposes **read-only live market and DeFi snapshots**; broader intelligence modules remain preview foundations.
 
-- Market prices and percentage changes are not invented or displayed.
+- Live spot observations are available in the Market workspace from Binance Spot, Coinbase Exchange, and Kraken. Values remain venue-specific; USD and USDT are not silently combined.
 - Opportunity and Risk are shown as **Not assessed** until their independent inputs and scoring pipeline exist.
-- Source coverage remains unavailable until provider adapters return attributable observations.
+- The source catalogue reports implemented adapters separately from runtime health; health is not persisted and remains `NOT_CHECKED` until a persistent monitor exists.
 - The Intelligence Pulse is a visual scaffold only; its chart geometry is explicitly marked illustrative and must not be interpreted as historical or live activity.
 - The activity feed reports system setup state, not external ecosystem events.
-- A CoinGecko snapshot is not a full research run. It does not establish on-chain, security, tokenomics, governance, team, or counter-thesis findings.
+- DeFiLlama protocol and chain TVL snapshots are available through `GET /api/defi?view=protocols&q=aave` and `GET /api/defi?view=chains`. These are aggregator observations, not independent on-chain verification. It does not establish on-chain, security, tokenomics, governance, team, or counter-thesis findings.
 - Opportunity and Risk remain null until their independent evidence requirements are met.
 - Snapshot requests are currently stateless and are not persisted to a user account.
 - The provider API routes do not yet have user authentication or distributed rate limiting. Do not expose this preview build publicly with a paid provider key until those controls are implemented.
@@ -76,13 +76,13 @@ Key requirements:
 - `healthState`: filter by `NOT_CHECKED`, `HEALTHY`, `DEGRADED`, or `UNAVAILABLE`.
 - `q`: search source names, IDs, domains, and data types.
 
-The inventory currently contains 182 distinct source records and is a discovery/governance layer, not a live health monitor. Four adapters are implemented: CoinGecko asset search/detail plus independent Binance Spot, Coinbase Exchange, and Kraken market snapshots. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
+The inventory currently contains 182 distinct source records and is a discovery/governance layer, not a live health monitor. Five adapters are implemented: CoinGecko asset search/detail, Binance Spot, Coinbase Exchange, Kraken market snapshots, and DeFiLlama protocol/chain TVL snapshots. Catalogue entries do not imply that an adapter is connected, that a provider was queried, or that commercial redistribution is permitted. Runtime health probes and a provider-specific licensing review are required before changing access or integration states.
 
 ## Next implementation slices
 
 1. Replace the single-provider evidence shape with canonical source, observation, and claim contracts.
 2. Add persistence boundaries for research runs, source observations, source health, and provenance.
-3. Expand the provider registry beyond the initial exchange-native market adapters: DeFiLlama, official GitHub/governance sources, and explorer/RPC-backed on-chain data.
+3. Expand the provider registry beyond the initial exchange-native market adapters and DeFiLlama: official GitHub/governance sources, and explorer/RPC-backed on-chain data.
 4. Implement normalization, source-family deduplication, corroboration, conflict detection, and domain-specific freshness.
 5. Add authentication, tenant isolation, distributed rate limiting, and provider quotas before public exposure.
 6. Build claim-level evidence views, transparent confidence rationale, independent Opportunity/Risk scoring, and counter-thesis.
@@ -141,3 +141,4 @@ The first executable correlation slice is implemented in `app/lib/intelligence/e
 - Reports `INSUFFICIENT_EVIDENCE`, `SINGLE_FAMILY`, `CORROBORATED`, `DISPUTED`, or `STALE` without generating a confidence, opportunity, or risk score.
 
 The market endpoint currently supplies exchange-native observations with distinct source-family IDs. Its correlation payload is a deterministic comparison of returned venue prices, not a general proof of asset value. Thresholds are policy inputs and must be calibrated per claim type before wider deployment. Upstream lineage must be populated by each adapter; missing lineage can overstate independence. Semantic duplicate detection, claim normalization across different market pairs, persistent graph writes, and cross-domain correlation remain future work.
+\n\n## DeFiLlama protocol and chain snapshots\n\n`GET /api/defi?view=protocols&q=aave` searches the public protocol list by name, symbol, or category and returns up to 30 protocols sorted by reported TVL. `GET /api/defi?view=chains` returns current chain TVL. The adapter uses the documented free endpoints `https://api.llama.fi/protocols` and `https://api.llama.fi/v2/chains`, validates payload shape and non-negative finite TVL values, records NEXORA retrieval time, and leaves provider update time null because these endpoints do not supply a reliable per-record timestamp. Responses are cached for 60 seconds with a 120-second stale-while-revalidate window. DefiLlama is an aggregator; TVL is not a direct proof of contract balances and cannot be treated as independent corroboration of upstream sources. Commercial reuse/attribution terms must be reviewed before redistributing data.\n
