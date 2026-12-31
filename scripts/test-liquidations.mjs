@@ -45,6 +45,6 @@ assert.equal(normalizeOkxLiquidation({arg:{channel:"trades"},data:[]}).length,0)
 assert.match(binance[0].eventKey,/^[0-9a-f]{64}$/);
 assert.equal(normalizeBinanceLiquidation({
   e:"forceOrder",E:1798675200000,
-  o:{s:"BTCUSDT",S:"SELL",z:"1.5",ap:"99100",T:1798675199000,st:1}
+  o:{s:"BTCUSDT",S:"SELL",q:"2",p:"99000",ap:"99100",z:"1.5",T:1798675199000,st:1}
 })[0].eventKey,binance[0].eventKey);
 process.stdout.write("Liquidation normalization tests passed: provider mapping, units, timestamps, filtering and deterministic deduplication.\n");
