@@ -59,8 +59,9 @@ export default function MarketVenueWorkspace() {
   }
 
   const observations = snapshot?.venues.filter(item => item.observation) ?? [];
-  const prices = observations.map(item => item.observation!.lastPrice);
-  const quoteCurrencies = new Set(observations.map(item => item.observation!.quoteCurrency));
+  const exchangeObservations = observations.filter(item => item.observation?.sourceKind === "EXCHANGE");
+  const prices = exchangeObservations.map(item => item.observation!.lastPrice);
+  const quoteCurrencies = new Set(exchangeObservations.map(item => item.observation!.quoteCurrency));
   const comparableQuotes = quoteCurrencies.size === 1;
   const spread = comparableQuotes && prices.length > 1 ? Math.max(...prices) - Math.min(...prices) : null;
   const spreadPct = spread !== null && Math.min(...prices) > 0 ? spread / Math.min(...prices) * 100 : null;
