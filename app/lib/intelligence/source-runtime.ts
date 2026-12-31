@@ -60,3 +60,22 @@ export function resolveDefiSourceSelection(input?: readonly string[] | null): De
   }
   return { selected, rejected };
 }
+
+
+export type AssetSearchSourceSelectionResult = { selected: ("coingecko")[]; rejected: string[] };
+
+/** CoinGecko is currently the only executable asset-directory search adapter. */
+export function resolveAssetSearchSourceSelection(input?: readonly string[] | null): AssetSearchSourceSelectionResult {
+  if (input == null) return { selected: ["coingecko"], rejected: [] };
+  const selected: ("coingecko")[] = [];
+  const rejected: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of input) {
+    const id = raw.trim().toLowerCase();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    if (id === "coingecko") selected.push("coingecko");
+    else rejected.push(id);
+  }
+  return { selected, rejected };
+}
