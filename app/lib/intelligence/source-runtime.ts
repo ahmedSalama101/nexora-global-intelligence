@@ -48,6 +48,31 @@ export const DEFI_SOURCE_ADAPTERS = [
   { sourceId: "defillama", adapterId: "defillama", family: "defi-analytics-defillama" }
 ] as const;
 
+export const DERIVATIVES_SOURCE_ADAPTERS = [
+  { sourceId: "binance-derivatives", adapterId: "binance-derivatives", family: "exchange-binance-derivatives" },
+  { sourceId: "bybit-derivatives", adapterId: "bybit-derivatives", family: "exchange-bybit-derivatives" },
+  { sourceId: "okx-derivatives", adapterId: "okx-derivatives", family: "exchange-okx-derivatives" }
+] as const;
+
+export type DerivativesSourceSelectionResult = { selected: string[]; rejected: string[] };
+
+/** Derivatives selection is isolated from Spot venue selection and its IDs. */
+export function resolveDerivativesSourceSelection(input?: readonly string[] | null): DerivativesSourceSelectionResult {
+  const available = new Set<string>(DERIVATIVES_SOURCE_ADAPTERS.map(item => item.sourceId));
+  if (input == null) return { selected: [...available], rejected: [] };
+  const selected: string[] = [];
+  const rejected: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of input) {
+    const id = raw.trim().toLowerCase();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    if (available.has(id)) selected.push(id);
+    else rejected.push(id);
+  }
+  return { selected, rejected };
+}
+
 export type DefiSourceSelectionResult = { selected: string[]; rejected: string[] };
 
 /** Resolves DeFi providers only against adapters that are implemented and callable. */
