@@ -585,3 +585,10 @@ DEX Screener now has a read-only market adapter using its documented public pair
 ## Runtime selection enforcement
 
 The browser-saved source selection is forwarded by the Market, DeFi, Discover and Research workspaces to their respective API routes. Those routes enforce domain-specific allowlists: Binance Spot, Coinbase Exchange, Kraken and DEX Screener for market observations; DefiLlama for DeFi TVL; CoinGecko for asset discovery and provider snapshots. TradingView remains a display-only widget and is rendered only when selected. An empty selection performs no upstream request for that route. Selection is still browser-local and is not an authenticated workspace policy; unsupported catalogue entries remain non-executable.
+
+
+## Additional exchange market adapters
+
+The market runtime now includes read-only public Spot ticker adapters for OKX, Bybit and Bitstamp, alongside Binance Spot, Coinbase Exchange, Kraken and DEX Screener. OKX and Bybit are queried using their documented public market ticker endpoints; Bitstamp uses its public pair ticker endpoint. Requests are limited to the requested base asset and the adapter's explicitly selected quote pair (USDT for OKX/Bybit, USD for Bitstamp). Each parser validates the provider response and exact pair before producing an observation. Provider timestamps are retained when supplied; missing fields remain null rather than being inferred.
+
+The three exchange adapters are available in the Settings defaults, Market request allowlist and ephemeral source-health probes. Market source spreads compare only exchange-native observations with matching quote currencies; DEX Screener remains separately labeled as an aggregator. Public API access is not a grant of unrestricted commercial redistribution rights; review each provider's current terms and regional availability before launch.
