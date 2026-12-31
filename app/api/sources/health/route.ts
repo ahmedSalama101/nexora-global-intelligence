@@ -153,7 +153,6 @@ export async function GET() {
         typeof item.last === "string" && Number.isFinite(Number(item.last)))
     ),
     probeJson(
-    probeJson(
       "binance-derivatives", "Binance USD-M Futures",
       "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
       payload => isRecord(payload) && payload.symbol === "BTCUSDT" &&
@@ -174,6 +173,7 @@ export async function GET() {
         payload.data.some(item => isRecord(item) && item.instId === "BTC-USDT-SWAP" &&
           typeof item.markPx === "string" && Number.isFinite(Number(item.markPx)))
     ),
+    probeJson(
       "defillama", "DefiLlama",
       "https://api.llama.fi/v2/chains",
       payload => Array.isArray(payload) && payload.length > 0 &&
