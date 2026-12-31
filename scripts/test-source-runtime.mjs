@@ -17,9 +17,9 @@ const partial = resolveMarketVenueSelection(["kraken", "binance-spot", "kraken"]
 assert.deepEqual(partial.selected, ["kraken", "binance-spot"]);
 assert.deepEqual(partial.rejected, []);
 
-const unsupported = resolveMarketVenueSelection(["tradingview", "okx", "not-a-source", ""]);
+const unsupported = resolveMarketVenueSelection(["tradingview", "kucoin", "not-a-source", ""]);
 assert.deepEqual(unsupported.selected, []);
-assert.deepEqual(unsupported.rejected, ["tradingview", "okx", "not-a-source"]);
+assert.deepEqual(unsupported.rejected, ["tradingview", "kucoin", "not-a-source"]);
 
 assert.deepEqual(resolveMarketVenueSelection(["dexscreener", "DEXSCREENER"]), { selected: ["dexscreener"], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(["okx", "bybit", "bitstamp"]), { selected: ["okx", "bybit", "bitstamp"], rejected: [] });
