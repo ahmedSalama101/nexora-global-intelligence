@@ -160,3 +160,15 @@ The Market workspace embeds the official TradingView Advanced Chart Widget for t
 ## Source health endpoint
 
 `GET /api/sources/health` performs read-only runtime probes for the implemented Binance Spot, Coinbase Exchange, Kraken, and DefiLlama adapters. CoinGecko is probed only when its demo API key is configured. TradingView is excluded because it is display-only. Results are ephemeral and do not represent historical uptime or an SLA; source catalogue health fields are not mutated.
+
+
+## Source runtime selection (market venues)
+
+The first executable source-selection slice is available on `GET /api/market/venues?symbol=BTC&sources=binance-spot,kraken`.
+
+- `app/lib/intelligence/source-runtime.ts` is the allowlist registry for executable market venue adapters.
+- The market collector now runs only the selected venue adapters; omitted `sources` preserves the existing three-venue default.
+- Empty `sources=` intentionally schedules no venue calls. Unknown, unimplemented, and display-only sources (including TradingView) are rejected with HTTP 400 and an explicit list rather than silently queried.
+- `scripts/test-source-runtime.mjs` checks defaults, partial selections, duplicates, empty selections, and rejection of unsupported sources. CI runs this regression suite.
+
+**Scope limitation:** this endpoint accepts an explicit request-level selection; it is not yet reading the Settings page's browser-local manifest or the new workspace database tables. DeFiLlama and CoinGecko selection, authenticated per-workspace persistence, encrypted-secret retrieval, and a cross-domain durable scheduler remain subsequent integration work. No source is activated merely by appearing in the catalogue.
