@@ -6,6 +6,19 @@ import type { EntitySearchResult, ResearchSnapshot } from "@/app/lib/intelligenc
 
 type ApiFailure = { error?: { message?: string; code?: string } };
 
+const SOURCE_SETTINGS_KEY = "nexora.source-settings.v1";
+function readEnabledSourceIds(): string[] {
+  const defaults = ["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "defillama"];
+  try {
+    const raw = window.localStorage.getItem(SOURCE_SETTINGS_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as { enabled?: unknown };
+    return Array.isArray(parsed.enabled) ? parsed.enabled.filter((id): id is string => typeof id === "string") : defaults;
+  } catch {
+    return defaults;
+  }
+}
+
 function formatNumber(value: number | null, currency = false): string {
   if (value === null) return "Not reported";
   return new Intl.NumberFormat("en-US", currency
@@ -40,12 +53,14 @@ export default function DiscoverWorkspace({ mode = "Discover" }: { mode?: "Disco
     setSelected(null);
     setResults([]);
     try {
-      const response = await fetch(`/api/entities/search?q=${encodeURIComponent(query.trim())}`, { cache: "no-store" });
+      const enabledSources = readEnabledSourceIds();
+      const params = new URLSearchParams({ q: query.trim(), sources: enabledSources.includes("coingecko") ? "coingecko" : "" });
+      const response = await fetch(`/api/entities/search?${params.toString()}`, { cache: "no-store" });
       const payload = await response.json() as { results?: EntitySearchResult[]; retrievedAt?: string } & ApiFailure;
       if (!response.ok) throw new Error(payload.error?.message ?? "Search failed.");
       setResults(Array.isArray(payload.results) ? payload.results : []);
       setRetrievedAt(payload.retrievedAt ?? null);
-      if (!payload.results?.length) setError("No matching assets were returned by the provider.");
+      if (!payload.results?.length) setError(enabledSources.includes("coingecko") ? "No matching assets were returned by the provider." : "CoinGecko is disabled in your saved source preferences.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Search failed. Retry.");
     } finally {
@@ -62,7 +77,7 @@ export default function DiscoverWorkspace({ mode = "Discover" }: { mode?: "Disco
       const response = await fetch("/api/research", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ coinId: selected.id })
+        body: JSON.stringify({ coinId: selected.id, sourceIds: readEnabledSourceIds().filter(id => id === "coingecko") })
       });
       const payload = await response.json() as ResearchSnapshot & ApiFailure;
       if (!response.ok) throw new Error(payload.error?.message ?? "Snapshot request failed.");
