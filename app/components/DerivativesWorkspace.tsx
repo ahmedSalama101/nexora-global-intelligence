@@ -13,6 +13,7 @@ type ResponseData = {
   symbol: string; generatedAt: string; successfulSources: number; totalSources: number;
   venues: { sourceId: string; sourceName: string; status: "OK" | "ERROR"; observation: Observation | null; error: string | null }[];
   liquidationFeed: { status: string; events: { id: string; sourceId: string; instrument: string; liquidationSide: "LONG" | "SHORT" | "UNKNOWN"; quantity: number; quantityUnit: string; price: number; priceType: string; notionalUsd: number | null; eventAt: string }[]; latestEventAt: string | null; collectors?: { sourceId: string; state: string; lastConnectedAt: string | null; lastMessageAt: string | null; updatedAt: string; detail: string | null }[]; limitation: string };
+  liquidationContext: { eventId: string; eventSourceId: string; observationSourceId: string; timeDeltaMs: number; interpretation: "TEMPORAL_CONTEXT_ONLY" }[];
   limitations: string[];
   error?: { message?: string };
 };
@@ -94,10 +95,10 @@ export default function DerivativesWorkspace() {
         {!(data.liquidationFeed.collectors ?? []).length && <div className="collector-status-item"><b>Collector status not reported</b><small>Start the standalone worker after database migration.</small></div>}
       </div>
       <div className="liquidation-events">
-        <div className="panel-header"><div><div className="panel-kicker"><Activity size={13}/> LIQUIDATION TAPE</div><h3>Recent observed events</h3><p>Provider-specific public feed observations; not a total-market estimate.</p></div></div>
+        <div className="panel-header"><div><div className="panel-kicker"><Activity size={13}/> LIQUIDATION TAPE</div><h3>Recent observed events</h3><p>Provider-specific observations; {data.liquidationContext.length} time-aligned context links within five minutes. Context is not causation.</p></div></div>
         {data.liquidationFeed.events.length ? <div className="venue-list">
           {data.liquidationFeed.events.slice(0, 20).map(event => <article className="venue-row liquidation-event-row" key={event.id}>
-            <div className="venue-identity"><span className="venue-mark">{event.liquidationSide === "LONG" ? "L" : event.liquidationSide === "SHORT" ? "S" : "?"}</span><div><b>{event.liquidationSide} liquidation</b><small>{event.sourceId.replace("-derivatives", "")} · {event.instrument}</small></div></div>
+            <div className="venue-identity"><span className="venue-mark">{event.liquidationSide === "LONG" ? "L" : event.liquidationSide === "SHORT" ? "S" : "?"}</span><div><b>{event.liquidationSide} liquidation</b><small>{event.sourceId.replace("-derivatives", "")} · {event.instrument} · {data.liquidationContext.filter(link => link.eventId === event.id).length} nearby context links</small></div></div>
             <div className="derivatives-metrics liquidation-event-metrics">
               <div><small>SIZE</small><b>{compact(event.quantity)}</b><small>{event.quantityUnit.replaceAll("_", " ")}</small></div>
               <div><small>REFERENCE PRICE</small><b>{money(event.price)}</b><small>{event.priceType.replaceAll("_", " ").toLowerCase()}</small></div><div><small>USD NOTIONAL</small><b>{event.notionalUsd === null ? "Unavailable" : money(event.notionalUsd)}</b></div>
