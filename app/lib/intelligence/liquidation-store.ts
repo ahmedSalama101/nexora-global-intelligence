@@ -34,7 +34,7 @@ export async function getRecentLiquidationFeed(symbol: string, limit = 100) {
   };
   const result = await db.query(
     `SELECT id,source_id,symbol,instrument,liquidation_side,order_side,quantity,quantity_unit,
-            price,notional_usd,event_at,observed_at
+            price,price_type,notional_usd,event_at,observed_at
        FROM market_liquidation_events
       WHERE symbol = $1 AND event_at >= now() - interval '24 hours'
       ORDER BY event_at DESC LIMIT $2`,
@@ -44,7 +44,7 @@ export async function getRecentLiquidationFeed(symbol: string, limit = 100) {
   const events = result.rows.map(row => ({
     id: String(row.id), sourceId: row.source_id, symbol: row.symbol, instrument: row.instrument,
     liquidationSide: row.liquidation_side, orderSide: row.order_side,
-    quantity: Number(row.quantity), quantityUnit: row.quantity_unit, price: Number(row.price),
+    quantity: Number(row.quantity), quantityUnit: row.quantity_unit, price: Number(row.price), priceType: row.price_type,
     notionalUsd: row.notional_usd === null ? null : Number(row.notional_usd),
     eventAt: new Date(row.event_at).toISOString(), observedAt: new Date(row.observed_at).toISOString()
   })) as LiquidationFeedEvent[];
