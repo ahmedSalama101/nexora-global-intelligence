@@ -42,7 +42,9 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` and add a server-side `COINGECKO_DEMO_API_KEY`. Obtain the key from CoinGecko's API account. Do not use a `NEXT_PUBLIC_` prefix. Without the key, Discover returns an explicit provider-not-configured response.\n\nOpen http://localhost:3000.
+Copy `.env.example` to `.env.local` and add a server-side `COINGECKO_DEMO_API_KEY`. Obtain the key from CoinGecko's API account. Do not use a `NEXT_PUBLIC_` prefix. Without the key, Discover returns an explicit provider-not-configured response.
+
+Open http://localhost:3000.
 
 ## Validation
 
@@ -141,7 +143,12 @@ The first executable correlation slice is implemented in `app/lib/intelligence/e
 - Reports `INSUFFICIENT_EVIDENCE`, `SINGLE_FAMILY`, `CORROBORATED`, `DISPUTED`, or `STALE` without generating a confidence, opportunity, or risk score.
 
 The market endpoint currently supplies exchange-native observations with distinct source-family IDs. Its correlation payload is a deterministic comparison of returned venue prices, not a general proof of asset value. Thresholds are policy inputs and must be calibrated per claim type before wider deployment. Upstream lineage must be populated by each adapter; missing lineage can overstate independence. Semantic duplicate detection, claim normalization across different market pairs, persistent graph writes, and cross-domain correlation remain future work.
-\n\n## DeFiLlama protocol and chain snapshots\n\n`GET /api/defi?view=protocols&q=aave` searches the public protocol list by name, symbol, or category and returns up to 30 protocols sorted by reported TVL. `GET /api/defi?view=chains` returns current chain TVL. The adapter uses the documented free endpoints `https://api.llama.fi/protocols` and `https://api.llama.fi/v2/chains`, validates payload shape and non-negative finite TVL values, records NEXORA retrieval time, and leaves provider update time null because these endpoints do not supply a reliable per-record timestamp. Responses are cached for 60 seconds with a 120-second stale-while-revalidate window. DefiLlama is an aggregator; TVL is not a direct proof of contract balances and cannot be treated as independent corroboration of upstream sources. Commercial reuse/attribution terms must be reviewed before redistributing data.\n
+
+
+## DeFiLlama protocol and chain snapshots
+
+`GET /api/defi?view=protocols&q=aave` searches the public protocol list by name, symbol, or category and returns up to 30 protocols sorted by reported TVL. `GET /api/defi?view=chains` returns current chain TVL. The adapter uses the documented free endpoints `https://api.llama.fi/protocols` and `https://api.llama.fi/v2/chains`, validates payload shape and non-negative finite TVL values, records NEXORA retrieval time, and leaves provider update time null because these endpoints do not supply a reliable per-record timestamp. Responses are cached for 60 seconds with a 120-second stale-while-revalidate window. DefiLlama is an aggregator; TVL is not a direct proof of contract balances and cannot be treated as independent corroboration of upstream sources. Commercial reuse/attribution terms must be reviewed before redistributing data.
+
 
 ## Public beta deployment and edge protection
 
