@@ -12,7 +12,7 @@ type Observation = {
 type ResponseData = {
   symbol: string; generatedAt: string; successfulSources: number; totalSources: number;
   venues: { sourceId: string; sourceName: string; status: "OK" | "ERROR"; observation: Observation | null; error: string | null }[];
-  liquidationFeed: { status: string; events: { id: string; sourceId: string; instrument: string; liquidationSide: "LONG" | "SHORT" | "UNKNOWN"; quantity: number; quantityUnit: string; price: number; notionalUsd: number | null; eventAt: string }[]; latestEventAt: string | null; collectors?: { sourceId: string; state: string; lastConnectedAt: string | null; lastMessageAt: string | null; updatedAt: string; detail: string | null }[]; limitation: string };
+  liquidationFeed: { status: string; events: { id: string; sourceId: string; instrument: string; liquidationSide: "LONG" | "SHORT" | "UNKNOWN"; quantity: number; quantityUnit: string; price: number; priceType: string; notionalUsd: number | null; eventAt: string }[]; latestEventAt: string | null; collectors?: { sourceId: string; state: string; lastConnectedAt: string | null; lastMessageAt: string | null; updatedAt: string; detail: string | null }[]; limitation: string };
   limitations: string[];
   error?: { message?: string };
 };
@@ -100,7 +100,7 @@ export default function DerivativesWorkspace() {
             <div className="venue-identity"><span className="venue-mark">{event.liquidationSide === "LONG" ? "L" : event.liquidationSide === "SHORT" ? "S" : "?"}</span><div><b>{event.liquidationSide} liquidation</b><small>{event.sourceId.replace("-derivatives", "")} · {event.instrument}</small></div></div>
             <div className="derivatives-metrics liquidation-event-metrics">
               <div><small>SIZE</small><b>{compact(event.quantity)}</b><small>{event.quantityUnit.replaceAll("_", " ")}</small></div>
-              <div><small>PRICE</small><b>{money(event.price)}</b><small>{event.notionalUsd === null ? "Notional unavailable" : money(event.notionalUsd)}</small></div>
+              <div><small>REFERENCE PRICE</small><b>{money(event.price)}</b><small>{event.priceType.replaceAll("_", " ").toLowerCase()}</small></div><div><small>USD NOTIONAL</small><b>{event.notionalUsd === null ? "Unavailable" : money(event.notionalUsd)}</b></div>
               <div><small>EVENT TIME</small><b>{time(event.eventAt)}</b></div>
             </div>
           </article>)}
