@@ -39,7 +39,8 @@ const okx = parseOkxDerivatives({
 assert.equal(okx.status, "OK");
 assert.equal(okx.observation?.openInterestUnit, "CONTRACTS");
 assert.equal(okx.observation?.openInterestUsd, 5005000000);
-assert.equal(okx.observation?.indexPrice, 100000);\nassert.equal(okx.observation?.fundingIntervalHours, 8);
+assert.equal(okx.observation?.indexPrice, 100000);
+assert.equal(okx.observation?.fundingIntervalHours, 8);
 assert.equal(parseOkxDerivatives({ ticker: { code: "0", data: [{ instId: "ETH-USDT-SWAP", markPx: "1" }] } }, "BTC", now).status, "ERROR");
 
 const runtimeSource = await readFile(new URL("../app/lib/intelligence/source-runtime.ts", import.meta.url), "utf8");
