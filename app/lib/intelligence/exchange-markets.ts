@@ -201,7 +201,7 @@ async function kraken(symbol: string, observedAt: string): Promise<MarketVenueRe
   }
 }
 
-export async function getIndependentMarketSnapshot(symbolInput: string): Promise<{
+export async function getIndependentMarketSnapshot(symbolInput: string, enabledSourceIds?: readonly MarketVenueId[]): Promise<{
   symbol: string;
   generatedAt: string;
   successfulSources: number;
@@ -210,11 +210,13 @@ export async function getIndependentMarketSnapshot(symbolInput: string): Promise
 }> {
   const symbol = symbolInput.trim().toUpperCase();
   const generatedAt = new Date().toISOString();
-  const venues = await Promise.all([
-    binance(symbol, generatedAt),
-    coinbase(symbol, generatedAt),
-    kraken(symbol, generatedAt)
-  ]);
+  const selected = enabledSourceIds ?? ["binance-spot", "coinbase-exchange", "kraken"];
+  const adapters: Record<MarketVenueId, (asset: string, at: string) => Promise<MarketVenueResult>> = {
+    "binance-spot": binance,
+    "coinbase-exchange": coinbase,
+    kraken
+  };
+  const venues = await Promise.all(selected.map(sourceId => adapters[sourceId](symbol, generatedAt)));
   return {
     symbol,
     generatedAt,
