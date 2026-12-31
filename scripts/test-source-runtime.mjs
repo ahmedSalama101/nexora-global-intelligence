@@ -7,7 +7,7 @@ const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
-const { resolveMarketVenueSelection } = await import(moduleUrl);
+const { resolveMarketVenueSelection, resolveDefiSourceSelection } = await import(moduleUrl);
 
 const defaults = resolveMarketVenueSelection();
 assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken"]);
@@ -24,3 +24,11 @@ assert.deepEqual(unsupported.rejected, ["tradingview", "okx", "not-a-source"]);
 assert.deepEqual(resolveMarketVenueSelection([]), { selected: [], rejected: [] });
 assert.deepEqual(resolveMarketVenueSelection(null).selected, defaults.selected);
 process.stdout.write("Source runtime selection tests passed.\\n");
+
+const defiDefaults = resolveDefiSourceSelection();
+assert.deepEqual(defiDefaults, { selected: ["defillama"], rejected: [] });
+assert.deepEqual(resolveDefiSourceSelection(["defillama", "defillama"]), { selected: ["defillama"], rejected: [] });
+assert.deepEqual(resolveDefiSourceSelection(["defillama", "tokenterminal", "tradingview"]), {
+  selected: ["defillama"], rejected: ["tokenterminal", "tradingview"]
+});
+assert.deepEqual(resolveDefiSourceSelection([]), { selected: [], rejected: [] });
