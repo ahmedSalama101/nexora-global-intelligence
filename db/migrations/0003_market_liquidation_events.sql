@@ -14,6 +14,7 @@ CREATE TABLE market_liquidation_events (
   quantity numeric(38,18) NOT NULL CHECK (quantity > 0),
   quantity_unit text NOT NULL CHECK (quantity_unit IN ('BASE_ASSET','CONTRACTS','PROVIDER_SIZE')),
   price numeric(38,18) NOT NULL CHECK (price > 0),
+  price_type text NOT NULL CHECK (price_type IN ('AVERAGE_EXECUTION_PRICE','BANKRUPTCY_PRICE')),
   notional_usd numeric(38,18) CHECK (notional_usd IS NULL OR notional_usd > 0),
   event_at timestamptz NOT NULL,
   source_url text NOT NULL,
