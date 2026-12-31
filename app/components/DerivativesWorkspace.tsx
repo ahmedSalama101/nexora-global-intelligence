@@ -25,8 +25,8 @@ function enabledSources(): string[] {
     const saved = window.localStorage.getItem(SETTINGS_KEY);
     if (!saved) return [...DERIVATIVE_SOURCES];
     const enabled = (JSON.parse(saved) as { enabled?: unknown }).enabled;
-    const selected = Array.isArray(enabled) ? enabled.filter((item): item is string => typeof item === "string" && DERIVATIVE_SOURCES.includes(item)) : [];
-    return selected.length ? selected : [...DERIVATIVE_SOURCES];
+    if (!Array.isArray(enabled)) return [...DERIVATIVE_SOURCES];
+    return enabled.filter((item): item is string => typeof item === "string" && DERIVATIVE_SOURCES.includes(item));
   } catch { return [...DERIVATIVE_SOURCES]; }
 }
 function money(value: number | null): string {
