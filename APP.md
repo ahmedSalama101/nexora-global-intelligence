@@ -125,3 +125,17 @@ Without credentials, the API returns `aiSynthesis.status = NOT_CONFIGURED` and c
 A provider-neutral PostgreSQL persistence baseline is defined in `db/migrations/0001_intelligence_graph.sql`, with setup and tenant-isolation requirements in `db/README.md`. It covers workspaces, entities, observations, claims, evidence links, relationships, research runs, agent tasks, model telemetry, gated assessments, watchlists, alerts, artifacts, and audit events. Workspace-scoped tables enable row-level security.
 
 **Status:** schema only. A database host, connection string, migration runner, authentication provider, and live migration have not been configured or tested. The app does not yet persist research history. The authenticated server must set `app.user_id` transaction-locally; the client must never control this value.
+
+
+## Deterministic evidence correlation
+
+The first executable correlation slice is implemented in `app/lib/intelligence/evidence-correlation.ts` and is now applied to independent exchange last-price observations by `GET /api/market/venues`.
+
+- Preserves all input evidence IDs and source attribution; duplicate detection creates clusters and never deletes records.
+- Detects exact normalized duplicates using entity, claim, unit, and value fingerprints.
+- Tracks direct and transitive upstream source lineage so republished observations are not counted as independent corroboration when lineage is registered.
+- Applies claim-specific freshness windows (24 hours by default) and rejects future-dated observations from the fresh set.
+- Detects material numeric disagreement only within the same claim and unit; USD and USDT remain separate.
+- Reports `INSUFFICIENT_EVIDENCE`, `SINGLE_FAMILY`, `CORROBORATED`, `DISPUTED`, or `STALE` without generating a confidence, opportunity, or risk score.
+
+The market endpoint currently supplies exchange-native observations with distinct source-family IDs. Its correlation payload is a deterministic comparison of returned venue prices, not a general proof of asset value. Thresholds are policy inputs and must be calibrated per claim type before wider deployment. Upstream lineage must be populated by each adapter; missing lineage can overstate independence. Semantic duplicate detection, claim normalization across different market pairs, persistent graph writes, and cross-domain correlation remain future work.
