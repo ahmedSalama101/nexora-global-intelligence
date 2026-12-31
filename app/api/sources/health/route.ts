@@ -136,6 +136,22 @@ export async function GET() {
       payload => isRecord(payload) && typeof payload.last === "string" &&
         Number.isFinite(Number(payload.last))
     ),
+
+    probeJson(
+      "kucoin", "KuCoin",
+      "https://api.kucoin.com/api/v1/market/allTickers",
+      payload => isRecord(payload) && payload.code === "200000" && isRecord(payload.data) &&
+        Array.isArray(payload.data.ticker) && payload.data.ticker.some(item =>
+          isRecord(item) && item.symbol === "BTC-USDT" &&
+          typeof item.last === "string" && Number.isFinite(Number(item.last)))
+    ),
+    probeJson(
+      "gateio", "Gate.io",
+      "https://api.gateio.ws/api/v4/spot/tickers?currency_pair=BTC_USDT",
+      payload => Array.isArray(payload) && payload.some(item =>
+        isRecord(item) && item.currency_pair === "BTC_USDT" &&
+        typeof item.last === "string" && Number.isFinite(Number(item.last)))
+    ),
     probeJson(
       "defillama", "DefiLlama",
       "https://api.llama.fi/v2/chains",
@@ -157,7 +173,7 @@ export async function GET() {
     summary,
     probes,
     limitations: [
-      "This endpoint performs read-only, live probes of nine implemented API adapters; TradingView is display-only and is intentionally excluded.",
+      "This endpoint performs read-only, live probes of eleven implemented API adapters; TradingView is display-only and is intentionally excluded.",
       "A successful probe validates only the sampled endpoint and response shape, not complete provider coverage or data correctness.",
       "Probe results are ephemeral and are not persisted; they do not represent historical uptime, SLA, or continuous monitoring.",
       "CoinGecko remains NOT_CHECKED until COINGECKO_DEMO_API_KEY is configured.",
