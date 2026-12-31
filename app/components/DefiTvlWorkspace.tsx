@@ -25,7 +25,7 @@ type Payload = {
 
 const SOURCE_SETTINGS_KEY = "nexora.source-settings.v1";
 function readEnabledSourceIds(): string[] {
-  const defaults = ["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "defillama"];
+  const defaults = ["coingecko", "binance-spot", "coinbase-exchange", "kraken", "dexscreener", "okx", "bybit", "bitstamp", "defillama"];
   try {
     const raw = window.localStorage.getItem(SOURCE_SETTINGS_KEY);
     if (!raw) return defaults;
