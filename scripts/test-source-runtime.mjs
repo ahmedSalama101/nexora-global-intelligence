@@ -7,7 +7,7 @@ const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`;
-const { resolveMarketVenueSelection, resolveDefiSourceSelection } = await import(moduleUrl);
+const { resolveMarketVenueSelection, resolveDefiSourceSelection, resolveAssetSearchSourceSelection } = await import(moduleUrl);
 
 const defaults = resolveMarketVenueSelection();
 assert.deepEqual(defaults.selected, ["binance-spot", "coinbase-exchange", "kraken", "dexscreener"]);
@@ -58,3 +58,10 @@ const noMatch = parseDexScreenerPairs({ pairs: [{ baseToken: { symbol: "BTC" }, 
 assert.equal(noMatch.status, "ERROR");
 const malformed = parseDexScreenerPairs({ pairs: "not-an-array" }, "ETH", "2026-12-31T00:00:00.000Z");
 assert.equal(malformed.status, "ERROR");
+
+assert.deepEqual(resolveAssetSearchSourceSelection(), { selected: ["coingecko"], rejected: [] });
+assert.deepEqual(resolveAssetSearchSourceSelection(["CoinGecko", "coingecko"]), { selected: ["coingecko"], rejected: [] });
+assert.deepEqual(resolveAssetSearchSourceSelection([]), { selected: [], rejected: [] });
+assert.deepEqual(resolveAssetSearchSourceSelection(["coingecko", "coinmarketcap", "tradingview"]), {
+  selected: ["coingecko"], rejected: ["coinmarketcap", "tradingview"]
+});
