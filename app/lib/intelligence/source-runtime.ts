@@ -36,3 +36,27 @@ export function resolveMarketVenueSelection(input?: readonly string[] | null): S
   }
   return { selected, rejected };
 }
+
+
+export const DEFI_SOURCE_ADAPTERS = [
+  { sourceId: "defillama", adapterId: "defillama", family: "defi-analytics-defillama" }
+] as const;
+
+export type DefiSourceSelectionResult = { selected: string[]; rejected: string[] };
+
+/** Resolves DeFi providers only against adapters that are implemented and callable. */
+export function resolveDefiSourceSelection(input?: readonly string[] | null): DefiSourceSelectionResult {
+  const available = new Set<string>(DEFI_SOURCE_ADAPTERS.map(item => item.sourceId));
+  if (input == null) return { selected: [...available], rejected: [] };
+  const selected: string[] = [];
+  const rejected: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of input) {
+    const id = raw.trim().toLowerCase();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    if (!available.has(id)) rejected.push(id);
+    else selected.push(id);
+  }
+  return { selected, rejected };
+}
