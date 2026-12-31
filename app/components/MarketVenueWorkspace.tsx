@@ -45,6 +45,7 @@ export default function MarketVenueWorkspace() {
   const [snapshot, setSnapshot] = useState<MarketResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [tradingViewEnabled, setTradingViewEnabled] = useState(false);
 
   async function loadMarket(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,6 +60,7 @@ export default function MarketVenueWorkspace() {
     setError("");
     try {
       const enabledSources = readEnabledSourceIds();
+      setTradingViewEnabled(enabledSources.includes("tradingview"));
       const marketSources = enabledSources.filter(id => ["binance-spot", "coinbase-exchange", "kraken", "dexscreener"].includes(id));
       const params = new URLSearchParams({ symbol: normalized, sources: marketSources.join(",") });
       const response = await fetch(`/api/market/venues?${params.toString()}`, { cache: "no-store" });
@@ -95,7 +97,7 @@ export default function MarketVenueWorkspace() {
       <div className="market-source-note"><ShieldCheck size={14}/> Read-only public endpoints <span>·</span> No trading or wallet access <span>·</span> Partial venue failures are preserved</div>
     </div>
 
-    <TradingViewChart symbol={chartSymbol} />
+    {tradingViewEnabled && <TradingViewChart symbol={chartSymbol} />}
 
     {error && <div className="discover-error" role="alert"><AlertTriangle size={16}/><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
 
