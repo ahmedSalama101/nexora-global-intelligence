@@ -214,3 +214,18 @@ Open-interest values retain provider-specific raw units. Binance/Bybit linear qu
 Liquidations are explicitly **not connected** in this REST snapshot. A consistent liquidation tape requires exchange-specific WebSocket ingestion, reconnect/backfill handling, event-time normalization, deduplication and durable storage. The UI and API report this limitation rather than inventing liquidation values. The adapters are read-only and do not access accounts, place orders or manage positions.
 
 The three derivative endpoints are included in ephemeral source-health probes. These probes validate only sampled endpoint reachability and payload shape; they are not historical uptime or SLA. Parser and source-selection regression tests run in CI. Provider terms, geographic restrictions, rate limits and commercial redistribution rights must be reviewed before commercial launch.
+
+ 
+## Public liquidation ingestion
+
+A separate, long-running Node.js 22 worker is provided at `services/liquidations/worker.mjs`. It consumes public, unauthenticated market streams from Binance USD-M Futures, Bybit linear perpetuals, and OKX SWAP, normalizes events, persists them in PostgreSQL, deduplicates deterministic event fingerprints, and reports per-collector connection/message heartbeats.
+
+Before running it:
+1. Configure `DATABASE_URL` and optionally `DATABASE_SSL=true`.
+2. Apply `db/migrations/0003_market_liquidation_events.sql` after migrations 0001 and 0002.
+3. Configure `LIQUIDATION_SYMBOLS` for Bybit linear symbols (default BTCUSDT,ETHUSDT).
+4. Run `npm run liquidations:worker` in a persistent worker/container process. Do not run this process inside a Vercel request handler or serverless function.
+
+The Market derivatives API reads the latest 24 hours of persisted events and collector health. Empty storage is explicitly distinguished from zero liquidations. The event tape retains source, instrument, side, provider size unit, event time and raw payload. USD notional is populated only for Binance USD-M base-asset quantities; Bybit provider size and OKX contract counts are not converted into USD without a verified contract multiplier.
+
+Coverage limitations are material: Binance's all-market force-order stream emits only the largest liquidation order per symbol in each 1,000ms interval; Bybit's public all-liquidation topic is subscribed per configured linear symbol and pushes at up to 500ms; OKX's liquidation-orders channel says its data does not represent all liquidations and may arrive out of chronological order. This feed is therefore an observed sample, not a complete market-wide liquidation total. The worker uses reconnect backoff and provider-specific heartbeats, but it does not yet implement historical backfill or a guaranteed event replay after disconnects.
