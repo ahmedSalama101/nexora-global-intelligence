@@ -58,7 +58,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Intelligence regression tests
-        run: npm run test:evidence-correlation && npm run test:market-format && npm run test:market-symbol
+        run: npm run test:evidence-correlation && npm run test:market-format && npm run test:market-symbol && npm run test:source-health
       - name: Report dependency advisories
         run: |
           npm audit --json > /tmp/nexora-npm-audit.json || true
