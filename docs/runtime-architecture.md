@@ -15,7 +15,7 @@ This runtime adds persistent storage and read-only source ingestion without chan
 2. Select Transaction pooler. Use the supplied connection URI (normally port 6543) for Vercel/serverless execution; do not construct the hostname or username manually.
 3. In Supabase SQL Editor, execute db/migrations/0001_initial.sql from this repository.
 4. In Vercel Project Settings → Environment Variables, set SUPABASE_DB_URL to the transaction-pooler URI and NEXORA_ADMIN_TOKEN to a long random secret. Do not paste either value into chat, GitHub files, client-side code or logs.
-5. Redeploy the Preview/Production environment after setting variables. Verify /api/health returns status OK, database CONNECTED and storage READY.
+5. Redeploy the Preview/Production environment after setting variables. Verify /api/health returns status OK, database CONNECTED and storage READY. If the database connects but the migration is missing, it returns storage SCHEMA_NOT_APPLIED instead of falsely reporting readiness.
 6. If you configure certificate verification, set SUPABASE_DB_SSL_CA to the Supabase database root CA PEM from Database Settings. Without this optional CA, TLS encryption is required but the server certificate is not independently verified by the driver.
 
 The application uses one client-side pool connection per warm serverless instance and parameterized SQL. It does not use the Supabase anon or service-role key. The shared transaction pooler is intended for serverless workloads; the driver does not assign named prepared statements. The app's direct server-side PostgreSQL role is expected to bypass RLS; RLS is enabled on all runtime tables with no browser-facing policies, so the Supabase Data API cannot read or mutate these records.
