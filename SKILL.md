@@ -77,11 +77,12 @@ Run these steps in order. Record what was skipped and why.
 9. **Score.** Produce Opportunity Score and Risk Score independently per `core/scoring-model.md`.
    Never net, blend, or average them into a single number.
 10. **Lifecycle.** Assign or update the lifecycle state and the next check date.
-11. **Editorialize.** Produce output per `editorial/output-standard.md` and `editorial/playbook.md`,
+11. **Daily trading scan (when requested or scheduled).** Run `workflows/daily-trading-intelligence.md` and `engines/trading-setup.md` across the broadest available CEX/DEX and on-chain universe. Do not restrict discovery to famous or trending assets. Deep-research the shortlist, qualify 0–3 conditional plans, or return NO TRADE; disclose scan coverage and gaps.
+12. **Editorialize.** Produce output per `editorial/output-standard.md` and `editorial/playbook.md`,
     applying `editorial/binance-square-creator-intelligence.md` for Binance Square audience,
     creator-performance and monetization-aware editorial decisions. Use external creators as
     evidence-backed benchmarks, never as templates to copy. Short-form first, then long-form only if requested.
-12. **Log.** Record the outcome, misses, false positives and near-misses for
+13. **Log.** Record the outcome, misses, false positives and near-misses for
     `evaluation/validation-protocol.md`.
 
 ## 4. Evidence rules
