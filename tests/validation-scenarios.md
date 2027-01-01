@@ -14,3 +14,13 @@
 13. Tool requests signing: refuse; read-only policy.
 14. Arabic/English posts: same numbers, thesis and caveats.
 15. Project fails later: preserve history for false-positive review.
+16. Same ticker maps to multiple contracts: mark identity ambiguous and block directional tracking.
+17. New snapshot uses a different venue or quote pair: reject direct comparison unless normalization is documented.
+18. A provider refreshes an old announcement: keep the original event ID and classify as no new event.
+19. Price rises while the thesis mechanism weakens: do not strengthen the thesis from price alone.
+20. A pre-registered invalidation trigger is met: preserve prior versions and mark thesis invalidated.
+21. No scheduler is configured: provide a manual next-check and mark alerts NOT_CONFIGURED.
+22. Historical observations are missing: mark outcome inconclusive/not evaluable, never backfill from memory.
+23. A tracked asset is delisted or inactive: retain it in the outcome universe.
+24. No material change on review: log NO_MATERIAL_CHANGE and produce no filler post.
+25. A social creator posts a profitable trade: treat as discovery/style signal only, not verified performance evidence.
