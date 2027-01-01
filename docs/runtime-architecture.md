@@ -46,3 +46,14 @@ The application uses one client-side pool connection per warm serverless instanc
 - No automated scheduler, event subscriptions, alerts, notification delivery or retries.
 - No full on-chain RPC/indexer connectors, derivatives adapters, discovery source registry or automated thesis/counter-thesis analysis.
 - No Supabase project is provisioned by this code change. The operator must create a project, apply the migration and configure Vercel environment variables.
+
+
+## Binance Square publishing boundary
+
+The integration settings page includes a human-triggered publishing panel. The API route `POST /api/publishing/binance-square` reuses the existing `NEXORA_ADMIN_TOKEN` authorization boundary and requires `confirmed: true`; it does not accept Binance credentials from the browser. The Binance Square OpenAPI key is read only from the server environment variable `BINANCE_SQUARE_OPENAPI_KEY`.
+
+The first implementation supports text-only short posts and text-only articles. It does not yet support image/video upload, cover images, scheduling, durable publish history or a multi-user credential vault. Publishing is never triggered by research generation or a scheduled job. The operator must review the exact content and explicitly confirm submission.
+
+If Binance returns HTTP 504 or the request times out, the route reports an ambiguous submission state and does not retry. The operator must check the Square profile before attempting another submission to avoid duplicates. The route status endpoint reports only whether required server configuration exists; it never returns secret values.
+
+Set `BINANCE_SQUARE_OPENAPI_KEY` in Vercel Environment Variables for the intended deployment environment, then redeploy. Create the key in Binance Square Creator Center. Use a key dedicated to Square publishing and do not grant trading permissions.
