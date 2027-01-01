@@ -353,3 +353,35 @@ to `CHANGELOG.md`.
    never silently edited away.
 5. **Everything is logged.** Outcomes, misses and false positives feed
    `evaluation/validation-protocol.md` so the system improves instead of repeating.
+
+
+## W9 — Recurring Coin Tracking
+
+**When.** A user asks to follow an asset over time, refresh a prior token analysis, compare the latest state with a previous snapshot, or evaluate whether an existing thesis remains valid.
+
+**Entry gates.**
+- Canonical asset identity resolved by contract or verified native-asset identifier.
+- Existing tracking record located, or explicit baseline creation requested.
+- Horizon and available read-only sources stated.
+- At least one attributable source for each metric used in a comparison.
+
+**Procedure.**
+1. Load the append-only record from templates/coin-tracking-record.md. If none exists, create a baseline and mark comparison unavailable.
+2. Verify canonical identity, aliases, chain, contract and market-data pair. Stop directional work on unresolved ticker collisions.
+3. Refresh only relevant dimensions using engines/coin-tracking-intelligence.md: market structure, technicals, derivatives, on-chain, tokenomics, catalysts, governance, macro and security.
+4. Normalize units, quote currency, venue, pair, timeframe and metric methodology. Reject incomparable snapshots.
+5. Deduplicate originating events and preserve event time separately from publication and retrieval times.
+6. Independently verify material claims. Label Fact, Estimate, Interpretation, Rumor or Unknown; record conflicts and freshness.
+7. Write the strongest counter-thesis and compare evidence with pre-registered confirmation and invalidation conditions.
+8. Classify the update. If there is no material change, record NO_MATERIAL_CHANGE and do not manufacture editorial.
+9. Update the thesis version, lifecycle state only where justified, and next-check date. Alerts are configured only when a real scheduler or event subscription is confirmed.
+10. At horizon expiry, evaluate the original thesis against observed outcomes; include misses, failed and inactive assets, and inconclusive cases.
+11. Run the tracking-specific quality gates and append the outcome to evaluation/validation-protocol.md.
+
+**Output.** Versioned tracking record, concise change note, evidence/provenance, coverage gaps, next-check time, scheduler status and evaluation result when due.
+
+**Stop conditions.** Stop directional analysis for unresolved identity; mark DATA_DEGRADED for stale or mismatched data; return Not Assessed when a required dimension cannot be supported; do not score without verification and counter-thesis.
+
+**Failure modes.** Ticker collision, venue/timeframe mismatch, repost duplication, price-only thesis reinforcement, hidden invalidation, missing scheduler represented as active, successful-only outcome reporting.
+
+**Handoffs.** To coin tracking agent, verification, counter-thesis, independent scoring, lifecycle, editorial and evaluation under the orchestrator's message contract.
