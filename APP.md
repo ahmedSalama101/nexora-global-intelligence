@@ -252,3 +252,23 @@ The worker container needs the same trusted PostgreSQL connection string as the 
 
 
 Evidence-link boundary: these five-minute temporal links are returned as context metadata only. They are not yet persisted as canonical `source_observations` / `claim_evidence` graph edges and do not increase corroboration counts. Full graph integration remains a separate next step after the authenticated workspace persistence layer is configured.
+
+
+## Binance Square publishing integration
+
+The Settings workspace includes a server-mediated Binance Square publishing path for text posts and text-only articles.
+
+Required server environment variables:
+- `BINANCE_SQUARE_OPENAPI_KEY`: Binance Square OpenAPI credential. Never expose it to browser code or prefix it with `NEXT_PUBLIC_`.
+- `NEXORA_PUBLISHING_TOKEN`: a separate high-entropy access token required by the publish endpoint. Enter it in the Settings panel; it is held only in page memory and sent in an Authorization bearer header.
+
+The route `GET /api/publishing/binance-square` reports configuration booleans only. `POST` requires a valid bearer token and `confirmed: true`, validates the text/title, and submits to Binance Square's official OpenAPI content endpoint. The user must explicitly review and confirm every submission. The endpoint does not accept a Binance API key from the browser.
+
+Current scope and safety:
+- Supported: text-only short posts and text-only long-form articles.
+- Not yet supported: media upload, article cover images, video, scheduled publishing, durable publishing queue/history, multi-user OAuth/session authorization, and persistent idempotency storage.
+- An HTTP 504 or client timeout can mean the provider received the submission without returning a result. The API reports an ambiguous state and must not be retried until the user checks their Square profile; this avoids automatic duplicate submissions.
+- The access token is a shared beta gate, not a substitute for production user authentication, workspace membership, or per-user credential vaulting. Do not enable this endpoint for an unrestricted public audience.
+- Vercel environment variables must be configured for the Preview environment and the deployment redeployed before the endpoint reports ready.
+
+This integration is separate from the NEXORA research skill. Research and editorial generation do not publish automatically; the explicit user confirmation in the Settings panel is required.
