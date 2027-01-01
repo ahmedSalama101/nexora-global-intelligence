@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 — Arabic Binance Square editorial alignment (Unreleased)
+- Set Arabic-only publishing as the default for Binance Square while preserving multilingual source research.
+- Replaced bilingual short-post parity with concise, high-impact Arabic copy and separated public copy from internal scores and verification metadata.
+- Added user-supplied creator-style reference adaptation rules: presentation patterns only, no copying and no use of creator claims as evidence.
+- Added verified market-update and exact-asset candlestick chart requirements, including timestamp, venue/pair, timeframe and indicator integrity.
+- Recorded intensive editorial targets: daily short post at 8:00 PM and full articles Monday, Wednesday, Friday and Saturday at 8:30 PM Africa/Cairo; targets do not imply active automations or authorize external publishing.
+- Added explicit no-filler, no-review-reminder, human-approval and no-external-publication controls.
+
 ## 2.2.0 — Runtime tracking foundation (Unreleased)
 - Switched runtime persistence from Neon-specific driver assumptions to Supabase PostgreSQL using node-postgres and the shared transaction pooler.
 - Enabled RLS on all runtime tables without adding public Data API policies; documented server-only connection setup and certificate options.
