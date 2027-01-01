@@ -26,6 +26,8 @@ Activate this skill when a request involves any of:
 - Security and threat intelligence: exploits, phishing, rogue infrastructure, social engineering campaigns.
 - Producing an opportunity dossier, watchlist entry, daily or weekly brief, risk incident note,
   project diligence memo, or short-form Arabic/English editorial copy.
+- Improving distribution, audience relevance, content packaging, authentic discussion, or measured
+  growth experiments for Binance Square or another social publishing platform.
 
 Do not activate for: order execution, portfolio management advice presented as personalized
 financial advice, tax or legal opinions, or any request that requires credentials, signing or
@@ -79,8 +81,11 @@ Run these steps in order. Record what was skipped and why.
 10. **Lifecycle.** Assign or update the lifecycle state and the next check date.
 11. **Editorialize.** Produce output per `editorial/output-standard.md` and `editorial/playbook.md`.
     Short-form first, then long-form only if requested.
-12. **Log.** Record the outcome, misses, false positives and near-misses for
-    `evaluation/validation-protocol.md`.
+12. **Distribution.** When publishing growth or reach is in scope, route through
+    `engines/distribution-growth.md` and `workflows/distribution-growth-cycle.md`. Verify current
+    platform guidance, distinguish documented rules from hypotheses, and reject artificial engagement.
+13. **Log.** Record research outcomes and misses for `evaluation/validation-protocol.md`; record
+    distribution experiments, confounders and measured results for the growth engine.
 
 ## 4. Evidence rules
 
@@ -205,16 +210,19 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `engines/macro-regulatory.md` | Macro and regulatory engine |
 | `engines/quantitative-research.md` | Quantitative research engine |
 | `engines/security-threat-intelligence.md` | Security and threat engine |
+| `engines/distribution-growth.md` | Platform-aware distribution, audience relevance, authentic engagement and growth experiments |
 | `evaluation/quality-gates.md` | Quality gates |
 | `evaluation/validation-protocol.md` | Backtesting, leakage, calibration, regression tests |
 | `security/operational-security.md` | Operational security baseline |
 | `security/operations.md` | Threat model, prompt injection, secrets, incident response |
 | `workflows/discovery-cycle.md` | Repeatable discovery cycle |
 | `workflows/research-and-monitoring.md` | Research, monitoring, briefs, postmortems |
+| `workflows/distribution-growth-cycle.md` | Verified content packaging, compliant distribution experiments and performance learning |
 | `editorial/output-standard.md` | Editorial standard |
 | `editorial/playbook.md` | Short-form editorial playbook, AR/EN parity |
 | `templates/opportunity-dossier.md` | Dossier template |
-| `tests/validation-scenarios.md` | Validation scenarios |
+| `tests/validation-scenarios.md` | Research validation scenarios |
+| `tests/distribution-growth-scenarios.md` | Distribution, policy and authentic-engagement validation scenarios |
 
 ## 12. Completion checklist
 
