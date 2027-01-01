@@ -43,6 +43,7 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 | Opportunity and risk scoring | Two independent 0-100 heuristics with drivers and confidence |
 | Lifecycle management | DISCOVERED → ARCHIVED state tracking with next-check dates |
 | Editorial production | Short-form-first, copy-ready Arabic and English editions with parity |
+| Distribution & growth | Platform-aware content packaging, authentic discussion and measured growth experiments |
 
 ## Hard safety boundaries
 
@@ -88,6 +89,12 @@ Full detail: [SKILL.md](SKILL.md) §2 and [security/operations.md](security/oper
                     ┌────────────────────────────────────┐
                     │ EDITORIAL → OUTPUT (AR / EN)       │
                     │ editorial/playbook.md              │
+                    └────────────────┬───────────────────┘
+                                     ▼
+                    ┌────────────────────────────────────┐
+                    │ DISTRIBUTION & GROWTH             │
+                    │ engines/distribution-growth.md    │
+                    │ workflows/distribution-growth-cycle.md │
                     └────────────────┬───────────────────┘
                                      ▼
                     ┌────────────────────────────────────┐
@@ -141,6 +148,7 @@ final, which prevents anchoring.
 | [engines/macro-regulatory.md](engines/macro-regulatory.md) | Macro and regulatory read-through |
 | [engines/quantitative-research.md](engines/quantitative-research.md) | Quantitative signal design, screening and backtest discipline |
 | [engines/security-threat-intelligence.md](engines/security-threat-intelligence.md) | Exploits, phishing and threat campaigns |
+| [engines/distribution-growth.md](engines/distribution-growth.md) | Platform-aware distribution, authentic engagement and growth experiments |
 
 ### `workflows/`, `editorial/`, `evaluation/`, `security/`, `templates/`, `tests/`
 
@@ -148,6 +156,7 @@ final, which prevents anchoring.
 | --- | --- |
 | [workflows/discovery-cycle.md](workflows/discovery-cycle.md) | Repeatable discovery cycle |
 | [workflows/research-and-monitoring.md](workflows/research-and-monitoring.md) | Deep research, breaking updates, diligence, unlock monitoring, briefs, postmortems |
+| [workflows/distribution-growth-cycle.md](workflows/distribution-growth-cycle.md) | Compliant content distribution experiments and performance learning |
 | [editorial/output-standard.md](editorial/output-standard.md) | Editorial standard and formatting rules |
 | [editorial/playbook.md](editorial/playbook.md) | Short-form playbook, Arabic/English parity, anti-hype rubric |
 | [evaluation/quality-gates.md](evaluation/quality-gates.md) | Quality gates an output must pass |
@@ -156,6 +165,7 @@ final, which prevents anchoring.
 | [security/operations.md](security/operations.md) | Threat model, prompt injection, secrets, retention, incident response, degraded mode |
 | [templates/opportunity-dossier.md](templates/opportunity-dossier.md) | Opportunity dossier template |
 | [tests/validation-scenarios.md](tests/validation-scenarios.md) | Validation scenarios for event reporting |
+| [tests/distribution-growth-scenarios.md](tests/distribution-growth-scenarios.md) | Validation scenarios for distribution and authentic engagement |
 
 ## Installation
 
