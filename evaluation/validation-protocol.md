@@ -301,3 +301,15 @@ as_of: (UTC)
 - **To** `tests/validation-scenarios.md`: new regression cases derived from postmortems.
 - **To** `core/scoring-model.md`: recommended threshold changes, only with supporting evidence.
 - **To** `CHANGELOG.md`: every accepted model or rule change with its validation record ID.
+
+
+## 11. Coin tracking validation
+Validate tracking process separately from any trading or price signal:
+- Pre-register each thesis, horizon, outcome metric, confirmation/invalidation triggers and review schedule before observing the outcome.
+- Keep original thesis versions immutable; log every revision with timestamp and the evidence that justified it.
+- Classify final outcomes as CONFIRMED_WITHIN_SCOPE, PARTIALLY_CONFIRMED, INVALIDATED, INCONCLUSIVE or NOT_EVALUABLE.
+- Report the number of tracked assets, evaluated cases, excluded cases and missing observations. Never convert inconclusive cases into wins or losses.
+- Include assets that failed, were delisted, migrated or became inactive; preserve the original point-in-time universe.
+- Compare forecasted thesis conditions with actual observable conditions, not only price direction.
+- Do not report win rate, accuracy or predictive performance until a reproducible dataset and out-of-sample protocol pass this document.
+- Track process metrics: time-to-detection, time-to-verification, stale-data rate, identity-error rate, duplicate-event rate, invalidation latency and missed-update rate.
