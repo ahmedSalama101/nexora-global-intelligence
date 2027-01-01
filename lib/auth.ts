@@ -1,0 +1,3 @@
+import {timingSafeEqual} from "node:crypto";
+import type {NextRequest} from "next/server";
+export function requireAdmin(request:NextRequest):{ok:true}|{ok:false;status:number;error:string}{const expected=process.env.NEXORA_ADMIN_TOKEN;if(!expected)return{ok:false,status:503,error:"ADMIN_TOKEN_NOT_CONFIGURED"};const supplied=request.headers.get("authorization")?.replace(/^Bearer\s+/i,"")||"";const a=Buffer.from(expected);const b=Buffer.from(supplied);if(a.length!==b.length||!timingSafeEqual(a,b))return{ok:false,status:401,error:"UNAUTHORIZED"};return{ok:true};}
