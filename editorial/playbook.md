@@ -245,3 +245,17 @@ Score the draft before publishing. Any gate failure blocks publication.
 - **To** `evaluation/quality-gates.md`: the completed rubric record.
 - **To** `editorial/output-standard.md`: any new formatting convention discovered during production,
   proposed as a change rather than applied silently.
+
+
+## 10. Recurring tracking updates
+
+For an asset with an existing tracking record, editorial must report the **verified delta**, not restate the full history.
+
+1. Open with the specific material change since the previous observation. If no material change occurred, do not manufacture a post.
+2. Identify the asset with its verified ticker and canonical identity where ambiguity exists.
+3. Explain the relevant market-structure, liquidity, momentum, derivatives or on-chain evidence only when sourced, timestamped and comparable.
+4. State whether the current thesis is strengthened, weakened, invalidated or unchanged, and give the strongest counterpoint.
+5. Name the next observable trigger and its UTC review time. Never imply an alert or continuous monitoring is active unless configuration is verified.
+6. Preserve conversational, direct phrasing where appropriate, but do not imitate a creator's distinctive wording, claim personal trades, or use creator performance claims as evidence.
+7. Never frame losses as a reason to increase exposure, chase recovery or use leverage. A thesis update is research, not an instruction to trade.
+8. Keep source notes and tracking metadata outside the copy-ready post. Editorial may use only the verified delta supplied by the orchestrator.
