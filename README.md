@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.0. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.1 development (Unreleased). See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -42,6 +42,7 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 | Independent verification | Second-source corroboration, source grading, contradiction handling |
 | Opportunity and risk scoring | Two independent 0-100 heuristics with drivers and confidence |
 | Lifecycle management | DISCOVERED → ARCHIVED state tracking with next-check dates |
+| Coin Tracking Intelligence | Append-only asset timelines, comparable snapshots, thesis versioning, material-change detection and outcome reviews |
 | Editorial production | Short-form-first, copy-ready Arabic and English editions with parity |
 
 ## Hard safety boundaries
@@ -127,6 +128,7 @@ final, which prevents anchoring.
 | [agents/orchestrator.md](agents/orchestrator.md) | Multi-agent orchestration contract: roles, message contract, handoffs, conflicts, timeouts, least privilege |
 | [agents/discovery-agent.md](agents/discovery-agent.md) | Discovery agent behavior and lead sources |
 | [agents/verification-agent.md](agents/verification-agent.md) | Independent verification and contradiction handling |
+| [agents/coin-tracking-agent.md](agents/coin-tracking-agent.md) | Recurring asset monitoring, thesis updates and outcome tracking |
 
 ### `engines/` — domain analysis
 
@@ -135,6 +137,7 @@ final, which prevents anchoring.
 | [engines/discovery.md](engines/discovery.md) | Project discovery engine |
 | [engines/global-discovery.md](engines/global-discovery.md) | Global ecosystem sweep engine |
 | [engines/onchain-intelligence.md](engines/onchain-intelligence.md) | Read-only on-chain analysis: wallets, flows, liquidity, TVL, distribution |
+| [engines/coin-tracking-intelligence.md](engines/coin-tracking-intelligence.md) | Timestamped market/on-chain observations, thesis versioning and material-change detection |
 | [engines/tokenomics.md](engines/tokenomics.md) | Tokenomics specification and metrics |
 | [engines/tokenomics-intelligence.md](engines/tokenomics-intelligence.md) | Tokenomics intelligence operating procedure |
 | [engines/catalyst-scenario.md](engines/catalyst-scenario.md) | Catalyst identification and scenario construction |
@@ -147,7 +150,7 @@ final, which prevents anchoring.
 | Path | Purpose |
 | --- | --- |
 | [workflows/discovery-cycle.md](workflows/discovery-cycle.md) | Repeatable discovery cycle |
-| [workflows/research-and-monitoring.md](workflows/research-and-monitoring.md) | Deep research, breaking updates, diligence, unlock monitoring, briefs, postmortems |
+| [workflows/research-and-monitoring.md](workflows/research-and-monitoring.md) | Deep research, breaking updates, diligence, unlock monitoring, briefs, postmortems and W9 coin tracking |
 | [editorial/output-standard.md](editorial/output-standard.md) | Editorial standard and formatting rules |
 | [editorial/playbook.md](editorial/playbook.md) | Short-form playbook, Arabic/English parity, anti-hype rubric |
 | [evaluation/quality-gates.md](evaluation/quality-gates.md) | Quality gates an output must pass |
@@ -155,6 +158,7 @@ final, which prevents anchoring.
 | [security/operational-security.md](security/operational-security.md) | Operational security baseline |
 | [security/operations.md](security/operations.md) | Threat model, prompt injection, secrets, retention, incident response, degraded mode |
 | [templates/opportunity-dossier.md](templates/opportunity-dossier.md) | Opportunity dossier template |
+| [templates/coin-tracking-record.md](templates/coin-tracking-record.md) | Canonical append-only coin tracking record |
 | [tests/validation-scenarios.md](tests/validation-scenarios.md) | Validation scenarios for event reporting |
 
 ## Installation
