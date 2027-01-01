@@ -312,7 +312,7 @@ The optional Next.js runtime now includes a dashboard, private tracked-asset reg
 5. Review the canonical identity manually before promoting it to VERIFIED. Then use Refresh to append a market snapshot.
 6. Check /api/health for database readiness. A successful Vercel build does not mean the database has been provisioned.
 
-All asset APIs require the admin bearer token. The integrations page stores only enable/disable flags; it does not accept API secrets. Binance Spot public endpoints are treated as T1 for venue-specific market observations. DeFiLlama price data is T2. Data is manually refreshed; no background scheduler or notifications are active.
+All asset APIs, including reads, require the admin bearer token. The integrations page stores only enable/disable flags; it does not accept API secrets. Binance Spot public endpoints are treated as T1 for venue-specific market observations. DeFiLlama price data is T2. Data is manually refreshed; no background scheduler or notifications are active.
 
 ### Runtime APIs
 

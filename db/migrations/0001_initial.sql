@@ -16,3 +16,6 @@ CREATE TABLE IF NOT EXISTS asset_identity_reviews(id uuid PRIMARY KEY DEFAULT ge
 CREATE INDEX IF NOT EXISTS identity_reviews_asset_time_idx ON asset_identity_reviews(asset_id,reviewed_at DESC);
 DROP TRIGGER IF EXISTS identity_reviews_append_only ON asset_identity_reviews;
 CREATE TRIGGER identity_reviews_append_only BEFORE UPDATE OR DELETE ON asset_identity_reviews FOR EACH ROW EXECUTE FUNCTION nexora_reject_history_mutation();
+
+CREATE UNIQUE INDEX IF NOT EXISTS tracked_assets_contract_identity_unique ON tracked_assets(chain,lower(contract_address)) WHERE contract_address IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS tracked_assets_native_identity_unique ON tracked_assets(chain,native_asset_id) WHERE native_asset_id IS NOT NULL;
