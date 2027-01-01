@@ -12,3 +12,7 @@ DROP TRIGGER IF EXISTS observations_append_only ON observations;
 CREATE TRIGGER observations_append_only BEFORE UPDATE OR DELETE ON observations FOR EACH ROW EXECUTE FUNCTION nexora_reject_history_mutation();
 DROP TRIGGER IF EXISTS thesis_versions_append_only ON thesis_versions;
 CREATE TRIGGER thesis_versions_append_only BEFORE UPDATE OR DELETE ON thesis_versions FOR EACH ROW EXECUTE FUNCTION nexora_reject_history_mutation();
+CREATE TABLE IF NOT EXISTS asset_identity_reviews(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),asset_id uuid NOT NULL REFERENCES tracked_assets(id),evidence_url text NOT NULL,review_note text NOT NULL,decision text NOT NULL CHECK(decision IN ('VERIFIED','AMBIGUOUS','REJECTED')),reviewed_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS identity_reviews_asset_time_idx ON asset_identity_reviews(asset_id,reviewed_at DESC);
+DROP TRIGGER IF EXISTS identity_reviews_append_only ON asset_identity_reviews;
+CREATE TRIGGER identity_reviews_append_only BEFORE UPDATE OR DELETE ON asset_identity_reviews FOR EACH ROW EXECUTE FUNCTION nexora_reject_history_mutation();

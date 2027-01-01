@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — Runtime tracking foundation (Unreleased)
+- Added a Next.js App Router application to resolve the Vercel missing-app build failure.
+- Added PostgreSQL schema for tracked assets, append-only observations and thesis versions, integration flags, ingestion runs and human identity-review audit.
+- Added Binance Spot (T1 venue-specific) and DeFiLlama (T2) read-only market adapters with timestamps and freshness.
+- Added private asset registry, manual refresh, observation history, explicit identity review and provider settings.
+- Added admin-token protection for private asset operations and basic runtime contract tests.
+- Manual ingestion only; no background scheduler, alert delivery, full on-chain connectors or automated thesis analysis is claimed.
+
 ## Unreleased
 - Added Coin Tracking Intelligence with canonical asset identity, append-only observations, thesis versioning, material-change classifications, scheduler honesty and outcome evaluation.
 - Added the Coin Tracking specialist, W9 recurring monitoring workflow, canonical record template, tracking quality gates and regression scenarios.

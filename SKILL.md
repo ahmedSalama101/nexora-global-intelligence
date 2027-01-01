@@ -219,7 +219,11 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `templates/coin-tracking-record.md` | Canonical append-only coin tracking record |
 | `tests/validation-scenarios.md` | Validation scenarios |
 
-## 12. Completion checklist
+## 12. Optional runtime
+
+The optional application runtime is documented in README.md and docs/runtime-architecture.md, with implementation under app/, lib/ and db/. It stores canonical asset records, append-only market observations and ingestion provenance. Runtime observations are evidence inputs only: all claims must still pass the original identity, source verification, freshness, counter-thesis, scoring, lifecycle and editorial gates. The runtime currently supports manual Binance Spot and DeFiLlama price refreshes; it does not implement automatic discovery, on-chain monitoring, scheduled polling, alerts, automated scoring or publication. Database provisioning and the admin token are operator-configured. Never describe these unavailable functions as active.
+
+## 13. Completion checklist
 
 Scope stated; entities resolved; sources searched and tiered; claims corroborated and labeled;
 freshness recorded; counter-thesis present; opportunity and risk scored independently or marked

@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.1 development (Unreleased). See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.2 development (Unreleased). See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -297,3 +297,30 @@ Released under the **MIT License**. See [LICENSE](LICENSE).
 Informational research only. Not investment, legal, tax or security advice. Scores are heuristics,
 not probabilities of profit. No guaranteed coverage, accuracy or outcome. Digital assets are
 volatile and can lose all value. Always do your own research and consult a qualified professional.
+
+
+## Runtime application (v2.2 development)
+
+The optional Next.js runtime now includes a dashboard, private tracked-asset registry at /assets, integration controls at /settings/integrations, and PostgreSQL-backed APIs. It is intentionally separate from the original research skill: ingestion stores attributable source observations but does not perform the full orchestrator workflow or authorize publication.
+
+### Setup
+
+1. Provision a PostgreSQL database compatible with Neon and apply db/migrations/0001_initial.sql.
+2. Copy .env.example to .env.local and set DATABASE_URL plus a long random NEXORA_ADMIN_TOKEN.
+3. Install dependencies and run npm run dev.
+4. Open /assets, enter the admin token, create an asset with its contract or canonical native ID, and provide the official identity evidence URL.
+5. Review the canonical identity manually before promoting it to VERIFIED. Then use Refresh to append a market snapshot.
+6. Check /api/health for database readiness. A successful Vercel build does not mean the database has been provisioned.
+
+All asset APIs require the admin bearer token. The integrations page stores only enable/disable flags; it does not accept API secrets. Binance Spot public endpoints are treated as T1 for venue-specific market observations. DeFiLlama price data is T2. Data is manually refreshed; no background scheduler or notifications are active.
+
+### Runtime APIs
+
+- GET /api/health — runtime/database readiness.
+- GET and POST /api/assets — list and create tracked assets (admin token required).
+- GET /api/assets/:id/observations — read append-only observation history (admin token required).
+- POST /api/assets/:id/refresh — manually fetch and append a provider snapshot (admin token required).
+- POST /api/assets/:id/verify — record explicit human identity review (admin token required).
+- GET and POST /api/integrations — provider status and enable/disable controls.
+
+Validation commands: npm run typecheck, npm test, npm run build. Database setup and live-provider tests remain deployment/operator responsibilities.
