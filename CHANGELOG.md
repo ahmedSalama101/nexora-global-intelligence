@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2.2.0 — Runtime tracking foundation (Unreleased)
+- Switched runtime persistence from Neon-specific driver assumptions to Supabase PostgreSQL using node-postgres and the shared transaction pooler.
+- Enabled RLS on all runtime tables without adding public Data API policies; documented server-only connection setup and certificate options.
 - Added a Next.js App Router application to resolve the Vercel missing-app build failure.
 - Added PostgreSQL schema for tracked assets, append-only observations and thesis versions, integration flags, ingestion runs and human identity-review audit.
 - Added Binance Spot (T1 venue-specific) and DeFiLlama (T2) read-only market adapters with timestamps and freshness.

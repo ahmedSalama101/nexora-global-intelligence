@@ -305,14 +305,14 @@ The optional Next.js runtime now includes a dashboard, private tracked-asset reg
 
 ### Setup
 
-1. Provision a PostgreSQL database compatible with Neon and apply db/migrations/0001_initial.sql.
-2. Copy .env.example to .env.local and set DATABASE_URL plus a long random NEXORA_ADMIN_TOKEN.
-3. Install dependencies and run npm run dev.
+1. Create a Supabase project and execute db/migrations/0001_initial.sql in its SQL Editor.
+2. In Supabase Connect, copy the Transaction pooler URI (port 6543). Set it as SUPABASE_DB_URL in Vercel Environment Variables; also set NEXORA_ADMIN_TOKEN. Never paste credentials into chat or commit them.
+3. For local development, place the same server-side values in .env.local and run npm install followed by npm run dev.
 4. Open /assets, enter the admin token, create an asset with its contract or canonical native ID, and provide the official identity evidence URL.
 5. Review the canonical identity manually before promoting it to VERIFIED. Then use Refresh to append a market snapshot.
 6. Check /api/health for database readiness. A successful Vercel build does not mean the database has been provisioned.
 
-All asset APIs, including reads, require the admin bearer token. The integrations page stores only enable/disable flags; it does not accept API secrets. Binance Spot public endpoints are treated as T1 for venue-specific market observations. DeFiLlama price data is T2. Data is manually refreshed; no background scheduler or notifications are active.
+The runtime uses Supabase PostgreSQL through the shared transaction pooler and the Node-postgres driver. RLS is enabled on runtime tables without browser-facing policies; the server-side database role accesses them. All asset APIs, including reads, require the admin bearer token. The integrations page stores only enable/disable flags; it does not accept API secrets. Binance Spot public endpoints are treated as T1 for venue-specific market observations. DeFiLlama price data is T2. Data is manually refreshed; no background scheduler or notifications are active.
 
 ### Runtime APIs
 
@@ -323,4 +323,4 @@ All asset APIs, including reads, require the admin bearer token. The integration
 - POST /api/assets/:id/verify — record explicit human identity review (admin token required).
 - GET and POST /api/integrations — provider status and enable/disable controls.
 
-Validation commands: npm run typecheck, npm test, npm run build. Database setup and live-provider tests remain deployment/operator responsibilities.
+Validation commands: npm run typecheck, npm test, npm run build. Supabase project creation, SQL migration application, Vercel environment variables and live database/provider tests remain deployment/operator responsibilities. See docs/runtime-architecture.md for exact Supabase setup.

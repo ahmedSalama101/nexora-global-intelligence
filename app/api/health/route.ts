@@ -1,4 +1,4 @@
 import {NextResponse} from "next/server";
 import {getDb} from "@/lib/db";
 export const runtime="nodejs";
-export async function GET(){const configured=Boolean(process.env.DATABASE_URL||process.env.POSTGRES_URL);if(!configured)return NextResponse.json({status:"DEGRADED",database:"NOT_CONFIGURED",storage:"UNAVAILABLE"},{status:503});try{const db=getDb();await db`SELECT 1 AS ok`;return NextResponse.json({status:"OK",database:"CONNECTED",storage:"READY",checkedAt:new Date().toISOString()});}catch{return NextResponse.json({status:"DEGRADED",database:"UNREACHABLE",storage:"UNAVAILABLE"},{status:503});}}
+export async function GET(){const configured=Boolean(process.env.SUPABASE_DB_URL||process.env.DATABASE_URL||process.env.POSTGRES_URL);if(!configured)return NextResponse.json({status:"DEGRADED",database:"NOT_CONFIGURED",storage:"UNAVAILABLE"},{status:503});try{const db=getDb();await db`SELECT 1 AS ok`;return NextResponse.json({status:"OK",database:"CONNECTED",storage:"READY",checkedAt:new Date().toISOString()});}catch{return NextResponse.json({status:"DEGRADED",database:"UNREACHABLE",storage:"UNAVAILABLE"},{status:503});}}

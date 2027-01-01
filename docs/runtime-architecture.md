@@ -1,13 +1,24 @@
-# NEXORA Runtime Architecture — Phase 2
+# NEXORA Runtime Architecture — Supabase PostgreSQL
 
 ## Scope
-This phase adds persistent storage and source ingestion without changing the authority of the original NEXORA orchestrator, evidence standard or editorial gates.
+This runtime adds persistent storage and read-only source ingestion without changing the authority of the original NEXORA orchestrator, evidence standard or editorial gates.
 
 ## Components
 - Next.js App Router control plane and API.
-- PostgreSQL (Neon-compatible): durable asset identity, append-only observations, thesis versions, integration flags, ingestion runs and identity-review audit.
+- Supabase-hosted PostgreSQL for canonical asset identity, append-only observations, thesis versions, integration flags, ingestion runs and identity-review audit.
+- Node-postgres (pg) driver using the Supabase shared transaction pooler for Vercel serverless functions.
 - Provider adapters: Binance Spot venue-native data (T1 for its own venue) and DeFiLlama token-price reference (T2).
-- Admin boundary: all asset reads/writes and state changes require NEXORA_ADMIN_TOKEN. Provider credentials are not accepted in the browser.
+- Admin boundary: all asset reads/writes and state changes require NEXORA_ADMIN_TOKEN. Database URLs and provider credentials remain server-side.
+
+## Supabase connection
+1. Create a Supabase project and open Connect in its dashboard.
+2. Select Transaction pooler. Use the supplied connection URI (normally port 6543) for Vercel/serverless execution; do not construct the hostname or username manually.
+3. In Supabase SQL Editor, execute db/migrations/0001_initial.sql from this repository.
+4. In Vercel Project Settings → Environment Variables, set SUPABASE_DB_URL to the transaction-pooler URI and NEXORA_ADMIN_TOKEN to a long random secret. Do not paste either value into chat, GitHub files, client-side code or logs.
+5. Redeploy the Preview/Production environment after setting variables. Verify /api/health returns status OK, database CONNECTED and storage READY.
+6. If you configure certificate verification, set SUPABASE_DB_SSL_CA to the Supabase database root CA PEM from Database Settings. Without this optional CA, TLS encryption is required but the server certificate is not independently verified by the driver.
+
+The application uses one client-side pool connection per warm serverless instance and parameterized SQL. It does not use the Supabase anon or service-role key. The shared transaction pooler is intended for serverless workloads; the driver does not assign named prepared statements. The app's direct server-side PostgreSQL role is expected to bypass RLS; RLS is enabled on all runtime tables with no browser-facing policies, so the Supabase Data API cannot read or mutate these records.
 
 ## Data invariants
 1. Ticker is not an identity key. An asset requires a contract or canonical native-asset ID and an identity source URL.
@@ -24,8 +35,9 @@ This phase adds persistent storage and source ingestion without changing the aut
 ## Security
 - No exchange account credentials, trading permissions, wallet keys or signing operations.
 - All private asset endpoints and write endpoints require an admin bearer token.
-- Database and optional provider credentials are server-side environment variables only.
-- Do not log Authorization headers or raw secrets.
+- Database URLs and optional CA material are server-side environment variables only; never use NEXT_PUBLIC_*.
+- RLS is enabled for runtime tables and no public or authenticated policies are created.
+- Do not log Authorization headers, connection strings or raw secrets.
 - Respect provider terms and rate limits; failed reads do not replace prior observations.
 
 ## Known gaps
@@ -33,4 +45,4 @@ This phase adds persistent storage and source ingestion without changing the aut
 - No encrypted per-user API-key vault; optional secrets must remain server-side environment variables.
 - No automated scheduler, event subscriptions, alerts, notification delivery or retries.
 - No full on-chain RPC/indexer connectors, derivatives adapters, discovery source registry or automated thesis/counter-thesis analysis.
-- No database provisioned by this code change. Operators must create the database and apply the migration.
+- No Supabase project is provisioned by this code change. The operator must create a project, apply the migration and configure Vercel environment variables.

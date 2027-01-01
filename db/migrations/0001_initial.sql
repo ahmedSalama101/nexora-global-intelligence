@@ -19,3 +19,12 @@ CREATE TRIGGER identity_reviews_append_only BEFORE UPDATE OR DELETE ON asset_ide
 
 CREATE UNIQUE INDEX IF NOT EXISTS tracked_assets_contract_identity_unique ON tracked_assets(chain,lower(contract_address)) WHERE contract_address IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS tracked_assets_native_identity_unique ON tracked_assets(chain,native_asset_id) WHERE native_asset_id IS NOT NULL;
+
+-- Supabase Data API hardening: no anon/authenticated policies are created.
+-- The server-side PostgreSQL connection uses the postgres role; browser access remains denied.
+ALTER TABLE tracked_assets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE observations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE thesis_versions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE integrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ingestion_runs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE asset_identity_reviews ENABLE ROW LEVEL SECURITY;
