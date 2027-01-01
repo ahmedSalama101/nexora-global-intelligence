@@ -56,6 +56,7 @@ Each role has one purpose, defined inputs, a bounded output, and no publishing a
 | 14 | **Editorial** | Compress verified findings into short-form AR/EN output | `editorial/playbook.md`, `editorial/output-standard.md` | Copy-ready editions plus rubric record |
 | 15 | **Visual / Chart** | Produce and verify charts, axes, labels and as-of times | `editorial/playbook.md` §4 | Verified visual or an explicit refusal |
 | 16 | **Evaluation** | Quality gates, measurement, bias audit, regression tests | `evaluation/quality-gates.md`, `evaluation/validation-protocol.md` | Gate record and validation record |
+| 17 | **Coin Tracking** | Maintain timestamped asset history, compare material changes, version theses and close outcomes | `engines/coin-tracking-intelligence.md`, `agents/coin-tracking-agent.md` | Append-only observation, thesis delta, next check and outcome record |
 
 **Role rules:**
 
@@ -75,11 +76,12 @@ Every handoff uses this envelope. A message missing a required field is rejected
 ```
 message_id:        unique, monotonic
 correlation_id:    ties all messages for one task
-from_role:         one of the 16 roles
+from_role:         one of the 17 roles
 to_role:           single recipient or the orchestrator
 task_id:           the bounded task this message belongs to
 artifact_type:     candidate_events | verified_claims | counter_thesis | score |
-                   lifecycle_update | editorial_draft | gate_record | failure | abstention
+                   lifecycle_update | tracking_observation | tracking_update | tracking_outcome |
+                   editorial_draft | gate_record | failure | abstention
 payload:           structured content defined by artifact_type
 evidence:          [{claim, source_url, tier, event_time, retrieved_time, label}]
 provenance:        {modules_used: [], tool_calls: [], cache_used: yes|no}
@@ -116,7 +118,8 @@ scope
   → Tokenomics (5) ─────────────┤                                │
   → Quantitative (6) ───────────┤                                ▼
   → Macro/Regulatory (7) ───────┤                    Opportunity (10) + Risk (11)
-  → Security (8) ───────────────┘                                │  (independent, parallel)
+  → Security (8) ───────────────┤                                │
+  → Coin Tracking (17) ─────────┘                                │  (independent, parallel)
                                                                  ▼
                                               Knowledge Graph / Lifecycle (13)
                                                                  │
@@ -269,7 +272,9 @@ Every published artifact carries a provenance block:
 - **To** every specialist: the bounded task and the §3 envelope.
 - **To** `agents/discovery-agent.md` and `agents/verification-agent.md`: their scoped assignments.
 - **To** `core/scoring-model.md`: the settled evidence set, counter-thesis and invalidation conditions.
+- **To** `agents/coin-tracking-agent.md` and `engines/coin-tracking-intelligence.md`: prior record, canonical identity, observation contract and review horizon.
 - **To** `core/opportunity-lifecycle.md`: event IDs, state transitions and next-check dates.
+- **To** `templates/coin-tracking-record.md`: append-only observations, thesis versions and final outcome.
 - **To** `editorial/playbook.md`: the publishable claim set with labels, tiers and timestamps.
 - **To** `evaluation/validation-protocol.md`: gate records, disputes, timeouts and outcomes.
 - **To** `security/operations.md`: injection attempts, privilege requests, degraded-mode entries.
