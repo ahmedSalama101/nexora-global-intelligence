@@ -25,7 +25,7 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 2. Verify before amplifying. Label every claim.
 3. Score opportunity and risk separately, and never net them together.
 4. Force a counter-thesis before any conclusion is published.
-5. Publish short, honest, mobile-friendly output in Arabic and English with equal facts.
+5. Publish concise, honest, mobile-friendly Arabic output.
 
 ## Capabilities
 
@@ -43,7 +43,7 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 | Opportunity and risk scoring | Two independent 0-100 heuristics with drivers and confidence |
 | Lifecycle management | DISCOVERED → ARCHIVED state tracking with next-check dates |
 | Coin Tracking Intelligence | Append-only asset timelines, comparable snapshots, thesis versioning, material-change detection and outcome reviews |
-| Editorial production | Short-form-first, copy-ready Arabic and English editions with parity |
+| Editorial production | Arabic-only short-form-first Binance Square publishing with creator-style adaptation |
 
 ## Hard safety boundaries
 
@@ -87,7 +87,7 @@ Full detail: [SKILL.md](SKILL.md) §2 and [security/operations.md](security/oper
                     └────────────────┬───────────────────┘
                                      ▼
                     ┌────────────────────────────────────┐
-                    │ EDITORIAL → OUTPUT (AR / EN)       │
+                    │ EDITORIAL → OUTPUT (AR)       │
                     │ editorial/playbook.md              │
                     └────────────────┬───────────────────┘
                                      ▼
@@ -152,7 +152,7 @@ final, which prevents anchoring.
 | [workflows/discovery-cycle.md](workflows/discovery-cycle.md) | Repeatable discovery cycle |
 | [workflows/research-and-monitoring.md](workflows/research-and-monitoring.md) | Deep research, breaking updates, diligence, unlock monitoring, briefs, postmortems and W9 coin tracking |
 | [editorial/output-standard.md](editorial/output-standard.md) | Editorial standard and formatting rules |
-| [editorial/playbook.md](editorial/playbook.md) | Short-form playbook, Arabic/English parity, anti-hype rubric |
+| [editorial/playbook.md](editorial/playbook.md) | Arabic-only short-form playbook, creator-style adaptation, chart integrity and anti-hype rubric |
 | [evaluation/quality-gates.md](evaluation/quality-gates.md) | Quality gates an output must pass |
 | [evaluation/validation-protocol.md](evaluation/validation-protocol.md) | Backtesting, leakage and survivorship bias, calibration, regression tests |
 | [security/operational-security.md](security/operational-security.md) | Operational security baseline |
@@ -214,8 +214,8 @@ change in vesting terms. Output a watchlist entry with next-check dates.
 ```
 
 ```
-A exploit was reported for protocol X two hours ago. Assess materiality, scope and
-read-through to related protocols. Short-form English first.
+A security incident was reported for protocol X. Assess materiality, scope and
+read-through to related protocols. Produce a concise Arabic brief.
 ```
 
 ### Example task walkthrough
@@ -241,7 +241,7 @@ read-through to related protocols. Short-form English first.
   returns timestamped, attributable data.
 - **Timezone.** All timestamps are UTC unless explicitly stated otherwise.
 - **Supply basis.** Every supply figure states circulating, total or max, plus snapshot time.
-- **Language.** Arabic and English are produced as separate editions with identical factual content.
+- **Language.** Arabic is the default and only publication language unless the user explicitly requests another language.
 - **Rate limits.** Respect `robots.txt`, provider terms and backoff on 429/5xx. NEXORA does not
   bypass paywalls, logins or CAPTCHAs.
 - **Human owner.** A named human is accountable for every decision made from NEXORA output.
@@ -286,7 +286,7 @@ scoring model can be recalibrated instead of quietly reused.
    requirements, failure modes, and handoffs.
 4. No placeholders, no `TODO`, no fabricated examples presented as real data.
 5. Update `CHANGELOG.md` in the same commit as the change.
-6. Arabic and English guidance must stay in parity.
+6. Keep the Arabic-only publishing contract consistent across SKILL.md, editorial playbook and output standard.
 
 ## License
 
