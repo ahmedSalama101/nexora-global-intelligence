@@ -192,6 +192,7 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `agents/orchestrator.md` | Multi-agent orchestration contract, roles, handoffs, conflicts |
 | `agents/discovery-agent.md` | Discovery agent behavior |
 | `agents/verification-agent.md` | Independent verification agent behavior |
+| `agents/coin-tracking-agent.md` | Append-only asset monitoring, thesis updates and outcome tracking |
 | `core/evidence-standard.md` | Evidence tiers, labeling, provenance |
 | `core/scoring-model.md` | Opportunity and Risk score definitions |
 | `core/opportunity-lifecycle.md` | Lifecycle states and transitions |
@@ -199,6 +200,7 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `engines/discovery.md` | Project discovery engine |
 | `engines/global-discovery.md` | Global ecosystem sweep engine |
 | `engines/onchain-intelligence.md` | Read-only on-chain analysis |
+| `engines/coin-tracking-intelligence.md` | Timestamped coin monitoring, thesis versioning, material-change detection and outcome review |
 | `engines/tokenomics.md` | Tokenomics specification |
 | `engines/tokenomics-intelligence.md` | Tokenomics intelligence operating spec |
 | `engines/catalyst-scenario.md` | Catalyst and scenario engine |
@@ -210,10 +212,11 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `security/operational-security.md` | Operational security baseline |
 | `security/operations.md` | Threat model, prompt injection, secrets, incident response |
 | `workflows/discovery-cycle.md` | Repeatable discovery cycle |
-| `workflows/research-and-monitoring.md` | Research, monitoring, briefs, postmortems |
+| `workflows/research-and-monitoring.md` | Research, monitoring, briefs, postmortems and W9 recurring coin tracking |
 | `editorial/output-standard.md` | Editorial standard |
 | `editorial/playbook.md` | Short-form editorial playbook, AR/EN parity |
 | `templates/opportunity-dossier.md` | Dossier template |
+| `templates/coin-tracking-record.md` | Canonical append-only coin tracking record |
 | `tests/validation-scenarios.md` | Validation scenarios |
 
 ## 12. Completion checklist
