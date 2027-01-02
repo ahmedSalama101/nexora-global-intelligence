@@ -289,3 +289,14 @@ Every published artifact carries a provenance block:
 - **To** `evaluation/validation-protocol.md`: gate records, disputes, timeouts and outcomes.
 - **To** `security/operations.md`: injection attempts, privilege requests, degraded-mode entries.
 - **To** the human owner: the final artifact plus the approval request.
+
+
+## 12. Intelligence memory and forecast governance
+
+Before analysis, declare memory availability as PERSISTENT, SESSION_ONLY or UNAVAILABLE. Follow `core/intelligence-memory-protocol.md`: resolve canonical entities, retrieve related records, revalidate stale claims and append state transitions/corrections. Only claim persistence after confirmed write and read-back. No match is not evidence of absence.
+
+When a specialist makes an explicit falsifiable forecast, route registration through `core/prediction-ledger-schema.md` before the outcome is knowable. Preserve the original statement and system version. Do not register recommendations, heuristic scores, confidence labels or conditional scenarios as probability forecasts. Resolve only against the predeclared outcome rule and source; otherwise leave unresolved. Run `workflows/learning-and-calibration-cycle.md` for material resolutions and scheduled reviews.
+
+## 13. Cross-agent deliberation
+
+Convene deliberation only for material disagreements, fragile decision-critical claims, conflicting evidence or high-impact risks. Follow `core/cross-agent-deliberation-protocol.md`: independent first pass, claim/evidence matrix, adversarial challenge, author response, verification arbitration and dissent record. Do not use majority voting, confidence averaging or forced consensus. Preserve unresolved dissent and abstain or qualify the affected conclusion. Debate does not alter role ownership, score isolation, tool permissions or publication approval requirements.
