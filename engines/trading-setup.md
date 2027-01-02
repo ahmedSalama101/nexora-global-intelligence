@@ -8,9 +8,15 @@ Use for daily opportunity scans, LONG/SHORT ideas, entry/exit levels, and market
 
 ## 2. Market-wide discovery: leave no sector or market segment out
 
+The universe is every instrument the venues list, not only crypto. Build it with
+`providers/universe_inventory.py`, which classifies each listed instrument from venue metadata, and
+route each class to its own method per `engines/asset-class-routing.md`: crypto to the crypto engines,
+tokenized and pre-IPO equity to `engines/tokenized-equity-analysis.md`, commodity, index and FX to
+`engines/commodity-index-fx-analysis.md`. Selection draws from every class.
+
 Do not limit research to top market-cap assets, trending lists, a single exchange, a single chain, or familiar tickers. Build a daily candidate universe from multiple independent channels:
 
-- CEX spot and derivatives markets: liquid leaders, mid/low-cap listings, newly listed assets, unusual relative volume, volatility, order-book changes, open interest, funding and basis.
+- CEX spot and derivatives markets in every listed class: liquid leaders, mid/low-cap listings, newly listed assets, tokenized equities, commodities, indices and FX contracts, unusual relative volume, volatility, order-book changes, open interest, funding and basis.
 - DEX spot markets across supported chains: new pools, established pools, cross-DEX price/volume anomalies, liquidity changes, transaction flow and pool age.
 - Long-tail and emerging tokens: new launches, recently migrated contracts, ecosystem-native assets and overlooked sector tokens, subject to stricter identity and security gates.
 - Narratives and sectors: DeFi, AI, DePIN, RWA, stablecoins/payments, gaming, infrastructure, L1/L2, restaking, interoperability, privacy, consumer crypto and emerging categories.
@@ -41,9 +47,9 @@ The search objective is the best *risk-adjusted, evidence-supported setup availa
 
 Run a wide scan, then narrow in stages:
 1. **Discover:** collect a broad candidate set from CEX, DEX, on-chain, narrative, catalyst and sector sources.
-2. **Resolve:** verify exact asset identity, ticker, chain ID, contract address, canonical website, trading pair and venue. Detect ticker collisions, clones and malicious links.
+2. **Resolve:** verify exact asset identity, ticker, chain ID, contract address, canonical website, trading pair, venue and asset class. Detect ticker collisions, clones and malicious links. Similar tickers are different instruments, and a contract's unit or multiplier is part of its identity.
 3. **Validate market:** confirm current and historical price/volume, pool or order-book depth, spread, slippage, market status and data freshness across independent sources where possible.
-4. **Validate asset:** examine circulating/total/max supply, FDV, emissions, unlocks, holder concentration, deployer/owner permissions, mint/freeze/blacklist/tax controls, liquidity ownership/lock, audit scope and known incidents as applicable.
+4. **Validate asset, by class:** for crypto, circulating/total/max supply, FDV, emissions, unlocks, holder concentration, deployer/owner permissions, mint/freeze/blacklist/tax controls, liquidity ownership/lock, audit scope and known incidents. For tokenized equity, the contract specification, unit and multiplier, primary session and calendar, earnings date, corporate actions and premium against the venue index. For commodity, index and FX, the reference market, inventories or composition, curve or carry, funding and the reference session. Apply the candidate's own class gates from `evaluation/asset-class-gates.md`; a gate from another class is never a rejection reason.
 5. **Explain catalyst:** distinguish confirmed events from rumors, marketing, roadmap promises and paid promotion. Measure whether the catalyst is already priced in.
 6. **Analyze setup:** multi-timeframe structure, volatility, volume, momentum, relative strength, market beta, liquidity and derivatives positioning if available.
 7. **Adversarial review:** seek disconfirming evidence, manipulation, crowded positioning, unlock/supply overhang and plausible alternative explanations.
@@ -84,7 +90,7 @@ Never claim certainty, guaranteed wins or safety. Opportunity Score and Risk Sco
 
 ## 8. Candidate selection
 
-Rank on evidence quality, liquidity/tradability, clarity of trigger and invalidation, catalyst quality, timeframe alignment, reward/risk and material risks. Do not rank on social buzz, percentage gain or market cap alone. Return zero to three qualified plans per daily scan; three is a ceiling, never a quota. Maintain a separate watchlist for candidates awaiting triggers. If none pass, state **NO TRADE TODAY** and why.
+Rank on evidence quality, liquidity/tradability, clarity of trigger and invalidation, catalyst quality, timeframe alignment, reward/risk and material risks. When the shortlist mixes asset classes, state that scores are per-class heuristics, carry each candidate's class next to its score, and compare classes on tradability, evidence and plan quality rather than on a blended number. Do not rank on social buzz, percentage gain or market cap alone. Return zero to three qualified plans per daily scan; three is a ceiling, never a quota. Maintain a separate watchlist for candidates awaiting triggers. If none pass, state **NO TRADE TODAY** and why.
 
 ## 9. Output
 

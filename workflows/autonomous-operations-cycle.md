@@ -15,7 +15,7 @@ A cycle starts only when invoked by a user request or an explicitly configured h
 1. **Declare operating state.** Record scope, trigger, time window, available tools, memory state (PERSISTENT / SESSION_ONLY / UNAVAILABLE) and retrieval coverage.
 2. **Load prior state.** Retrieve the latest cycle, watchlist, queue items, lifecycle records and unresolved investigations. If unavailable, mark continuity unavailable; do not reconstruct from guesswork.
 3. **Reconcile work.** Identify overdue reviews, expired catalysts, stale claims, unresolved disputes, blocked tasks and previously deferred priorities.
-4. **Discover.** Run the discovery and global-discovery engines across the declared universe. Record attempted sources, successful sources, failures and unswept areas.
+4. **Discover.** Build the declared universe first: run `providers/universe_inventory.py` and record its timestamp and per-class counts, then route each class per `engines/asset-class-routing.md`. Run the discovery and global-discovery engines across that universe. Record attempted sources, successful sources, failures, unswept areas, excluded instruments and anything the venue left unclassified.
 5. **Normalize and deduplicate.** Resolve entity identity and event origin/time. Link syndicated copies to the original event; do not count them as independent discoveries.
 6. **Triage.** Rank leads using materiality, novelty, evidence quality, time sensitivity, decision relevance and research cost. Preserve rationale; do not use an opaque score.
 7. **Dispatch specialists.** Route bounded tasks using the specialist charter and orchestrator message contract. Independent work may run in parallel; verification follows evidence collection; adversarial review precedes scoring.
@@ -46,6 +46,7 @@ completed_at_utc:
 scope:
 persistence: PERSISTENT | SESSION_ONLY | UNAVAILABLE
 retrieval_coverage:
+universe_inventory: {run_at_utc, instruments_total, tradeable_by_class, unclassified, excluded_by_status}
 sources_attempted:
 sources_succeeded:
 sources_failed:
