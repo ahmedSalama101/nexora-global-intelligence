@@ -308,3 +308,16 @@ Released under the **MIT License**. See [LICENSE](LICENSE).
 Informational research only. Not investment, legal, tax or security advice. Scores are heuristics,
 not probabilities of profit. No guaranteed coverage, accuracy or outcome. Digital assets are
 volatile and can lose all value. Always do your own research and consult a qualified professional.
+
+
+## Intelligence memory, prediction and deliberation
+
+NEXORA now defines three cross-cutting capabilities without requiring a database, backend or runtime:
+
+- **Intelligence Memory** — canonical entity/event/claim/hypothesis records, provenance, freshness, deduplication and append-only corrections. Persistence depends on the agent host's writable memory or files; the skill never assumes it.
+- **Predictive Evaluation** — immutable, pre-outcome forecast registration, objective resolution rules, proper scoring only for eligible probability forecasts, and transparent sample-size/baseline reporting.
+- **Cross-Agent Deliberation** — independent specialist positions, evidence-led challenge, verification arbitration and preserved dissent. No majority vote or forced consensus.
+
+Core contracts: [Memory Protocol](core/intelligence-memory-protocol.md), [Prediction Ledger](core/prediction-ledger-schema.md), [Cross-Agent Deliberation](core/cross-agent-deliberation-protocol.md). The [Learning & Calibration Cycle](workflows/learning-and-calibration-cycle.md) connects them. Reusable records live in [templates](templates/) and 30 behavioral checks are listed in [intelligence-learning-scenarios.md](tests/intelligence-learning-scenarios.md).
+
+These are protocols and file formats, not a claim that the host provides durable storage or that forecasts are already calibrated. NEXORA reports unavailable persistence, unresolved outcomes and insufficient samples explicitly.
