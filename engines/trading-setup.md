@@ -17,7 +17,23 @@ Do not limit research to top market-cap assets, trending lists, a single exchang
 - Catalyst discovery: product releases, mainnet/testnet milestones, integrations, governance, funding, listings, unlocks, emissions changes, adoption metrics, exploits, regulation and macro events.
 - Relative opportunity: compare strength/weakness against BTC, ETH, sector peers and the asset's own history; look for early change, not just assets that have already pumped.
 
-Use broad market-data indexes and specialist sources as discovery inputs, not as truth. Examples include CoinGecko/GeckoTerminal for cross-market and on-chain token/pool discovery, DefiLlama for protocol/chain/fees/unlocks context, direct exchange market feeds for executable CEX markets, chain explorers and RPC/indexer data for on-chain verification, and primary project/governance/security sources for catalysts. DexScreener or social trend feeds may surface leads but must never be the sole basis for a recommendation. Check current API coverage, plan limits, timestamps and terms before relying on any provider.
+Use broad market-data indexes and specialist sources as discovery inputs, not as truth. The approved
+providers, the exact host each one is reached through, and the verification date live in
+`providers/registry.md`; run `providers/check_providers.py` before scanning and use only what it
+confirms. In summary: Binance through `www.binance.com` for spot, USD-M and coin-M futures
+(funding, open interest, open-interest history, depth); OKX as the second venue and the only free
+liquidation source; Deribit, Kraken Futures and Hyperliquid for additional futures context;
+CoinGecko for market cap, supply and cross-venue tickers; GeckoTerminal and DEX Screener for DEX
+pools; DeFiLlama for TVL; chain RPC and Blockscout for on-chain state; project, governance, filing
+and security sources for catalysts.
+
+Never substitute a mirror, a proxy or an unknown aggregator for a provider. When a provider's
+canonical host refuses service, test its other official hosts and record the outcome in the registry.
+Bybit has no working official host from this environment and is not a dependency. Binance publishes
+no public liquidation endpoint, so liquidation figures are single-venue and labelled as such. Token
+unlock schedules have no working free API: use primary project documentation, the vesting contract
+and exchange notices, and say `Unknown` when none of them answers. DexScreener and social trend feeds
+may surface leads but must never be the sole basis for a recommendation.
 
 The search objective is the best *risk-adjusted, evidence-supported setup available in the scanned universe*, not the most famous coin, biggest percentage gainer, loudest social trend or newest token.
 

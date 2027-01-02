@@ -25,6 +25,7 @@ MODULE_DIRS = (
     "core",
     "editorial",
     "engines",
+    "providers",
     "evaluation",
     "security",
     "templates",
