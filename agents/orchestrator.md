@@ -59,15 +59,22 @@ Each role has one purpose, defined inputs, a bounded output, and no publishing a
 | 17 | **Technical Analysis** | Multi-timeframe structure, volume, momentum, volatility, liquidity and triggers | `agents/technical-analysis-agent.md`, `engines/trading-setup.md` | Timestamped technical report and invalidation |
 | 18 | **Fundamental Analysis** | Product, adoption, economics, token value capture, tokenomics and catalysts | `agents/fundamental-analysis-agent.md` | Evidence-graded thesis and counter-thesis |
 | 19 | **Crypto Trading Strategist** | Synthesize technical/fundamental/quant/risk inputs into conditional plans or abstention | `agents/crypto-trading-strategist.md`, `engines/trading-setup.md` | LONG/SHORT/WATCH/NO TRADE plan with risk controls |
+| 20 | **Early Opportunity Scout** | Detect under-covered, evidence-backed project and ecosystem changes before broad attention | `agents/early-opportunity-scout.md`, `engines/discovery.md` | Candidate dossier, first-seen time, adoption path and disconfirming signals |
+| 21 | **Whale & On-chain Intelligence** | Classify wallet cohorts, exchange flows, treasury movements and holder changes | `agents/whale-onchain-intelligence-agent.md`, `engines/onchain-intelligence.md` | Flow map with net/gross distinction, labels and limitations |
+| 22 | **Derivatives & Microstructure** | Analyze funding, OI, basis, liquidation estimates, spreads and depth | `agents/derivatives-microstructure-agent.md` | Venue-specific positioning and liquidity report |
+| 23 | **Security & Protocol Risk** | Assess deployed code, privileged roles, bridges, oracles and dependency risks | `agents/security-risk-intelligence-agent.md`, `engines/security-threat-intelligence.md` | Scoped risk findings, severity, confidence and open questions |
+| 24 | **Catalyst, Macro & Event Intelligence** | Track dated events and map jurisdiction-scoped transmission channels | `agents/catalyst-macro-event-agent.md`, `engines/macro-regulatory.md` | Event ledger and conditional scenarios |
+| 25 | **Quantitative Validation** | Audit datasets, backtests, leakage, costs, robustness and out-of-sample evidence | `agents/quantitative-validation-agent.md`, `engines/quantitative-research.md` | Reproducible validation report or NOT_TESTABLE |
+| 26 | **Adversarial Thesis Auditor** | Independently falsify theses, surface base rates, biases and fastest falsifiers | `agents/adversarial-thesis-auditor.md`, `core/operating-protocol.md` | Counter-case, fatal flaws and auditor verdict |
 
 **Role rules:**
 
 - Roles 10 and 11 never see each other's scores until both are final. This prevents anchoring.
 - Role 9 must not be the same reasoning path as the thesis author where the platform allows separation.
-- Roles 12 and 16 are independent of roles 1-8; they audit rather than contribute.
+- Roles 12, 16 and 26 are independent of thesis creation; they audit rather than contribute. Role 26 receives no author score or preferred conclusion.
 - No role requests credentials, wallet access, or a state-changing tool. Any such request is refused
   and logged as a security event (`security/operations.md`).
-- A role that cannot complete its task returns a structured failure, not a guess.
+- Roles 20-26 must use the specialist contracts in their dedicated agent files; they may not silently duplicate or override another specialist's ownership.\n- A role that cannot complete its task returns a structured failure, not a guess.
 
 ---
 
@@ -78,7 +85,7 @@ Every handoff uses this envelope. A message missing a required field is rejected
 ```
 message_id:        unique, monotonic
 correlation_id:    ties all messages for one task
-from_role:         one of the 19 roles
+from_role:         one of the 26 roles
 to_role:           single recipient or the orchestrator
 task_id:           the bounded task this message belongs to
 artifact_type:     candidate_events | verified_claims | counter_thesis | score |
@@ -275,7 +282,7 @@ Every published artifact carries a provenance block:
 - **To** `agents/discovery-agent.md` and `agents/verification-agent.md`: their scoped assignments.
 - **To** `agents/technical-analysis-agent.md`: resolved market identity, timestamped OHLCV/volume/liquidity data and requested horizon.
 - **To** `agents/fundamental-analysis-agent.md`: resolved project/token identity, primary-source map and research horizon.
-- **To** `agents/crypto-trading-strategist.md`: independent specialist reports, verified market data, user-stated constraints and missing-input flags.
+- **To** `agents/crypto-trading-strategist.md`: independent specialist reports, verified market data, user-stated constraints and missing-input flags.\n- **To** `agents/early-opportunity-scout.md`: cross-chain discovery universe, first-seen ledger and candidate filters.\n- **To** `agents/whale-onchain-intelligence-agent.md`: resolved chain/contract, block window and labeled wallet/venue map.\n- **To** `agents/derivatives-microstructure-agent.md`: exact instrument/venue set, timestamped derivatives and order-book observations.\n- **To** `agents/security-risk-intelligence-agent.md`: verified deployments, implementation commits, admin roles and audit scope.\n- **To** `agents/catalyst-macro-event-agent.md`: event calendar, jurisdiction, affected entities and time horizon.\n- **To** `agents/quantitative-validation-agent.md`: frozen hypothesis, point-in-time dataset, costs and evaluation design.\n- **To** `agents/adversarial-thesis-auditor.md`: verified thesis packet without author score or preferred conclusion.\n- **To** `core/specialist-team-charter.md`: routing matrix, ownership and handoff contract.
 - **To** `core/scoring-model.md`: the settled evidence set, counter-thesis and invalidation conditions.
 - **To** `core/opportunity-lifecycle.md`: event IDs, state transitions and next-check dates.
 - **To** `editorial/playbook.md`: the publishable claim set with labels, tiers and timestamps.
