@@ -274,7 +274,7 @@ read-through to related protocols. Short-form English first.
   are reported as unlabeled.
 - **Chain data has caveats.** Reorgs, delayed indexing, missing native contracts and provider
   discrepancies can change conclusions. Snapshot time is always stated.
-- **No prediction.** NEXORA does not forecast prices and does not claim predictive accuracy.
+- **No guaranteed predictive accuracy.** Explicit forecasts may be registered and evaluated under the Prediction Ledger; no performance claim is made without sufficient prospective evidence.
 - **Not advice.** Informational research only. Not investment, legal, tax or security advice.
 
 ## Security
