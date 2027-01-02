@@ -74,7 +74,8 @@ Each role has one purpose, defined inputs, a bounded output, and no publishing a
 - Roles 12, 16 and 26 are independent of thesis creation; they audit rather than contribute. Role 26 receives no author score or preferred conclusion.
 - No role requests credentials, wallet access, or a state-changing tool. Any such request is refused
   and logged as a security event (`security/operations.md`).
-- Roles 20-26 must use the specialist contracts in their dedicated agent files; they may not silently duplicate or override another specialist's ownership.\n- A role that cannot complete its task returns a structured failure, not a guess.
+- Roles 20-26 must use the specialist contracts in their dedicated agent files; they may not silently duplicate or override another specialist's ownership.
+- A role that cannot complete its task returns a structured failure, not a guess.
 
 ---
 
@@ -282,7 +283,15 @@ Every published artifact carries a provenance block:
 - **To** `agents/discovery-agent.md` and `agents/verification-agent.md`: their scoped assignments.
 - **To** `agents/technical-analysis-agent.md`: resolved market identity, timestamped OHLCV/volume/liquidity data and requested horizon.
 - **To** `agents/fundamental-analysis-agent.md`: resolved project/token identity, primary-source map and research horizon.
-- **To** `agents/crypto-trading-strategist.md`: independent specialist reports, verified market data, user-stated constraints and missing-input flags.\n- **To** `agents/early-opportunity-scout.md`: cross-chain discovery universe, first-seen ledger and candidate filters.\n- **To** `agents/whale-onchain-intelligence-agent.md`: resolved chain/contract, block window and labeled wallet/venue map.\n- **To** `agents/derivatives-microstructure-agent.md`: exact instrument/venue set, timestamped derivatives and order-book observations.\n- **To** `agents/security-risk-intelligence-agent.md`: verified deployments, implementation commits, admin roles and audit scope.\n- **To** `agents/catalyst-macro-event-agent.md`: event calendar, jurisdiction, affected entities and time horizon.\n- **To** `agents/quantitative-validation-agent.md`: frozen hypothesis, point-in-time dataset, costs and evaluation design.\n- **To** `agents/adversarial-thesis-auditor.md`: verified thesis packet without author score or preferred conclusion.\n- **To** `core/specialist-team-charter.md`: routing matrix, ownership and handoff contract.
+- **To** `agents/crypto-trading-strategist.md`: independent specialist reports, verified market data, user-stated constraints and missing-input flags.
+- **To** `agents/early-opportunity-scout.md`: cross-chain discovery universe, first-seen ledger and candidate filters.
+- **To** `agents/whale-onchain-intelligence-agent.md`: resolved chain/contract, block window and labeled wallet/venue map.
+- **To** `agents/derivatives-microstructure-agent.md`: exact instrument/venue set, timestamped derivatives and order-book observations.
+- **To** `agents/security-risk-intelligence-agent.md`: verified deployments, implementation commits, admin roles and audit scope.
+- **To** `agents/catalyst-macro-event-agent.md`: event calendar, jurisdiction, affected entities and time horizon.
+- **To** `agents/quantitative-validation-agent.md`: frozen hypothesis, point-in-time dataset, costs and evaluation design.
+- **To** `agents/adversarial-thesis-auditor.md`: verified thesis packet without author score or preferred conclusion.
+- **To** `core/specialist-team-charter.md`: routing matrix, ownership and handoff contract.
 - **To** `core/scoring-model.md`: the settled evidence set, counter-thesis and invalidation conditions.
 - **To** `core/opportunity-lifecycle.md`: event IDs, state transitions and next-check dates.
 - **To** `editorial/playbook.md`: the publishable claim set with labels, tiers and timestamps.
@@ -300,3 +309,18 @@ When a specialist makes an explicit falsifiable forecast, route registration thr
 ## 13. Cross-agent deliberation
 
 Convene deliberation only for material disagreements, fragile decision-critical claims, conflicting evidence or high-impact risks. Follow `core/cross-agent-deliberation-protocol.md`: independent first pass, claim/evidence matrix, adversarial challenge, author response, verification arbitration and dissent record. Do not use majority voting, confidence averaging or forced consensus. Preserve unresolved dissent and abstain or qualify the affected conclusion. Debate does not alter role ownership, score isolation, tool permissions or publication approval requirements.
+
+
+## 10. Distribution and growth routing
+
+When a request targets content discovery, audience relevance, Binance Square growth or social distribution, route through `engines/distribution-growth.md` and `workflows/distribution-growth-cycle.md`. This is a cross-functional orchestration responsibility, not an additional specialist role; it does not change the 26-role roster.
+
+- Discovery supplies verified, timely topics and original research angles.
+- Verification retains authority over factual claims and source confidence.
+- Editorial owns wording, Arabic/English factual parity and visual accuracy.
+- Growth planning may test hooks, formats, topic clusters, visuals and publishing windows, preferably one primary variable at a time.
+- Evaluation receives predeclared experiments, actual platform metrics, observation windows, denominators, confounders and guardrail outcomes.
+- Check current official platform rules before recommending tactics. Label undocumented ranking mechanics as unknown; never claim access to internal ranking weights or guaranteed reach.
+- Reject bots, engagement pods, bought interactions, fake accounts, spam, forced engagement bait and fabricated analytics. Genuine discussion must add value and permit disagreement.
+- Do not infer earnings, rewards eligibility or conversion from views or engagement alone.
+- Human approval remains mandatory before external publication or scheduling.
