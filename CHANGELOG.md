@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0 — 2027-01-02
+- Added a platform-aware Distribution & Growth Engine focused on authentic audience value and original research angles.
+- Added a repeatable workflow for current policy review, hook and format experiments, human approval and measured learning.
+- Added 12 behavioral scenarios covering manipulation, analytics integrity, policy freshness and editorial safeguards.
+- Integrated distribution routing into the primary skill and orchestrator without adding another specialist role.
+- Rebased the feature on the current 2.3.0 main branch, preserving intelligence memory, prediction and deliberation protocols.
+
 ## 2.3.0 — 2027-01-02
 - Added host-neutral Intelligence Memory protocol with entity/event identity, provenance, freshness, deduplication and append-only corrections.
 - Added an immutable Prediction Ledger with pre-outcome registration, deterministic resolution rules and proper scoring safeguards.
