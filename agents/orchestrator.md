@@ -324,3 +324,18 @@ When a request targets content discovery, audience relevance, Binance Square gro
 - Reject bots, engagement pods, bought interactions, fake accounts, spam, forced engagement bait and fabricated analytics. Genuine discussion must add value and permit disagreement.
 - Do not infer earnings, rewards eligibility or conversion from views or engagement alone.
 - Human approval remains mandatory before external publication or scheduling.
+
+
+## 15. Autonomous research and intelligence operations
+
+When the user requests ongoing monitoring or a host scheduler invokes a configured cycle, route through `engines/autonomous-research-operations.md` and `workflows/autonomous-operations-cycle.md`.
+
+- Declare the trigger, scope, source universe, memory state and actual persistence capability before work begins.
+- Reconcile prior cycle records and open queues only when they are readable. Distinguish `NO_MATCH_FOUND` from `MEMORY_UNAVAILABLE`.
+- Maintain separate discovery, watchlist, investigation, catalyst and editorial queues. Every item has a stable ID, owner, status, evidence references, next action and review date/trigger.
+- Admit watchlist items only with a research rationale, identity status, owner and review/exit criteria. Revalidate stale records before reuse; preserve transitions append-only.
+- Reopen investigations only on new evidence, a material event, contradiction, source correction or predeclared observable trigger. Record what changed.
+- Use the existing 26-role roster and routing matrix; this capability adds no specialist role and does not weaken verification, red-team, score-isolation or least-privilege rules.
+- Produce a cycle report covering actual source coverage, unique events, duplicates, queue changes, misses, failures, unresolved disputes and next priorities.
+- A skill cannot wake itself, poll continuously, or guarantee storage. Recurrence requires a host scheduler/trigger; `PERSISTENT` requires successful write and read-back. Otherwise report `SESSION_ONLY` or `UNAVAILABLE`.
+- Never autonomously publish, post, message, trade or perform state-changing actions. External publication still requires approval of the exact artifact and destination in the current turn.
