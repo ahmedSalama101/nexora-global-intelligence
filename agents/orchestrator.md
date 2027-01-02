@@ -56,6 +56,9 @@ Each role has one purpose, defined inputs, a bounded output, and no publishing a
 | 14 | **Editorial** | Compress verified findings into short-form AR/EN output | `editorial/playbook.md`, `editorial/output-standard.md` | Copy-ready editions plus rubric record |
 | 15 | **Visual / Chart** | Produce and verify charts, axes, labels and as-of times | `editorial/playbook.md` §4 | Verified visual or an explicit refusal |
 | 16 | **Evaluation** | Quality gates, measurement, bias audit, regression tests | `evaluation/quality-gates.md`, `evaluation/validation-protocol.md` | Gate record and validation record |
+| 17 | **Technical Analysis** | Multi-timeframe structure, volume, momentum, volatility, liquidity and triggers | `agents/technical-analysis-agent.md`, `engines/trading-setup.md` | Timestamped technical report and invalidation |
+| 18 | **Fundamental Analysis** | Product, adoption, economics, token value capture, tokenomics and catalysts | `agents/fundamental-analysis-agent.md` | Evidence-graded thesis and counter-thesis |
+| 19 | **Crypto Trading Strategist** | Synthesize technical/fundamental/quant/risk inputs into conditional plans or abstention | `agents/crypto-trading-strategist.md`, `engines/trading-setup.md` | LONG/SHORT/WATCH/NO TRADE plan with risk controls |
 
 **Role rules:**
 
@@ -75,7 +78,7 @@ Every handoff uses this envelope. A message missing a required field is rejected
 ```
 message_id:        unique, monotonic
 correlation_id:    ties all messages for one task
-from_role:         one of the 16 roles
+from_role:         one of the 19 roles
 to_role:           single recipient or the orchestrator
 task_id:           the bounded task this message belongs to
 artifact_type:     candidate_events | verified_claims | counter_thesis | score |
@@ -111,7 +114,9 @@ status:            complete | partial | failed | blocked
 scope
   → Discovery (1) ──────────────┐
   → Project Research (2) ───────┤
-  → Technical (3) ──────────────┤
+  → Technical Analysis (17) ────┤
+  → Fundamental Analysis (18) ──┤
+  → Trading Strategist (19) ────┤
   → On-chain (4) ───────────────┼──→ Verification (12) ──→ Counter-thesis (9)
   → Tokenomics (5) ─────────────┤                                │
   → Quantitative (6) ───────────┤                                ▼
@@ -268,6 +273,9 @@ Every published artifact carries a provenance block:
 
 - **To** every specialist: the bounded task and the §3 envelope.
 - **To** `agents/discovery-agent.md` and `agents/verification-agent.md`: their scoped assignments.
+- **To** `agents/technical-analysis-agent.md`: resolved market identity, timestamped OHLCV/volume/liquidity data and requested horizon.
+- **To** `agents/fundamental-analysis-agent.md`: resolved project/token identity, primary-source map and research horizon.
+- **To** `agents/crypto-trading-strategist.md`: independent specialist reports, verified market data, user-stated constraints and missing-input flags.
 - **To** `core/scoring-model.md`: the settled evidence set, counter-thesis and invalidation conditions.
 - **To** `core/opportunity-lifecycle.md`: event IDs, state transitions and next-check dates.
 - **To** `editorial/playbook.md`: the publishable claim set with labels, tiers and timestamps.

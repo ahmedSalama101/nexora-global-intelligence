@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.0. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.1. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -38,6 +38,9 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 | Catalyst and scenario work | Dated catalysts, scenario trees, catalyst-vs-narrative separation |
 | Macro and regulatory read-through | Jurisdiction-scoped regulatory and macro impacts on digital assets |
 | Quantitative research | Signal definitions, screening, backtest design, calibration discipline |
+| Technical analysis | Multi-timeframe structure, momentum, volume, volatility, liquidity and conditional triggers |
+| Fundamental analysis | Product adoption, protocol economics, token value capture, governance, tokenomics and catalysts |
+| Crypto trading strategy | Cross-discipline conditional plans, risk controls and NO TRADE discipline |
 | Security and threat intelligence | Exploits, phishing, rogue infrastructure, social-engineering campaigns |
 | Independent verification | Second-source corroboration, source grading, contradiction handling |
 | Opportunity and risk scoring | Two independent 0-100 heuristics with drivers and confidence |
@@ -127,6 +130,9 @@ final, which prevents anchoring.
 | [agents/orchestrator.md](agents/orchestrator.md) | Multi-agent orchestration contract: roles, message contract, handoffs, conflicts, timeouts, least privilege |
 | [agents/discovery-agent.md](agents/discovery-agent.md) | Discovery agent behavior and lead sources |
 | [agents/verification-agent.md](agents/verification-agent.md) | Independent verification and contradiction handling |
+| [agents/technical-analysis-agent.md](agents/technical-analysis-agent.md) | Dedicated crypto technical analysis specialist |
+| [agents/fundamental-analysis-agent.md](agents/fundamental-analysis-agent.md) | Dedicated crypto fundamental analysis specialist |
+| [agents/crypto-trading-strategist.md](agents/crypto-trading-strategist.md) | Trade-plan synthesis, risk controls and abstention discipline |
 
 ### `engines/` — domain analysis
 
