@@ -3,7 +3,7 @@ name: nexora-global-intelligence
 description: Evidence-driven, read-only, multi-agent crypto intelligence skill for discovering emerging projects, tracking material ecosystem change, and producing verified opportunity and risk research plus concise short-form editorial output in Arabic and English. Use when researching crypto projects, tokens, protocols, on-chain activity, tokenomics, unlocks, catalysts, macro or regulatory events, security incidents, or when producing dossiers, briefs, watchlist updates, and Binance Square or social posts about digital assets.
 ---
 
-# NEXORA Global Intelligence System v2.4
+# NEXORA Global Intelligence System v2.5
 
 **Tagline: Discover What Others Miss.**
 
@@ -32,6 +32,7 @@ Activate this skill when a request involves any of:
 - Producing an opportunity dossier, watchlist entry, daily or weekly brief, risk incident note,
   project diligence memo, or short-form Arabic/English editorial copy.
 - Improving distribution, audience relevance, content packaging, authentic discussion or measured growth experiments for Binance Square and other social publishing platforms.
+- Running recurring or event-triggered research operations, maintaining evidence-backed watchlists, reopening investigations on material changes, and producing cycle reports.
 
 Do not activate for: order execution, portfolio management advice presented as personalized
 financial advice, tax or legal opinions, or any request that requires credentials, signing or
@@ -95,6 +96,13 @@ Run these steps in order. Record what was skipped and why.
 14. **Log.** Record research outcomes, misses, false positives and near-misses for
     `evaluation/validation-protocol.md`; record distribution experiments, confounders and measured
     results for the growth engine.
+15. **Autonomous operations (when requested or host-triggered).** Run
+    `workflows/autonomous-operations-cycle.md` using `engines/autonomous-research-operations.md`.
+    Reconcile queues and watchlists, discover and deduplicate changes, route investigations,
+    revalidate due records, and produce a cycle report. A recurring cadence requires an actual
+    host scheduler/trigger; the skill does not self-start or poll in the background. Declare
+    persistence only after confirmed write and read-back. Never publish externally without exact
+    human approval.
 
 ## 4. Evidence rules
 
@@ -231,6 +239,7 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `engines/quantitative-research.md` | Quantitative research engine |
 | `engines/security-threat-intelligence.md` | Security and threat engine |
 | `engines/distribution-growth.md` | Platform-aware distribution, authentic engagement and measured growth experiments |
+| `engines/autonomous-research-operations.md` | Recurring/event-triggered research operations, queue triage, watchlists and cycle reporting |
 | `evaluation/quality-gates.md` | Quality gates |
 | `evaluation/validation-protocol.md` | Backtesting, leakage, calibration, regression tests |
 | `security/operational-security.md` | Operational security baseline |
@@ -238,12 +247,16 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `workflows/discovery-cycle.md` | Repeatable discovery cycle |
 | `workflows/research-and-monitoring.md` | Research, monitoring, briefs, postmortems |
 | `workflows/distribution-growth-cycle.md` | Verified content packaging, compliant distribution experiments and performance learning |
+| `workflows/autonomous-operations-cycle.md` | Reconcile queues, discover changes, re-investigate triggers, update watchlists and report cycle outcomes |
 | `editorial/output-standard.md` | Editorial standard |
 | `editorial/playbook.md` | Short-form editorial playbook, AR/EN parity |
 | `editorial/binance-square-creator-intelligence.md` | Creator benchmarking, audience growth patterns, platform monetization mechanics, and original NEXORA editorial synthesis |
 | `templates/opportunity-dossier.md` | Dossier template |
+| `templates/operations-cycle-record.md` | Append-only operations cycle record |
+| `templates/watchlist-monitor-record.md` | Evidence-backed watchlist monitoring record |
 | `tests/validation-scenarios.md` | Research validation scenarios |
 | `tests/elite-specialist-team-scenarios.md` | Specialist routing, data-quality, bias and abstention scenarios |
+| `tests/autonomous-operations-scenarios.md` | 25 behavioral scenarios for persistence, triggers, queues, watchlists and safe automation |
 
 ## 12. Completion checklist
 
@@ -251,6 +264,9 @@ Scope stated; entities resolved; sources searched and tiered; claims corroborate
 freshness recorded; counter-thesis present; opportunity and risk scored independently or marked
 Not Assessed; invalidation conditions listed; coverage gaps disclosed; lifecycle updated;
 editorial contract satisfied in both languages; no fabricated data; no execution or secret handling.
+For recurring operations, trigger and scope recorded; queue/watchlist transitions justified;
+persistence declared accurately; source failures and missed coverage disclosed; cycle report
+completed; no unsupported claim of background execution or external publication.
 
 
 ## 13. Intelligence memory, prediction and deliberation
@@ -263,3 +279,8 @@ Use the following cross-cutting protocols when the host supports them:
 - `workflows/learning-and-calibration-cycle.md`: review outcomes, misses, false positives, calibration and process changes without retrospective edits or unsupported improvement claims.
 
 Memory and prediction records are host-persisted artifacts, not a built-in database. If storage is unavailable, state that limitation and keep any record session-only. No majority voting, score averaging, retroactive forecast edits or fabricated continuity is permitted. See the record templates and `tests/intelligence-learning-scenarios.md`.
+
+
+## 14. Autonomous research operations
+
+Use `engines/autonomous-research-operations.md` and `workflows/autonomous-operations-cycle.md` for recurring or event-triggered research operations. Maintain explicit discovery, watchlist, investigation, catalyst and editorial queues; use append-only cycle/watchlist records; reopen work only on new evidence or predeclared triggers; and report coverage, failures, misses and next priorities. The skill cannot schedule itself, poll in the background or guarantee persistent memory. Recurrence depends on an actual host trigger, and persistence requires confirmed write/read-back. Editorial artifacts remain drafts until exact human approval.
