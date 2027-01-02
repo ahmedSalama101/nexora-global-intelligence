@@ -198,6 +198,9 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `agents/orchestrator.md` | Multi-agent orchestration contract, roles, handoffs, conflicts |
 | `agents/discovery-agent.md` | Discovery agent behavior |
 | `agents/verification-agent.md` | Independent verification agent behavior |
+| `agents/technical-analysis-agent.md` | Multi-timeframe crypto technical analysis specialist |
+| `agents/fundamental-analysis-agent.md` | Project, protocol and token fundamental research specialist |
+| `agents/crypto-trading-strategist.md` | Conditional trade-plan synthesis and risk controls |
 | `core/evidence-standard.md` | Evidence tiers, labeling, provenance |
 | `core/scoring-model.md` | Opportunity and Risk score definitions |
 | `core/opportunity-lifecycle.md` | Lifecycle states and transitions |
