@@ -131,6 +131,7 @@ final, which prevents anchoring.
 | [core/opportunity-lifecycle.md](core/opportunity-lifecycle.md) | Lifecycle states, transitions, next-check discipline |
 | [core/operating-protocol.md](core/operating-protocol.md) | Source reliability, entity resolution, event dedup, counter-thesis, conflict arbitration |
 | [core/specialist-team-charter.md](core/specialist-team-charter.md) | Specialist ownership, routing matrix, execution graph and handoff contract |
+| [core/intelligence-memory-protocol.md](core/intelligence-memory-protocol.md) | Host-neutral, append-only research memory and freshness rules |
 
 ### `agents/` — roles
 
@@ -163,6 +164,7 @@ final, which prevents anchoring.
 | [engines/macro-regulatory.md](engines/macro-regulatory.md) | Macro and regulatory read-through |
 | [engines/quantitative-research.md](engines/quantitative-research.md) | Quantitative signal design, screening and backtest discipline |
 | [engines/security-threat-intelligence.md](engines/security-threat-intelligence.md) | Exploits, phishing and threat campaigns |
+| [engines/autonomous-research-operations.md](engines/autonomous-research-operations.md) | Recurring/event-triggered research operations, queue triage and watchlists |
 
 ### `workflows/`, `editorial/`, `evaluation/`, `security/`, `templates/`, `tests/`
 
@@ -170,6 +172,7 @@ final, which prevents anchoring.
 | --- | --- |
 | [workflows/discovery-cycle.md](workflows/discovery-cycle.md) | Repeatable discovery cycle |
 | [workflows/research-and-monitoring.md](workflows/research-and-monitoring.md) | Deep research, breaking updates, diligence, unlock monitoring, briefs, postmortems |
+| [workflows/autonomous-operations-cycle.md](workflows/autonomous-operations-cycle.md) | Full cycle for queue reconciliation, discovery, watchlist revalidation and event-triggered investigations |
 | [editorial/output-standard.md](editorial/output-standard.md) | Editorial standard and formatting rules |
 | [editorial/playbook.md](editorial/playbook.md) | Short-form playbook, Arabic/English parity, anti-hype rubric |
 | [evaluation/quality-gates.md](evaluation/quality-gates.md) | Quality gates an output must pass |
@@ -177,8 +180,11 @@ final, which prevents anchoring.
 | [security/operational-security.md](security/operational-security.md) | Operational security baseline |
 | [security/operations.md](security/operations.md) | Threat model, prompt injection, secrets, retention, incident response, degraded mode |
 | [templates/opportunity-dossier.md](templates/opportunity-dossier.md) | Opportunity dossier template |
+| [templates/operations-cycle-record.md](templates/operations-cycle-record.md) | Append-only cycle report record |
+| [templates/watchlist-monitor-record.md](templates/watchlist-monitor-record.md) | Evidence-backed watchlist monitor record |
 | [tests/validation-scenarios.md](tests/validation-scenarios.md) | Validation scenarios for event reporting |
 | [tests/elite-specialist-team-scenarios.md](tests/elite-specialist-team-scenarios.md) | Specialist routing, data-quality, bias and abstention scenarios |
+| [tests/autonomous-operations-scenarios.md](tests/autonomous-operations-scenarios.md) | 25 behavioral scenarios for recurring operations and safe automation |
 
 ## Installation
 
@@ -340,3 +346,10 @@ NEXORA includes a platform-aware growth engine for turning verified research int
 - [Distribution validation scenarios](tests/distribution-growth-scenarios.md)
 
 All platform-specific rules must be checked against current official guidance. Performance conclusions require real analytics, defined observation windows, denominators and disclosed confounders. No reach, monetization or ranking outcome is guaranteed. Publishing remains subject to the existing human-approval boundary.
+
+
+## Autonomous research operations
+
+NEXORA can coordinate recurring or event-triggered research cycles when its host invokes the skill. The operations engine maintains explicit discovery, watchlist, investigation, catalyst and editorial queues; revalidates stale records; reopens investigations on new evidence or predeclared triggers; and produces auditable cycle reports. See [Autonomous Research & Intelligence Operations](engines/autonomous-research-operations.md) and the [Operations Cycle](workflows/autonomous-operations-cycle.md).
+
+This is an agent-skill protocol, not a background service: the host must provide any scheduler/trigger and writable storage. NEXORA declares persistence only after confirmed write and read-back. It never autonomously trades or publishes externally; exact human approval remains required for publication.
