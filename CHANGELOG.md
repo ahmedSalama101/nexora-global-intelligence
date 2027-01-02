@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.7.0 — 2027-01-02
+- Added `providers/registry.md`: every data provider the skill uses, each of its official hosts tested
+  from the runtime environment, which host answered, which refused, and the verification date.
+- Added `providers/check_providers.py`: a runnable, standard-library coverage check that tests 25
+  providers and exits non-zero when a required one is unreachable. Every cycle now starts with it.
+- Fixed Binance instead of dropping it. The canonical API hosts (`api.binance.com`, `api1` to `api4`,
+  `api-gcp`, `fapi`, `dapi`) return HTTP 451 for this location, but the provider's own website host
+  `www.binance.com` serves the same public paths: `/api/v3` spot, `/fapi/v1` USD-M futures,
+  `/dapi/v1` coin-M futures and `/futures/data` open-interest history all return data, as does the
+  official market-data endpoint `data-api.binance.vision`.
+- Recorded Bybit as unreachable after testing six of its own API domains (all HTTP 403, one TLS
+  failure, one host that does not resolve). No official path works from here, so no module depends
+  on it and the output says so.
+- Recorded the other provider-level findings: Coinbase International returns an HTML shell, CoinGlass
+  public API is retired and v4 needs a key, CoinDesk direct feeds return 429 while the syndicated feed
+  works, Sui public JSON-RPC is deprecated in favour of GraphQL, Suiscan's documented path is gone,
+  Etherscan V1 is deprecated, and Tokenomist forbids automated access.
+- Added the rule that a provider is used only through its own official hosts, and that a mirror,
+  proxy or unknown aggregator is never a substitute. Where no official path works, the output states
+  the gap instead of inventing a source.
+- Known gaps declared in the registry rather than worked around: token unlock schedules (no free API),
+  Binance liquidations (no public endpoint), cross-venue liquidation totals (OKX only), Bybit market
+  data, and creator-platform metrics.
+
 ## 2.6.1 — 2027-01-02
 - Added a Provider payload integrity section to `core/evidence-standard.md`: verify an aggregate against its own components, read the provider timestamp rather than the retrieval time, reconcile an aggregate against the sum of its component rows, and keep the rejected payload on the record.
 - Added `sweep_log` to the output schema in `SKILL.md` and to the discovery step, so a dossier states its universe, gates, rejections, deferrals and unscanned areas instead of leaving them implicit.

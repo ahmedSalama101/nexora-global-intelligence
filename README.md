@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.6.1. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.7.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -183,6 +183,8 @@ final, which prevents anchoring.
 | [editorial/binance-square-creator-intelligence.md](editorial/binance-square-creator-intelligence.md) | Creator benchmarking, audience growth patterns and platform monetization mechanics |
 | [evaluation/quality-gates.md](evaluation/quality-gates.md) | Quality gates an output must pass |
 | [evaluation/validation-protocol.md](evaluation/validation-protocol.md) | Backtesting, leakage and survivorship bias, calibration, regression tests |
+| [providers/registry.md](providers/registry.md) | Every provider, its official hosts, what answered, what did not, and the known gaps |
+| [providers/check_providers.py](providers/check_providers.py) | Runnable coverage check that fails when a required provider is unreachable |
 | [security/operational-security.md](security/operational-security.md) | Operational security baseline |
 | [security/operations.md](security/operations.md) | Threat model, prompt injection, secrets, retention, incident response, degraded mode |
 | [templates/opportunity-dossier.md](templates/opportunity-dossier.md) | Opportunity dossier template |

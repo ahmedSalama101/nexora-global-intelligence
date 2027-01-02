@@ -4,6 +4,9 @@
 Perform a fresh, broad-market search every day to find the strongest evidence-supported, risk-defined setups and maintain a watchlist of emerging assets. The workflow is research-only: it never executes orders and does not promise a trade every day.
 
 ## Daily sequence
+0. **Prove coverage:** run `providers/check_providers.py`. It tests every provider from the current
+   environment and fails on an unreachable required source. Use only hosts recorded in
+   `providers/registry.md`; a blocked provider is reported with the hosts tried, never skipped silently.
 1. **Refresh the universe:** scan CEX spot/derivatives and DEX pools across supported chains; include large, mid, small and emerging tokens, not just trending/top-cap assets.
 2. **Discover independently:** combine broad market indexes, exchange feeds, on-chain pool/trade data, protocol/sector dashboards, project release/governance channels, unlock calendars, security feeds and macro/regulatory sources. Treat social buzz, boosts and influencer calls as leads only.
 3. **Normalize and deduplicate:** resolve canonical asset, chain, contract, pair and venue; merge duplicate signals and preserve original event timestamps.
