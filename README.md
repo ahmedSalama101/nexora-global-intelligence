@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.1. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.2. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -41,7 +41,7 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 | Technical analysis | Multi-timeframe structure, momentum, volume, volatility, liquidity and conditional triggers |
 | Fundamental analysis | Product adoption, protocol economics, token value capture, governance, tokenomics and catalysts |
 | Crypto trading strategy | Cross-discipline conditional plans, risk controls and NO TRADE discipline |
-| Security and threat intelligence | Exploits, phishing, rogue infrastructure, social-engineering campaigns |
+| Security and threat intelligence | Exploits, phishing, rogue infrastructure, social-engineering campaigns |\n| Early opportunity scouting | Detects evidence-backed change before broad market attention |\n| Whale & on-chain intelligence | Classifies wallet cohorts, net flows, exchange and treasury movements |\n| Derivatives & microstructure | Funding, open interest, basis, leverage, spreads and order-book depth |\n| Protocol security diligence | Deployed code, admin controls, bridges, oracles and dependencies |\n| Catalyst & event intelligence | Dated catalysts, macro/regulatory transmission and scenario tracking |\n| Quantitative validation | Bias-controlled backtests, realistic costs and out-of-sample checks |\n| Adversarial thesis audit | Independent falsification, base rates and fastest invalidation tests |
 | Independent verification | Second-source corroboration, source grading, contradiction handling |
 | Opportunity and risk scoring | Two independent 0-100 heuristics with drivers and confidence |
 | Lifecycle management | DISCOVERED → ARCHIVED state tracking with next-check dates |
@@ -99,7 +99,7 @@ Full detail: [SKILL.md](SKILL.md) §2 and [security/operations.md](security/oper
                     └────────────────────────────────────┘
 ```
 
-The orchestrator owns routing and provenance; no specialist may publish directly. Opportunity and
+The orchestrator owns routing and provenance; no specialist may publish directly. See [core/specialist-team-charter.md](core/specialist-team-charter.md) for the ownership matrix, request routing, execution graph and handoff rules. Opportunity and
 risk scoring are performed by separate roles that cannot see each other's scores until both are
 final, which prevents anchoring.
 
