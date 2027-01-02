@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.1 — 2027-01-02
+- Added a Provider payload integrity section to `core/evidence-standard.md`: verify an aggregate against its own components, read the provider timestamp rather than the retrieval time, reconcile an aggregate against the sum of its component rows, and keep the rejected payload on the record.
+- Added `sweep_log` to the output schema in `SKILL.md` and to the discovery step, so a dossier states its universe, gates, rejections, deferrals and unscanned areas instead of leaving them implicit.
+- Added a Discovery and coverage section to `templates/opportunity-dossier.md`.
+- Both rules come from a live run: a market-data aggregate was served with a four-month-old timestamp and did not reconcile with its own component prices, and a provider's aggregate volume disagreed with the sum of its own venue rows by a factor of four.
+
 ## 2.6.0 — 2027-01-02
 - Restored the three engines that were referenced but missing: `engines/catalyst-scenario.md`, `engines/macro-regulatory.md` and `engines/quantitative-research.md`. They were previously created as directories named `*.md` and deleted on 2026-12-28, which left five of the 26 specialist roles and nine cross-references pointing at nothing. The restored files are written to the house structure (purpose, inputs, method, gates, outputs, handoffs, failure modes, security boundary) and replace the lost stubs rather than copying them.
 - Fixed the broken references to those engines in `SKILL.md`, `README.md`, `agents/orchestrator.md`, `core/operating-protocol.md`, `engines/discovery.md`, `engines/tokenomics.md`, `workflows/research-and-monitoring.md` and `editorial/playbook.md`.
