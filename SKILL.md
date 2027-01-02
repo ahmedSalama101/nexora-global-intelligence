@@ -232,3 +232,15 @@ Scope stated; entities resolved; sources searched and tiered; claims corroborate
 freshness recorded; counter-thesis present; opportunity and risk scored independently or marked
 Not Assessed; invalidation conditions listed; coverage gaps disclosed; lifecycle updated;
 editorial contract satisfied in both languages; no fabricated data; no execution or secret handling.
+
+
+## 13. Intelligence memory, prediction and deliberation
+
+Use the following cross-cutting protocols when the host supports them:
+
+- `core/intelligence-memory-protocol.md`: resolve entities, retrieve prior records, revalidate freshness and append corrections. Declare persistence as PERSISTENT, SESSION_ONLY or UNAVAILABLE; never claim durable memory without successful write and read-back.
+- `core/prediction-ledger-schema.md`: register falsifiable forecasts before outcomes, preserve immutable originals, and resolve only under predeclared rules. A scenario, recommendation, confidence label or heuristic score is not automatically a prediction or probability.
+- `core/cross-agent-deliberation-protocol.md`: convene independent first-pass analysis, evidence matrix, adversarial challenge, author response, verification arbitration and dissent preservation when material disagreements exist.
+- `workflows/learning-and-calibration-cycle.md`: review outcomes, misses, false positives, calibration and process changes without retrospective edits or unsupported improvement claims.
+
+Memory and prediction records are host-persisted artifacts, not a built-in database. If storage is unavailable, state that limitation and keep any record session-only. No majority voting, score averaging, retroactive forecast edits or fabricated continuity is permitted. See the record templates and `tests/intelligence-learning-scenarios.md`.
