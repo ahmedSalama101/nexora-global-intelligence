@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.6.0 — 2027-01-02
+- Restored the three engines that were referenced but missing: `engines/catalyst-scenario.md`, `engines/macro-regulatory.md` and `engines/quantitative-research.md`. They were previously created as directories named `*.md` and deleted on 2026-12-28, which left five of the 26 specialist roles and nine cross-references pointing at nothing. The restored files are written to the house structure (purpose, inputs, method, gates, outputs, handoffs, failure modes, security boundary) and replace the lost stubs rather than copying them.
+- Fixed the broken references to those engines in `SKILL.md`, `README.md`, `agents/orchestrator.md`, `core/operating-protocol.md`, `engines/discovery.md`, `engines/tokenomics.md`, `workflows/research-and-monitoring.md` and `editorial/playbook.md`.
+- Completed the module maps: added `engines/trading-setup.md`, `workflows/daily-trading-intelligence.md`, `workflows/learning-and-calibration-cycle.md`, `editorial/binance-square-creator-intelligence.md`, the three intelligence memory and prediction templates, and the five behavioural scenario files that were reachable only by accident.
+- Resolved the duplicated module names: `engines/tokenomics.md` is now titled Tokenomics Specification and cross-links the operating procedure in `engines/tokenomics-intelligence.md`; `security/operational-security.md` and `security/operations.md` now state their scope and link each other.
+- Removed stale in-file version stamps (`v2.0`) from `engines/discovery.md` and `engines/tokenomics.md`; the changelog is the single source of version truth.
+- Added `tests/check_references.py`, a runnable standard-library check that fails on a missing referenced module, an unmapped module, or a version disagreement between README, SKILL and CHANGELOG.
+
 ## 2.5.0 — 2027-01-02
 - Added Autonomous Research & Intelligence Operations for recurring and event-triggered research cycles.
 - Added explicit discovery, watchlist, investigation, catalyst and editorial queue contracts with append-only state transitions.

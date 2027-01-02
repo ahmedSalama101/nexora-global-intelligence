@@ -1,6 +1,7 @@
-# Tokenomics Intelligence
+# Tokenomics Specification
 
-> Operational specification - NEXORA Global Intelligence System v2.0
+> Metric specification and red-flag set. Version is tracked in [CHANGELOG.md](../CHANGELOG.md), not in this file.
+> Companion: [engines/tokenomics-intelligence.md](tokenomics-intelligence.md) is the operating procedure that applies these metrics to a live assessment.
 > Scope: token supply, emissions, unlocks, vesting, allocations, utility, value capture, fees/revenue, dilution, float, liquidity, FDV/market cap, scenario analysis and red flags.
 
 ## 1. Purpose

@@ -1,6 +1,7 @@
 # Discovery Engine
 
-> Operational specification - NEXORA Global Intelligence System v2.0
+> Operational specification. Version is tracked in [CHANGELOG.md](../CHANGELOG.md), not in this file.
+> Companion: [engines/global-discovery.md](global-discovery.md) covers the cross-ecosystem sweep; this file covers candidate discovery.
 > Scope: global, multi-source crypto discovery across new and established projects.
 
 ## 1. Purpose

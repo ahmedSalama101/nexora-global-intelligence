@@ -3,7 +3,7 @@ name: nexora-global-intelligence
 description: Evidence-driven, read-only, multi-agent crypto intelligence skill for discovering emerging projects, tracking material ecosystem change, and producing verified opportunity and risk research plus concise short-form editorial output in Arabic and English. Use when researching crypto projects, tokens, protocols, on-chain activity, tokenomics, unlocks, catalysts, macro or regulatory events, security incidents, or when producing dossiers, briefs, watchlist updates, and Binance Square or social posts about digital assets.
 ---
 
-# NEXORA Global Intelligence System v2.5
+# NEXORA Global Intelligence System v2.6.0
 
 **Tagline: Discover What Others Miss.**
 
@@ -229,6 +229,9 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `core/scoring-model.md` | Opportunity and Risk score definitions |
 | `core/opportunity-lifecycle.md` | Lifecycle states and transitions |
 | `core/operating-protocol.md` | Source reliability, freshness, entity resolution, dedup, counter-thesis, arbitration |
+| `core/intelligence-memory-protocol.md` | Entity, event and claim records, provenance, freshness and append-only corrections |
+| `core/prediction-ledger-schema.md` | Pre-outcome forecast registration, resolution rules and scoring eligibility |
+| `core/cross-agent-deliberation-protocol.md` | Independent positions, evidence-led challenge, arbitration and preserved dissent |
 | `engines/discovery.md` | Project discovery engine |
 | `engines/global-discovery.md` | Global ecosystem sweep engine |
 | `engines/onchain-intelligence.md` | Read-only on-chain analysis |
@@ -240,6 +243,7 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `engines/security-threat-intelligence.md` | Security and threat engine |
 | `engines/distribution-growth.md` | Platform-aware distribution, authentic engagement and measured growth experiments |
 | `engines/autonomous-research-operations.md` | Recurring/event-triggered research operations, queue triage, watchlists and cycle reporting |
+| `engines/trading-setup.md` | Conditional trade-plan research, hard gates, plan requirements and post-trade validation |
 | `evaluation/quality-gates.md` | Quality gates |
 | `evaluation/validation-protocol.md` | Backtesting, leakage, calibration, regression tests |
 | `security/operational-security.md` | Operational security baseline |
@@ -248,15 +252,23 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `workflows/research-and-monitoring.md` | Research, monitoring, briefs, postmortems |
 | `workflows/distribution-growth-cycle.md` | Verified content packaging, compliant distribution experiments and performance learning |
 | `workflows/autonomous-operations-cycle.md` | Reconcile queues, discover changes, re-investigate triggers, update watchlists and report cycle outcomes |
+| `workflows/daily-trading-intelligence.md` | Daily market-wide trading scan and qualification |
+| `workflows/learning-and-calibration-cycle.md` | Outcome review, miss tracking and calibration |
 | `editorial/output-standard.md` | Editorial standard |
 | `editorial/playbook.md` | Short-form editorial playbook, AR/EN parity |
 | `editorial/binance-square-creator-intelligence.md` | Creator benchmarking, audience growth patterns, platform monetization mechanics, and original NEXORA editorial synthesis |
 | `templates/opportunity-dossier.md` | Dossier template |
 | `templates/operations-cycle-record.md` | Append-only operations cycle record |
 | `templates/watchlist-monitor-record.md` | Evidence-backed watchlist monitoring record |
+| `templates/intelligence-record.md` | Canonical entity, event and claim record |
+| `templates/prediction-record.md` | Pre-outcome forecast registration and resolution |
+| `templates/debate-record.md` | Deliberation record with positions and preserved dissent |
 | `tests/validation-scenarios.md` | Research validation scenarios |
 | `tests/elite-specialist-team-scenarios.md` | Specialist routing, data-quality, bias and abstention scenarios |
 | `tests/autonomous-operations-scenarios.md` | 25 behavioral scenarios for persistence, triggers, queues, watchlists and safe automation |
+| `tests/intelligence-learning-scenarios.md` | 30 behavioral scenarios for memory, prediction and deliberation |
+| `tests/specialist-trading-agent-scenarios.md` | Behavioral scenarios for the trading specialists |
+| `tests/distribution-growth-scenarios.md` | Behavioral scenarios for growth, analytics integrity and policy freshness |
 
 ## 12. Completion checklist
 
