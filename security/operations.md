@@ -4,6 +4,9 @@
 threat model, prompt-injection defenses, tool permission tiers, secret handling, retention and audit,
 incident response, rate limiting, caching, degraded mode, and the human approval boundary.
 
+**Companion.** The short baseline that applies to every run is
+[security/operational-security.md](operational-security.md); this file is the full contract.
+
 **Inputs.** The tool inventory available to the agent, the source list, the current task scope, and
 any user-supplied configuration.
 
