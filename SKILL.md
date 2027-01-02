@@ -3,7 +3,7 @@ name: nexora-global-intelligence
 description: Evidence-driven, read-only, multi-agent crypto intelligence skill for discovering emerging projects, tracking material ecosystem change, and producing verified opportunity and risk research plus concise short-form editorial output in Arabic and English. Use when researching crypto projects, tokens, protocols, on-chain activity, tokenomics, unlocks, catalysts, macro or regulatory events, security incidents, or when producing dossiers, briefs, watchlist updates, and Binance Square or social posts about digital assets.
 ---
 
-# NEXORA Global Intelligence System v2.2
+# NEXORA Global Intelligence System v2.4
 
 **Tagline: Discover What Others Miss.**
 
@@ -26,9 +26,12 @@ Activate this skill when a request involves any of:
 - Fundamental crypto research: product adoption, protocol economics, token value capture, tokenomics, governance and catalysts.
 - Crypto trading strategy research: conditional LONG/SHORT/WATCH/NO TRADE plans with explicit triggers, invalidation and risk controls.
 - Macro, regulatory or cross-market read-through to digital assets.
-- Security and threat intelligence: exploits, phishing, rogue infrastructure, social engineering campaigns.\n- Early opportunity discovery, whale/on-chain flow intelligence, derivatives and market microstructure.\n- Protocol security diligence, catalyst/event mapping, quantitative validation and adversarial thesis audits.
+- Security and threat intelligence: exploits, phishing, rogue infrastructure, social engineering campaigns.
+- Early opportunity discovery, whale/on-chain flow intelligence, derivatives and market microstructure.
+- Protocol security diligence, catalyst/event mapping, quantitative validation and adversarial thesis audits.
 - Producing an opportunity dossier, watchlist entry, daily or weekly brief, risk incident note,
   project diligence memo, or short-form Arabic/English editorial copy.
+- Improving distribution, audience relevance, content packaging, authentic discussion or measured growth experiments for Binance Square and other social publishing platforms.
 
 Do not activate for: order execution, portfolio management advice presented as personalized
 financial advice, tax or legal opinions, or any request that requires credentials, signing or
@@ -85,8 +88,13 @@ Run these steps in order. Record what was skipped and why.
     applying `editorial/binance-square-creator-intelligence.md` for Binance Square audience,
     creator-performance and monetization-aware editorial decisions. Use external creators as
     evidence-backed benchmarks, never as templates to copy. Short-form first, then long-form only if requested.
-13. **Log.** Record the outcome, misses, false positives and near-misses for
-    `evaluation/validation-protocol.md`.
+13. **Distribution (when relevant).** Route growth requests and content distribution decisions through
+    `engines/distribution-growth.md` and `workflows/distribution-growth-cycle.md`. Verify current official
+    platform guidance, distinguish documented rules from hypotheses, and use only measured analytics.
+    Never claim knowledge of undocumented ranking weights or guarantee reach.
+14. **Log.** Record research outcomes, misses, false positives and near-misses for
+    `evaluation/validation-protocol.md`; record distribution experiments, confounders and measured
+    results for the growth engine.
 
 ## 4. Evidence rules
 
@@ -200,7 +208,15 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `agents/verification-agent.md` | Independent verification agent behavior |
 | `agents/technical-analysis-agent.md` | Multi-timeframe crypto technical analysis specialist |
 | `agents/fundamental-analysis-agent.md` | Project, protocol and token fundamental research specialist |
-| `agents/crypto-trading-strategist.md` | Conditional trade-plan synthesis and risk controls |\n| `agents/early-opportunity-scout.md` | Under-covered early project and ecosystem change discovery |\n| `agents/whale-onchain-intelligence-agent.md` | Wallet cohorts, exchange/treasury flows and holder behavior |\n| `agents/derivatives-microstructure-agent.md` | Funding, open interest, basis, liquidation estimates and liquidity structure |\n| `agents/security-risk-intelligence-agent.md` | Deployed contract, privileged role, bridge/oracle and dependency risk |\n| `agents/catalyst-macro-event-agent.md` | Dated catalysts, macro/regulatory transmission and scenarios |\n| `agents/quantitative-validation-agent.md` | Bias-controlled backtest and strategy validation |\n| `agents/adversarial-thesis-auditor.md` | Independent thesis falsification and counter-case |\n| `core/specialist-team-charter.md` | Specialist ownership, routing matrix, handoffs and independence rules |
+| `agents/crypto-trading-strategist.md` | Conditional trade-plan synthesis and risk controls |
+| `agents/early-opportunity-scout.md` | Under-covered early project and ecosystem change discovery |
+| `agents/whale-onchain-intelligence-agent.md` | Wallet cohorts, exchange/treasury flows and holder behavior |
+| `agents/derivatives-microstructure-agent.md` | Funding, open interest, basis, liquidation estimates and liquidity structure |
+| `agents/security-risk-intelligence-agent.md` | Deployed contract, privileged role, bridge/oracle and dependency risk |
+| `agents/catalyst-macro-event-agent.md` | Dated catalysts, macro/regulatory transmission and scenarios |
+| `agents/quantitative-validation-agent.md` | Bias-controlled backtest and strategy validation |
+| `agents/adversarial-thesis-auditor.md` | Independent thesis falsification and counter-case |
+| `core/specialist-team-charter.md` | Specialist ownership, routing matrix, handoffs and independence rules |
 | `core/evidence-standard.md` | Evidence tiers, labeling, provenance |
 | `core/scoring-model.md` | Opportunity and Risk score definitions |
 | `core/opportunity-lifecycle.md` | Lifecycle states and transitions |
@@ -214,17 +230,20 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `engines/macro-regulatory.md` | Macro and regulatory engine |
 | `engines/quantitative-research.md` | Quantitative research engine |
 | `engines/security-threat-intelligence.md` | Security and threat engine |
+| `engines/distribution-growth.md` | Platform-aware distribution, authentic engagement and measured growth experiments |
 | `evaluation/quality-gates.md` | Quality gates |
 | `evaluation/validation-protocol.md` | Backtesting, leakage, calibration, regression tests |
 | `security/operational-security.md` | Operational security baseline |
 | `security/operations.md` | Threat model, prompt injection, secrets, incident response |
 | `workflows/discovery-cycle.md` | Repeatable discovery cycle |
 | `workflows/research-and-monitoring.md` | Research, monitoring, briefs, postmortems |
+| `workflows/distribution-growth-cycle.md` | Verified content packaging, compliant distribution experiments and performance learning |
 | `editorial/output-standard.md` | Editorial standard |
 | `editorial/playbook.md` | Short-form editorial playbook, AR/EN parity |
 | `editorial/binance-square-creator-intelligence.md` | Creator benchmarking, audience growth patterns, platform monetization mechanics, and original NEXORA editorial synthesis |
 | `templates/opportunity-dossier.md` | Dossier template |
-| `tests/validation-scenarios.md` | Research validation scenarios |\n| `tests/elite-specialist-team-scenarios.md` | Specialist routing, data-quality, bias and abstention scenarios |
+| `tests/validation-scenarios.md` | Research validation scenarios |
+| `tests/elite-specialist-team-scenarios.md` | Specialist routing, data-quality, bias and abstention scenarios |
 
 ## 12. Completion checklist
 
