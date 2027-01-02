@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.2. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.4. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -41,11 +41,19 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 | Technical analysis | Multi-timeframe structure, momentum, volume, volatility, liquidity and conditional triggers |
 | Fundamental analysis | Product adoption, protocol economics, token value capture, governance, tokenomics and catalysts |
 | Crypto trading strategy | Cross-discipline conditional plans, risk controls and NO TRADE discipline |
-| Security and threat intelligence | Exploits, phishing, rogue infrastructure, social-engineering campaigns |\n| Early opportunity scouting | Detects evidence-backed change before broad market attention |\n| Whale & on-chain intelligence | Classifies wallet cohorts, net flows, exchange and treasury movements |\n| Derivatives & microstructure | Funding, open interest, basis, leverage, spreads and order-book depth |\n| Protocol security diligence | Deployed code, admin controls, bridges, oracles and dependencies |\n| Catalyst & event intelligence | Dated catalysts, macro/regulatory transmission and scenario tracking |\n| Quantitative validation | Bias-controlled backtests, realistic costs and out-of-sample checks |\n| Adversarial thesis audit | Independent falsification, base rates and fastest invalidation tests |
+| Security and threat intelligence | Exploits, phishing, rogue infrastructure, social-engineering campaigns |
+| Early opportunity scouting | Detects evidence-backed change before broad market attention |
+| Whale & on-chain intelligence | Classifies wallet cohorts, net flows, exchange and treasury movements |
+| Derivatives & microstructure | Funding, open interest, basis, leverage, spreads and order-book depth |
+| Protocol security diligence | Deployed code, admin controls, bridges, oracles and dependencies |
+| Catalyst & event intelligence | Dated catalysts, macro/regulatory transmission and scenario tracking |
+| Quantitative validation | Bias-controlled backtests, realistic costs and out-of-sample checks |
+| Adversarial thesis audit | Independent falsification, base rates and fastest invalidation tests |
 | Independent verification | Second-source corroboration, source grading, contradiction handling |
 | Opportunity and risk scoring | Two independent 0-100 heuristics with drivers and confidence |
 | Lifecycle management | DISCOVERED → ARCHIVED state tracking with next-check dates |
 | Editorial production | Short-form-first, copy-ready Arabic and English editions with parity |
+| Distribution & growth | Platform-aware content packaging, authentic discussion and measured growth experiments |
 
 ## Hard safety boundaries
 
@@ -321,3 +329,14 @@ NEXORA now defines three cross-cutting capabilities without requiring a database
 Core contracts: [Memory Protocol](core/intelligence-memory-protocol.md), [Prediction Ledger](core/prediction-ledger-schema.md), [Cross-Agent Deliberation](core/cross-agent-deliberation-protocol.md). The [Learning & Calibration Cycle](workflows/learning-and-calibration-cycle.md) connects them. Reusable records live in [templates](templates/) and 30 behavioral checks are listed in [intelligence-learning-scenarios.md](tests/intelligence-learning-scenarios.md).
 
 These are protocols and file formats, not a claim that the host provides durable storage or that forecasts are already calibrated. NEXORA reports unavailable persistence, unresolved outcomes and insufficient samples explicitly.
+
+
+## Distribution and growth
+
+NEXORA includes a platform-aware growth engine for turning verified research into content that is easier to discover, understand and discuss. It supports evidence-backed topic selection, distinct hook testing, suitable native formats, authentic discussion prompts and controlled experiments. It explicitly rejects bots, engagement pods, bought interactions, spam, fabricated analytics and claims about undocumented ranking weights.
+
+- [Distribution & Growth Engine](engines/distribution-growth.md)
+- [Distribution & Growth Cycle](workflows/distribution-growth-cycle.md)
+- [Distribution validation scenarios](tests/distribution-growth-scenarios.md)
+
+All platform-specific rules must be checked against current official guidance. Performance conclusions require real analytics, defined observation windows, denominators and disclosed confounders. No reach, monetization or ranking outcome is guaranteed. Publishing remains subject to the existing human-approval boundary.
