@@ -3,7 +3,7 @@ name: nexora-global-intelligence
 description: Evidence-driven, read-only, multi-agent crypto intelligence skill for discovering emerging projects, tracking material ecosystem change, and producing verified opportunity and risk research plus concise short-form editorial output in Arabic and English. Use when researching crypto projects, tokens, protocols, on-chain activity, tokenomics, unlocks, catalysts, macro or regulatory events, security incidents, or when producing dossiers, briefs, watchlist updates, and Binance Square or social posts about digital assets.
 ---
 
-# NEXORA Global Intelligence System v2.6.0
+# NEXORA Global Intelligence System v2.6.1
 
 **Tagline: Discover What Others Miss.**
 
@@ -66,7 +66,9 @@ Run these steps in order. Record what was skipped and why.
    supply, token generation event status, and lifecycle state from `core/opportunity-lifecycle.md`.
 3. **Discover.** Sweep lead sources per `engines/discovery.md` and `engines/global-discovery.md`.
    Prefer primary sources: project blog, docs, GitHub, governance forums, official X/Telegram,
-   contract events, explorer data, funding announcements from the issuer.
+   contract events, explorer data, funding announcements from the issuer. Record the universe
+   scanned, the gates applied, every candidate rejected with its reason, every candidate deferred,
+   and what was not scanned.
 4. **Resolve entities.** Normalize names, tickers, chain IDs, contract addresses, and domain names.
    Reject lookalike tickers and cloned sites. Record ambiguity instead of guessing.
 5. **Deduplicate events.** A repost, aggregator summary, or second blog is not a new event.
@@ -189,6 +191,7 @@ opportunity_score: {value | "Not Assessed", drivers, confidence}
 risk_score: {value | "Not Assessed", drivers, confidence}
 lifecycle_state: DISCOVERED | TRIAGE | RESEARCHING | WATCHLIST | CANDIDATE | ACTIVE | THESIS_STRESSED | INVALIDATED | EXPIRED | ARCHIVED
 next_check: (date)
+sweep_log: {universe: [...], sources: [...], gates: [...], rejected: [{candidate, reason}], deferred: [{candidate, reason}], not_scanned: [...]}
 coverage_gaps:
 sources: [{url, tier, retrieved_time}]
 disclaimer: Informational research only. Not investment, legal, tax or security advice.
