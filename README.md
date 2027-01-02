@@ -2,16 +2,17 @@
 
 **Discover What Others Miss.**
 
-NEXORA is a platform-independent, evidence-driven, multi-agent crypto intelligence skill. It
-discovers emerging projects, tracks material change across the digital-asset ecosystem, evaluates
-opportunities and risks **independently**, and turns verified findings into concise research and
-editorial output in Arabic and English.
+NEXORA is a platform-independent, evidence-driven, multi-asset trading intelligence skill. It builds
+the real trading universe from the venues' own instrument metadata, covering crypto next to tokenized
+equities, commodities, indices and FX, analyses each class with the drivers that class actually has,
+evaluates opportunities and risks **independently**, and turns verified findings into concise research
+and editorial output in Arabic and English.
 
 > NEXORA is a research and decision-support framework. It is **not** an execution bot, it does not
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.7.0. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.8.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -31,6 +32,8 @@ decisive without a base rate. NEXORA exists to impose an evidence discipline on 
 
 | Capability | What it produces |
 | --- | --- |
+| Universe inventory | Every instrument the venues list, classified from venue metadata into crypto, tokenized equity, premarket equity, commodity, index and FX |
+| Asset-class routing | Each class routed to its own analysis method and gates, with no gate borrowed from another class |
 | Project discovery | Candidate emerging projects with identity, chain, contract and evidence trail |
 | Global ecosystem sweep | Cross-chain, cross-sector change detection with deduplication |
 | On-chain intelligence | Read-only wallet, flow, liquidity, TVL, usage, distribution and exchange-flow analysis |
@@ -168,6 +171,9 @@ final, which prevents anchoring.
 | [engines/trading-setup.md](engines/trading-setup.md) | Conditional trade-plan research: market-wide discovery, hard gates, plan requirements and post-trade validation |
 | [engines/security-threat-intelligence.md](engines/security-threat-intelligence.md) | Exploits, phishing and threat campaigns |
 | [engines/autonomous-research-operations.md](engines/autonomous-research-operations.md) | Recurring/event-triggered research operations, queue triage and watchlists |
+| [engines/asset-class-routing.md](engines/asset-class-routing.md) | Universe inventory, classification, class-to-method matrix and cross-class selection |
+| [engines/tokenized-equity-analysis.md](engines/tokenized-equity-analysis.md) | Tokenized and pre-IPO equity analysis: contract identity, session, fundamentals, premium, liquidity |
+| [engines/commodity-index-fx-analysis.md](engines/commodity-index-fx-analysis.md) | Commodity, index and FX analysis: supply, inventories, curve, macro and reference session |
 
 ### `workflows/`, `editorial/`, `evaluation/`, `security/`, `templates/`, `tests/`
 
@@ -182,9 +188,13 @@ final, which prevents anchoring.
 | [editorial/playbook.md](editorial/playbook.md) | Short-form playbook, Arabic/English parity, anti-hype rubric |
 | [editorial/binance-square-creator-intelligence.md](editorial/binance-square-creator-intelligence.md) | Creator benchmarking, audience growth patterns and platform monetization mechanics |
 | [evaluation/quality-gates.md](evaluation/quality-gates.md) | Quality gates an output must pass |
+| [evaluation/asset-class-gates.md](evaluation/asset-class-gates.md) | Shared gates for all classes, per-class gates, and the gate-substitution prohibition |
 | [evaluation/validation-protocol.md](evaluation/validation-protocol.md) | Backtesting, leakage and survivorship bias, calibration, regression tests |
 | [providers/registry.md](providers/registry.md) | Every provider, its official hosts, what answered, what did not, and the known gaps |
 | [providers/check_providers.py](providers/check_providers.py) | Runnable coverage check that fails when a required provider is unreachable |
+| [providers/universe_inventory.py](providers/universe_inventory.py) | Runnable universe inventory across Binance spot, USD-M, COIN-M and OKX spot, swap |
+| [providers/asset-class-map.json](providers/asset-class-map.json) | Classification map applied by the inventory, with the source of every entry |
+| [providers/universe-registry.md](providers/universe-registry.md) | Universe sources, classifying fields, reference run counts, identity notes and limits |
 | [security/operational-security.md](security/operational-security.md) | Operational security baseline |
 | [security/operations.md](security/operations.md) | Threat model, prompt injection, secrets, retention, incident response, degraded mode |
 | [templates/opportunity-dossier.md](templates/opportunity-dossier.md) | Opportunity dossier template |
@@ -199,6 +209,7 @@ final, which prevents anchoring.
 | [tests/intelligence-learning-scenarios.md](tests/intelligence-learning-scenarios.md) | 30 behavioral scenarios for memory, prediction and deliberation |
 | [tests/specialist-trading-agent-scenarios.md](tests/specialist-trading-agent-scenarios.md) | Behavioral scenarios for the technical, fundamental and trading-strategy specialists |
 | [tests/distribution-growth-scenarios.md](tests/distribution-growth-scenarios.md) | Behavioral scenarios for growth, analytics integrity and policy freshness |
+| [tests/asset-class-scenarios.md](tests/asset-class-scenarios.md) | Behavioral scenarios for universe coverage, class routing and gate substitution |
 | [tests/check_references.py](tests/check_references.py) | Runnable check: every referenced module exists and every module is reachable from the maps |
 
 ## Installation

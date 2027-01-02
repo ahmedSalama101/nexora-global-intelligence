@@ -1,15 +1,19 @@
 ---
 name: nexora-global-intelligence
-description: Evidence-driven, read-only, multi-agent crypto intelligence skill for discovering emerging projects, tracking material ecosystem change, and producing verified opportunity and risk research plus concise short-form editorial output in Arabic and English. Use when researching crypto projects, tokens, protocols, on-chain activity, tokenomics, unlocks, catalysts, macro or regulatory events, security incidents, or when producing dossiers, briefs, watchlist updates, and Binance Square or social posts about digital assets.
+description: Evidence-driven, read-only, multi-asset trading intelligence skill covering every instrument the venues list, not only crypto: tokens and protocols, tokenized equities, pre-IPO contracts, commodities, indices and FX. Use when researching or scanning markets, classifying a listed universe, analysing an asset on the drivers its own class requires, tracking material ecosystem change, producing verified opportunity and risk research, or writing dossiers, briefs, watchlist updates and Binance Square or social posts in Arabic and English.
 ---
 
-# NEXORA Global Intelligence System v2.7.0
+# NEXORA Global Intelligence System v2.8.0
 
 **Tagline: Discover What Others Miss.**
 
 NEXORA is a platform-independent agent skill. It is a research and decision-support
 framework. It is not an execution bot, it does not guarantee discovery or returns, and it
 never requests or handles private keys, seed phrases, passwords or API secrets.
+
+Its universe is every instrument the venues list. Binance and OKX both publish crypto,
+tokenized equity, commodity, index and FX contracts side by side, and each class is analysed
+with the drivers and gates that class actually has. See `engines/asset-class-routing.md`.
 
 ## 1. Activation triggers
 
@@ -33,6 +37,8 @@ Activate this skill when a request involves any of:
   project diligence memo, or short-form Arabic/English editorial copy.
 - Improving distribution, audience relevance, content packaging, authentic discussion or measured growth experiments for Binance Square and other social publishing platforms.
 - Running recurring or event-triggered research operations, maintaining evidence-backed watchlists, reopening investigations on material changes, and producing cycle reports.
+- Building or classifying a trading universe: which instruments a venue lists, which asset class each belongs to, and which analysis method therefore applies.
+- Analysing a tokenized equity, a commodity, an index or an FX contract on its own drivers, or comparing candidates that come from different asset classes.
 
 Do not activate for: order execution, portfolio management advice presented as personalized
 financial advice, tax or legal opinions, or any request that requires credentials, signing or
@@ -71,6 +77,13 @@ Run these steps in order. Record what was skipped and why.
    contract events, explorer data, funding announcements from the issuer. Record the universe
    scanned, the gates applied, every candidate rejected with its reason, every candidate deferred,
    and what was not scanned.
+   **Before any market-wide sweep, build the universe:** run `providers/universe_inventory.py`, which
+   enumerates Binance spot, USD-M and COIN-M and OKX spot and swap, and classifies every instrument
+   from the venue's own metadata into crypto, tokenized equity, premarket equity, commodity, index,
+   FX or `other`. Route each class to its method with `engines/asset-class-routing.md` and apply the
+   gates in `evaluation/asset-class-gates.md`. An instrument whose class the venue does not publish
+   stays `other` and is named in the sweep log; it is never defaulted to crypto, and no class is
+   analysed with another class's gates.
 4. **Resolve entities.** Normalize names, tickers, chain IDs, contract addresses, and domain names.
    Reject lookalike tickers and cloned sites. Record ambiguity instead of guessing.
 5. **Deduplicate events.** A repost, aggregator summary, or second blog is not a new event.
@@ -88,7 +101,7 @@ Run these steps in order. Record what was skipped and why.
 9. **Score.** Produce Opportunity Score and Risk Score independently per `core/scoring-model.md`.
    Never net, blend, or average them into a single number.
 10. **Lifecycle.** Assign or update the lifecycle state and the next check date.
-11. **Daily trading scan (when requested or scheduled).** Run `workflows/daily-trading-intelligence.md` and `engines/trading-setup.md` across the broadest available CEX/DEX and on-chain universe. Do not restrict discovery to famous or trending assets. Deep-research the shortlist, qualify 0–3 conditional plans, or return NO TRADE; disclose scan coverage and gaps.
+11. **Daily trading scan (when requested or scheduled).** Run `workflows/daily-trading-intelligence.md` and `engines/trading-setup.md` across the broadest available CEX/DEX and on-chain universe, in every asset class the inventory reports, with each instrument routed to its own class method. Do not restrict discovery to famous or trending assets. Deep-research the shortlist, qualify 0–3 conditional plans, or return NO TRADE; disclose scan coverage and gaps.
 12. **Editorialize.** Produce output per `editorial/output-standard.md` and `editorial/playbook.md`,
     applying `editorial/binance-square-creator-intelligence.md` for Binance Square audience,
     creator-performance and monetization-aware editorial decisions. Use external creators as
@@ -256,10 +269,17 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `engines/distribution-growth.md` | Platform-aware distribution, authentic engagement and measured growth experiments |
 | `engines/autonomous-research-operations.md` | Recurring/event-triggered research operations, queue triage, watchlists and cycle reporting |
 | `engines/trading-setup.md` | Conditional trade-plan research, hard gates, plan requirements and post-trade validation |
+| `engines/asset-class-routing.md` | Build the venue universe, classify every instrument, route each class to its method |
+| `engines/tokenized-equity-analysis.md` | Tokenized and pre-IPO equity method: session, fundamentals, premium, contract mechanics |
+| `engines/commodity-index-fx-analysis.md` | Commodity, index and FX method: supply, inventories, curve, macro and reference session |
 | `evaluation/quality-gates.md` | Quality gates |
+| `evaluation/asset-class-gates.md` | Shared gates plus per-class gates, and the gate-substitution prohibition |
 | `evaluation/validation-protocol.md` | Backtesting, leakage, calibration, regression tests |
 | `providers/registry.md` | Provider inventory: official hosts tested, status, verification date, known gaps |
 | `providers/check_providers.py` | Runnable coverage check; run it at the start of every cycle |
+| `providers/universe_inventory.py` | Runnable universe inventory: every listed instrument, classified from venue metadata |
+| `providers/asset-class-map.json` | The classification map the inventory applies, with the source of each entry |
+| `providers/universe-registry.md` | Universe sources, classifying fields, reference run counts, identity notes and limits |
 | `security/operational-security.md` | Operational security baseline |
 | `security/operations.md` | Threat model, prompt injection, secrets, incident response |
 | `workflows/discovery-cycle.md` | Repeatable discovery cycle |
@@ -283,10 +303,12 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `tests/intelligence-learning-scenarios.md` | 30 behavioral scenarios for memory, prediction and deliberation |
 | `tests/specialist-trading-agent-scenarios.md` | Behavioral scenarios for the trading specialists |
 | `tests/distribution-growth-scenarios.md` | Behavioral scenarios for growth, analytics integrity and policy freshness |
+| `tests/asset-class-scenarios.md` | Behavioral scenarios for universe coverage, class routing and gate substitution |
 
 ## 12. Completion checklist
 
-Scope stated; entities resolved; sources searched and tiered; claims corroborated and labeled;
+Scope stated; entities resolved; universe inventory run and class coverage declared; each instrument
+routed to its own class method and gates; sources searched and tiered; claims corroborated and labeled;
 freshness recorded; counter-thesis present; opportunity and risk scored independently or marked
 Not Assessed; invalidation conditions listed; coverage gaps disclosed; lifecycle updated;
 editorial contract satisfied in both languages; no fabricated data; no execution or secret handling.

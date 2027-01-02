@@ -1,5 +1,60 @@
 # Changelog
 
+## 2.8.0 — 2027-01-02
+- Widened the universe from crypto to every instrument the venues list. Binance USD-M publishes
+  `underlyingType` values `COIN`, `EQUITY`, `HK_EQUITY`, `KR_EQUITY`, `TW_EQUITY`, `CN_EQUITY`,
+  `COMMODITY`, `INDEX`, `FX` and `PREMARKET`, and OKX publishes `instCategory` `1`, `3` and `4` for
+  crypto, equity and commodity on both swap and spot. A crypto-only cycle was leaving most of the
+  listed universe unread.
+- Added `providers/universe_inventory.py`: one runnable command that enumerates Binance spot, USD-M
+  and COIN-M and OKX spot and swap, and classifies every instrument from the venue's own metadata.
+  It prints counts per venue and per class, writes the full record set, replays from cache with
+  `--offline`, and fails with `--strict` when any instrument cannot be classified. Nothing is
+  classified by guessing a ticker.
+- Added `providers/asset-class-map.json`: the classification map, with the source of every entry, and
+  the few cases a venue does not classify itself (gold-backed spot tokens, crypto index bases).
+- Reference run at 2027-01-02T11:55Z: 6,619 instruments listed, 4,086 tradeable, 0 unclassified.
+  Tradeable by class: 3,261 crypto, 763 tokenized equity, 23 commodity, 2 index, 4 FX, 3 premarket
+  equity. Non-trading statuses observed and now excluded with a count: 2,387 Binance spot `BREAK`,
+  145 USD-M `SETTLING`, 1 `PENDING_TRADING`.
+- Added `providers/universe-registry.md`: the endpoints, the classifying field on each venue, the
+  reference run counts, the identity notes that change an analysis, and what the inventory cannot
+  know. Identity notes recorded: `NVDAUSDT` (index 131.66), `NVDUSDT` (4.7459) and `NVDLUSDT` are
+  three different instruments; OKX spot equity pairs carry an `X` prefix while OKX swap pairs do not;
+  of 255 tradeable Binance equity contracts, 203 have an OKX counterpart, 53 do not, and OKX lists 57
+  Binance does not.
+- Added `engines/asset-class-routing.md`: the class-to-method matrix, the routing rules, the identity
+  rule for colliding tickers, and the cross-class comparison rule (scores are per-class heuristics, so
+  classes are compared on tradability, evidence and plan quality, never on a blended number).
+- Added `engines/tokenized-equity-analysis.md`: contract identity, primary session and clock,
+  fundamentals and filings by jurisdiction, premium against the venue index with liquidity, funding,
+  contract mechanics, dated catalysts, pre-IPO specifics, plan requirements and abstention triggers.
+- Added `engines/commodity-index-fx-analysis.md`: physical balance and inventories, supply policy,
+  curve and carry, macro transmission, index composition, FX carry and quoting convention, contract
+  mechanics, and an explicit list of crypto gates that do not apply.
+- Added `evaluation/asset-class-gates.md`: shared gates for every class, per-class gates, the
+  gate-substitution prohibition with the live case that produced it (two energy contracts rejected for
+  failing crypto gates that cannot exist for a cash-settled commodity), the coverage gate and the
+  cross-class selection gate.
+- Wired the class layer into the existing contracts without changing crypto behaviour: the operating
+  sequence builds the universe before any market-wide sweep, the daily trading workflow refreshes and
+  filters by class, the operations cycle records the inventory in its cycle record,
+  `engines/trading-setup.md` routes by class, `core/scoring-model.md` maps dimensions per class instead
+  of scoring them zero, and the quality gates gained the coverage gate.
+- Added `tests/asset-class-scenarios.md`: 14 behavioural scenarios for coverage, metadata-driven
+  classification, ticker collisions, gate substitution, session state, earnings inside the horizon,
+  premium without liquidity, unknown classes, non-trading statuses, cross-class shortlists, preserved
+  crypto behaviour, missing primary-market data, crypto indices and reproducibility.
+
+## 2.7.1 — 2027-01-02
+- Added a post image standard to `editorial/playbook.md`: every post ships with an image, at 1080x1080
+  for Binance Square, carrying the ticker, the thesis and the plan levels, with a research disclaimer
+  line. The image is bound to the same claim set as the text: no number that is not in the post, no
+  fabricated chart, no prediction imagery, and every digit verified by reading the rendered image back
+  before sending.
+- Stated the consistency rule: editing a post regenerates its image in the same change, so an image can
+  never carry an older level than the text.
+
 ## 2.7.0 — 2027-01-02
 - Added `providers/registry.md`: every data provider the skill uses, each of its official hosts tested
   from the runtime environment, which host answered, which refused, and the verification date.

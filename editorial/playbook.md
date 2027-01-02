@@ -143,6 +143,32 @@ Visuals are claims. They are verified like claims.
 
 ---
 
+## 4b. Post image standard
+
+Every published post ships with an image. The image is part of the post, so every rule in this
+playbook applies to it: it may only state what the verified claim set states, and it carries the same
+disclosure obligation.
+
+**Specification**
+
+| Item | Requirement |
+| --- | --- |
+| Format | Square 1080 x 1080 for Binance Square. Vertical 1080 x 1350 for feed-first channels. One image per post |
+| Content | Asset ticker, the one thesis in five words or fewer, and the plan levels if the post has any |
+| Levels | Only levels that appear in the post text. Entry zone, stop and targets in that order, with the same digits |
+| Disclaimer | One short line: research, not financial advice, plus the data timestamp |
+| Style | Flat, high contrast, readable at phone size. No stock photography, no coin renders, no rocket or moon imagery, no arrows or candles implying a prediction |
+| Forbidden | Any number not in the claim set; a fabricated or illustrative chart; a project logo the author does not own or have permission to use; urgency devices such as countdowns or "now" |
+| Text accuracy | Every word and digit on the image is rendered exactly. Generated text that is misspelled, truncated or overlapped is rejected, not shipped |
+
+**Verification before sending.** Open the image and read it as an image, not as a description. Confirm:
+every number matches the post; the disclaimer line is present; nothing is cropped; the text is legible
+at 390 px wide. A generated image that fails any of these is regenerated or replaced by a plain
+typographic composition. Never ship an image whose text was not read back.
+
+**Consistency.** The image and the post are one artifact. If the post is edited, the image is
+regenerated in the same change. A post must never go out with an image carrying an older level.
+
 ## 5. Policy, monetization and disclosure
 
 These are three different things and must never be conflated.

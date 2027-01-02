@@ -1,0 +1,29 @@
+{
+  "_comment": "Classification map for providers/universe_inventory.py. Only venue metadata is authoritative; this file records the mapping, plus the few cases a venue does not classify itself. Every entry cites where the class comes from.",
+  "version": 1,
+  "verified_at_utc": "2027-01-02T11:55:00Z",
+  "binance_underlying_type": {
+    "COIN": {"class": "crypto", "sub": "crypto", "source": "Binance USD-M underlyingType"},
+    "EQUITY": {"class": "tokenized_equity", "sub": "listed_equity", "source": "Binance USD-M underlyingType"},
+    "HK_EQUITY": {"class": "tokenized_equity", "sub": "listed_equity_hk", "source": "Binance USD-M underlyingType"},
+    "KR_EQUITY": {"class": "tokenized_equity", "sub": "listed_equity_kr", "source": "Binance USD-M underlyingType"},
+    "TW_EQUITY": {"class": "tokenized_equity", "sub": "listed_equity_tw", "source": "Binance USD-M underlyingType"},
+    "CN_EQUITY": {"class": "tokenized_equity", "sub": "listed_equity_cn", "source": "Binance USD-M underlyingType"},
+    "COMMODITY": {"class": "commodity", "sub": "commodity", "source": "Binance USD-M underlyingType"},
+    "INDEX": {"class": "index", "sub": "crypto_index", "source": "Binance USD-M underlyingType"},
+    "FX": {"class": "fx", "sub": "fx", "source": "Binance USD-M underlyingType"},
+    "PREMARKET": {"class": "premarket_equity", "sub": "private_company", "source": "Binance USD-M underlyingType"}
+  },
+  "binance_index_base": {
+    "BTCDOM": "crypto_index",
+    "ALL": "crypto_index",
+    "DEFI": "crypto_index"
+  },
+  "commodity_linked_spot_tokens": ["PAXG", "XAUT"],
+  "commodity_codes": ["XAU", "XAG", "XPT", "XPD", "XCU", "COPPER", "CL", "BZ", "NG", "NATGAS", "H100"],
+  "okx_inst_category": {
+    "1": "crypto",
+    "3": "tokenized_equity",
+    "4": "commodity"
+  }
+}
