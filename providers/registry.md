@@ -165,6 +165,15 @@ use, regardless of reachability.
 | Filings and macro | SEC EDGAR (descriptive User-Agent required), Federal Reserve press RSS | VERIFIED | EDGAR refuses generic agents |
 | Token unlock schedules | none | **GAP** | See below |
 
+## Rate limits
+
+| Provider | Observed behaviour | Mitigation the skill uses |
+| --- | --- | --- |
+| CoinGecko free tier | HTTP 429 after roughly 40 requests in 20 minutes from one address; recovers within about a minute | One request per endpoint per cycle, cache with the retrieval timestamp and reuse inside the freshness class, back off on 429 and rerun instead of retrying in a burst. `check_providers.py` spaces its requests, retries twice with backoff, and returns exit code 2 for a rate limit rather than treating the provider as broken |
+| Binance `www.binance.com` | Weight limits per minute, published in `fapi/v1/exchangeInfo` and `api/v3/exchangeInfo` | Read the weight limits once per cycle, batch symbols where the endpoint allows it, and never loop per-symbol when one call returns the whole set |
+| OKX | Per-endpoint rate limits, returned in the response headers | Same discipline: one call per need per cycle, back off on 429 |
+| RSS feeds | CoinDesk direct feeds return 429 under repeated polling; the syndicated feed does not | Poll at most once per cycle, and prefer web search for a single item over re-polling a feed |
+
 ## Known gaps
 
 | Gap | Why it stays a gap | What the output must say |

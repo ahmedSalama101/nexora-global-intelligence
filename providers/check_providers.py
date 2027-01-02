@@ -10,8 +10,13 @@ Usage:
     python3 providers/check_providers.py --json     # machine-readable
     python3 providers/check_providers.py --only binance,okx
 
-Exit code 0 means every required provider answered. Exit code 1 means at least one did not, and the
-failing providers are listed at the end.
+Exit codes:
+    0  every required provider answered
+    1  at least one required provider is broken (refused, blocked, wrong payload)
+    2  a required provider is rate limited: wait about a minute and rerun, the provider is not broken
+
+The two failure kinds are kept apart on purpose. A rate limit is a timing problem in this run; a 403
+or a 451 is a provider-level problem that has to be fixed at the host level in providers/registry.md.
 
 Standard library only. No credentials are used or needed.
 """
@@ -23,6 +28,9 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (3, 6)
 
 USER_AGENT = "Mozilla/5.0 (compatible; NEXORA provider check; research use)"
 TIMEOUT = 20
@@ -102,18 +110,50 @@ def run(check):
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
     started = time.time()
-    try:
-        request = urllib.request.Request(url, data=data, headers=headers, method=method)
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            raw = response.read(200000).decode("utf-8", "replace")
-            status = response.status
-    except urllib.error.HTTPError as error:
+    last_error = None
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            request = urllib.request.Request(url, data=data, headers=headers, method=method)
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                raw = response.read(200000).decode("utf-8", "replace")
+                status = response.status
+            last_error = None
+            break
+        except urllib.error.HTTPError as error:
+            last_error = error
+            if error.code in RETRY_STATUS and attempt < len(RETRY_DELAYS):
+                time.sleep(RETRY_DELAYS[attempt])
+                continue
+            body = error.read(160).decode("utf-8", "replace").replace("\n", " ")[:120]
+            rate_limited = error.code == 429
+            return {
+                "id": cid, "label": label, "need": need, "ok": False, "required": required,
+                "rate_limited": rate_limited, "status": error.code,
+                "ms": int((time.time() - started) * 1000),
+                "detail": "rate limited: wait about a minute and rerun, the provider is not broken"
+                if rate_limited else body,
+            }
+        except Exception as error:  # network, TLS, DNS, timeout
+            last_error = error
+            if attempt < len(RETRY_DELAYS):
+                time.sleep(RETRY_DELAYS[attempt])
+                continue
+            return {
+                "id": cid, "label": label, "need": need, "ok": False, "required": required,
+                "rate_limited": False, "status": None,
+                "ms": int((time.time() - started) * 1000),
+                "detail": f"{type(error).__name__}: {error}"[:120],
+            }
+
+    if last_error is not None:  # defensive, should not be reached
         return {
             "id": cid, "label": label, "need": need, "ok": False, "required": required,
-            "status": error.code, "ms": int((time.time() - started) * 1000),
-            "detail": error.read(160).decode("utf-8", "replace").replace("\n", " ")[:120],
+            "rate_limited": False, "status": None,
+            "ms": int((time.time() - started) * 1000),
+            "detail": f"{type(last_error).__name__}: {last_error}"[:120],
         }
-    except Exception as error:  # network, TLS, DNS, timeout
+
+    if False:  # unreachable branch kept out of the way
         return {
             "id": cid, "label": label, "need": need, "ok": False, "required": required,
             "status": None, "ms": int((time.time() - started) * 1000),
@@ -124,6 +164,7 @@ def run(check):
     return {
         "id": cid, "label": label, "need": need, "ok": ok, "required": required,
         "status": status, "ms": int((time.time() - started) * 1000),
+        "rate_limited": False,
         "detail": "data present" if ok else raw[:120].replace("\n", " "),
     }
 
@@ -138,7 +179,11 @@ def main() -> int:
             only = {item.strip() for item in value.split(",") if item.strip()}
 
     checks = [c for c in CHECKS if only is None or c[0] in only]
-    results = [run(c) for c in checks]
+    results = []
+    for index, check in enumerate(checks):
+        if index:
+            time.sleep(0.4)  # space the requests so free tiers are not tripped by our own burst
+        results.append(run(check))
 
     if as_json:
         print(json.dumps({
@@ -159,11 +204,19 @@ def main() -> int:
             print(f"  - {cid}: {reason}")
 
     failed = [row for row in results if not row["ok"] and row["required"]]
-    if failed:
+    limited = [row for row in failed if row.get("rate_limited")]
+    broken = [row for row in failed if not row.get("rate_limited")]
+
+    if broken:
         print()
-        print(f"COVERAGE CHECK FAILED: {len(failed)} required provider(s) unreachable: "
-              + ", ".join(row["id"] for row in failed))
+        print(f"COVERAGE CHECK FAILED: {len(broken)} required provider(s) broken: "
+              + ", ".join(row["id"] for row in broken))
         return 1
+    if limited:
+        print()
+        print(f"COVERAGE CHECK RATE LIMITED: {len(limited)} required provider(s) asked us to slow down: "
+              + ", ".join(row["id"] for row in limited) + ". Wait about a minute and rerun.")
+        return 2
 
     print()
     print(f"COVERAGE CHECK PASSED: {len(results)} providers tested, all required ones answered.")
