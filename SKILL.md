@@ -3,7 +3,7 @@ name: nexora-global-intelligence
 description: Evidence-driven, read-only, multi-agent crypto intelligence skill for discovering emerging projects, tracking material ecosystem change, and producing verified opportunity and risk research plus concise short-form editorial output in Arabic and English. Use when researching crypto projects, tokens, protocols, on-chain activity, tokenomics, unlocks, catalysts, macro or regulatory events, security incidents, or when producing dossiers, briefs, watchlist updates, and Binance Square or social posts about digital assets.
 ---
 
-# NEXORA Global Intelligence System v2.0
+# NEXORA Global Intelligence System v2.2
 
 **Tagline: Discover What Others Miss.**
 
@@ -26,7 +26,7 @@ Activate this skill when a request involves any of:
 - Fundamental crypto research: product adoption, protocol economics, token value capture, tokenomics, governance and catalysts.
 - Crypto trading strategy research: conditional LONG/SHORT/WATCH/NO TRADE plans with explicit triggers, invalidation and risk controls.
 - Macro, regulatory or cross-market read-through to digital assets.
-- Security and threat intelligence: exploits, phishing, rogue infrastructure, social engineering campaigns.
+- Security and threat intelligence: exploits, phishing, rogue infrastructure, social engineering campaigns.\n- Early opportunity discovery, whale/on-chain flow intelligence, derivatives and market microstructure.\n- Protocol security diligence, catalyst/event mapping, quantitative validation and adversarial thesis audits.
 - Producing an opportunity dossier, watchlist entry, daily or weekly brief, risk incident note,
   project diligence memo, or short-form Arabic/English editorial copy.
 
@@ -70,11 +70,11 @@ Run these steps in order. Record what was skipped and why.
 6. **Verify.** Corroborate every consequential claim with an independent source per
    `core/evidence-standard.md`. Grade source tier and freshness. Label each claim
    Fact, Estimate, Interpretation, Rumor or Unknown.
-7. **Analyze.** Route to specialist agents and engines: technical analysis (agents/technical-analysis-agent.md), fundamental analysis (agents/fundamental-analysis-agent.md), crypto trading strategy (agents/crypto-trading-strategist.md, engines/trading-setup.md), on-chain (`engines/onchain-intelligence.md`),
+7. **Analyze.** Apply `core/specialist-team-charter.md` routing and ownership rules. Route to specialist agents and engines: technical analysis (agents/technical-analysis-agent.md), fundamental analysis (agents/fundamental-analysis-agent.md), crypto trading strategy (agents/crypto-trading-strategist.md, engines/trading-setup.md), on-chain (`engines/onchain-intelligence.md`),
    tokenomics (`engines/tokenomics.md`, `engines/tokenomics-intelligence.md`),
    catalyst and scenario (`engines/catalyst-scenario.md`), macro and regulation
    (`engines/macro-regulatory.md`), quantitative research (`engines/quantitative-research.md`),
-   security (`engines/security-threat-intelligence.md`).
+   security (`engines/security-threat-intelligence.md`), early opportunity scouting (`agents/early-opportunity-scout.md`), whale/on-chain intelligence (`agents/whale-onchain-intelligence-agent.md`), derivatives and microstructure (`agents/derivatives-microstructure-agent.md`), security risk review (`agents/security-risk-intelligence-agent.md`), catalyst/event analysis (`agents/catalyst-macro-event-agent.md`), quantitative validation (`agents/quantitative-validation-agent.md`).
 8. **Adversarial pass.** Actively search counter-evidence, base rates, prior failures, and the
    strongest argument against the thesis. Write the counter-thesis before scoring.
 9. **Score.** Produce Opportunity Score and Risk Score independently per `core/scoring-model.md`.
@@ -200,7 +200,7 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `agents/verification-agent.md` | Independent verification agent behavior |
 | `agents/technical-analysis-agent.md` | Multi-timeframe crypto technical analysis specialist |
 | `agents/fundamental-analysis-agent.md` | Project, protocol and token fundamental research specialist |
-| `agents/crypto-trading-strategist.md` | Conditional trade-plan synthesis and risk controls |
+| `agents/crypto-trading-strategist.md` | Conditional trade-plan synthesis and risk controls |\n| `agents/early-opportunity-scout.md` | Under-covered early project and ecosystem change discovery |\n| `agents/whale-onchain-intelligence-agent.md` | Wallet cohorts, exchange/treasury flows and holder behavior |\n| `agents/derivatives-microstructure-agent.md` | Funding, open interest, basis, liquidation estimates and liquidity structure |\n| `agents/security-risk-intelligence-agent.md` | Deployed contract, privileged role, bridge/oracle and dependency risk |\n| `agents/catalyst-macro-event-agent.md` | Dated catalysts, macro/regulatory transmission and scenarios |\n| `agents/quantitative-validation-agent.md` | Bias-controlled backtest and strategy validation |\n| `agents/adversarial-thesis-auditor.md` | Independent thesis falsification and counter-case |\n| `core/specialist-team-charter.md` | Specialist ownership, routing matrix, handoffs and independence rules |
 | `core/evidence-standard.md` | Evidence tiers, labeling, provenance |
 | `core/scoring-model.md` | Opportunity and Risk score definitions |
 | `core/opportunity-lifecycle.md` | Lifecycle states and transitions |
@@ -224,7 +224,7 @@ and set the affected scores to `Not Assessed`. Never silently substitute a guess
 | `editorial/playbook.md` | Short-form editorial playbook, AR/EN parity |
 | `editorial/binance-square-creator-intelligence.md` | Creator benchmarking, audience growth patterns, platform monetization mechanics, and original NEXORA editorial synthesis |
 | `templates/opportunity-dossier.md` | Dossier template |
-| `tests/validation-scenarios.md` | Validation scenarios |
+| `tests/validation-scenarios.md` | Research validation scenarios |\n| `tests/elite-specialist-team-scenarios.md` | Specialist routing, data-quality, bias and abstention scenarios |
 
 ## 12. Completion checklist
 
