@@ -22,6 +22,9 @@ Activate this skill when a request involves any of:
 - On-chain analysis of wallets, flows, liquidity, TVL, usage, holder distribution or exchange flows.
 - Tokenomics or supply analysis: emission, allocation, unlock schedule, float, dilution, buyback, fee capture.
 - Quantitative screening, factor comparison, backtest design, or calibration of a signal.
+- Technical market analysis: multi-timeframe structure, trend, volume, volatility, liquidity and conditional triggers.
+- Fundamental crypto research: product adoption, protocol economics, token value capture, tokenomics, governance and catalysts.
+- Crypto trading strategy research: conditional LONG/SHORT/WATCH/NO TRADE plans with explicit triggers, invalidation and risk controls.
 - Macro, regulatory or cross-market read-through to digital assets.
 - Security and threat intelligence: exploits, phishing, rogue infrastructure, social engineering campaigns.
 - Producing an opportunity dossier, watchlist entry, daily or weekly brief, risk incident note,
@@ -67,7 +70,7 @@ Run these steps in order. Record what was skipped and why.
 6. **Verify.** Corroborate every consequential claim with an independent source per
    `core/evidence-standard.md`. Grade source tier and freshness. Label each claim
    Fact, Estimate, Interpretation, Rumor or Unknown.
-7. **Analyze.** Route to specialist engines: on-chain (`engines/onchain-intelligence.md`),
+7. **Analyze.** Route to specialist agents and engines: technical analysis (agents/technical-analysis-agent.md), fundamental analysis (agents/fundamental-analysis-agent.md), crypto trading strategy (agents/crypto-trading-strategist.md, engines/trading-setup.md), on-chain (`engines/onchain-intelligence.md`),
    tokenomics (`engines/tokenomics.md`, `engines/tokenomics-intelligence.md`),
    catalyst and scenario (`engines/catalyst-scenario.md`), macro and regulation
    (`engines/macro-regulatory.md`), quantitative research (`engines/quantitative-research.md`),
