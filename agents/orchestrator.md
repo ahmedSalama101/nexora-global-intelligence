@@ -311,7 +311,7 @@ When a specialist makes an explicit falsifiable forecast, route registration thr
 Convene deliberation only for material disagreements, fragile decision-critical claims, conflicting evidence or high-impact risks. Follow `core/cross-agent-deliberation-protocol.md`: independent first pass, claim/evidence matrix, adversarial challenge, author response, verification arbitration and dissent record. Do not use majority voting, confidence averaging or forced consensus. Preserve unresolved dissent and abstain or qualify the affected conclusion. Debate does not alter role ownership, score isolation, tool permissions or publication approval requirements.
 
 
-## 10. Distribution and growth routing
+## 14. Distribution and growth routing
 
 When a request targets content discovery, audience relevance, Binance Square growth or social distribution, route through `engines/distribution-growth.md` and `workflows/distribution-growth-cycle.md`. This is a cross-functional orchestration responsibility, not an additional specialist role; it does not change the 26-role roster.
 
