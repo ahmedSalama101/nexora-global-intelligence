@@ -122,6 +122,7 @@ final, which prevents anchoring.
 | [core/scoring-model.md](core/scoring-model.md) | Independent Opportunity and Risk score definitions, drivers, confidence |
 | [core/opportunity-lifecycle.md](core/opportunity-lifecycle.md) | Lifecycle states, transitions, next-check discipline |
 | [core/operating-protocol.md](core/operating-protocol.md) | Source reliability, entity resolution, event dedup, counter-thesis, conflict arbitration |
+| [core/specialist-team-charter.md](core/specialist-team-charter.md) | Specialist ownership, routing matrix, execution graph and handoff contract |
 
 ### `agents/` — roles
 
@@ -133,6 +134,13 @@ final, which prevents anchoring.
 | [agents/technical-analysis-agent.md](agents/technical-analysis-agent.md) | Dedicated crypto technical analysis specialist |
 | [agents/fundamental-analysis-agent.md](agents/fundamental-analysis-agent.md) | Dedicated crypto fundamental analysis specialist |
 | [agents/crypto-trading-strategist.md](agents/crypto-trading-strategist.md) | Trade-plan synthesis, risk controls and abstention discipline |
+| [agents/early-opportunity-scout.md](agents/early-opportunity-scout.md) | Early project and ecosystem opportunity discovery |
+| [agents/whale-onchain-intelligence-agent.md](agents/whale-onchain-intelligence-agent.md) | Whale, holder-cohort and on-chain flow intelligence |
+| [agents/derivatives-microstructure-agent.md](agents/derivatives-microstructure-agent.md) | Derivatives positioning, leverage and market microstructure |
+| [agents/security-risk-intelligence-agent.md](agents/security-risk-intelligence-agent.md) | Deployed-contract, privileged-role and protocol risk |
+| [agents/catalyst-macro-event-agent.md](agents/catalyst-macro-event-agent.md) | Dated catalyst, macro and regulatory event analysis |
+| [agents/quantitative-validation-agent.md](agents/quantitative-validation-agent.md) | Bias-controlled quantitative and strategy validation |
+| [agents/adversarial-thesis-auditor.md](agents/adversarial-thesis-auditor.md) | Independent red-team thesis challenge |
 
 ### `engines/` — domain analysis
 
@@ -162,6 +170,7 @@ final, which prevents anchoring.
 | [security/operations.md](security/operations.md) | Threat model, prompt injection, secrets, retention, incident response, degraded mode |
 | [templates/opportunity-dossier.md](templates/opportunity-dossier.md) | Opportunity dossier template |
 | [tests/validation-scenarios.md](tests/validation-scenarios.md) | Validation scenarios for event reporting |
+| [tests/elite-specialist-team-scenarios.md](tests/elite-specialist-team-scenarios.md) | Specialist routing, data-quality, bias and abstention scenarios |
 
 ## Installation
 
