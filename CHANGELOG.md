@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.0 — 2027-01-02
+- Added Autonomous Research & Intelligence Operations for recurring and event-triggered research cycles.
+- Added explicit discovery, watchlist, investigation, catalyst and editorial queue contracts with append-only state transitions.
+- Added event-driven re-investigation, watchlist admission/exit rules, cycle reporting and host-scheduler/persistence boundaries.
+- Added reusable operations-cycle and watchlist records plus 25 behavioral scenarios.
+- Integrated autonomous operations into the primary skill and orchestrator without adding another specialist role or background-service claim.
+
+
 ## 2.4.0 — 2027-01-02
 - Added a platform-aware Distribution & Growth Engine focused on authentic audience value and original research angles.
 - Added a repeatable workflow for current policy review, hook and format experiments, human approval and measured learning.
