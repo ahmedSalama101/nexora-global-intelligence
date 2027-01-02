@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.7.1 — 2027-01-02
+- Added a post image standard to `editorial/playbook.md`: every post ships with an image, at 1080x1080
+  for Binance Square, carrying the ticker, the thesis and the plan levels, with a research disclaimer
+  line. The image is bound to the same claim set as the text: no number that is not in the post, no
+  fabricated chart, no prediction imagery, and every digit verified by reading the rendered image back
+  before sending.
+- Stated the consistency rule: editing a post regenerates its image in the same change, so an image can
+  never carry an older level than the text.
+
 ## 2.7.0 — 2027-01-02
 - Added `providers/registry.md`: every data provider the skill uses, each of its official hosts tested
   from the runtime environment, which host answered, which refused, and the verification date.

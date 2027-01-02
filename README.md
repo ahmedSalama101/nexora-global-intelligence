@@ -11,7 +11,7 @@ editorial output in Arabic and English.
 > guarantee discovery, accuracy or returns, and it never requires private keys, seed phrases or
 > account credentials.
 
-Version: 2.7.0. See [CHANGELOG.md](CHANGELOG.md).
+Version: 2.7.1. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
